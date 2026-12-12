@@ -1,10 +1,19 @@
-# ComfyUI checkout at /Volumes/Models/comfyui/app (recorded 2026-11-07)
+# ComfyUI checkout at /Volumes/Models/comfyui/app (recorded 2026-11-11)
 repo: https://github.com/comfyanonymous/ComfyUI.git
-commit: a7169322485d0049380fb207fa17e9fb3ec40486
-version: 0.37.0
+commit: b40cca229d23cc1d0b16f4d5946cb14a35ba88f6
+version: 0.44.0
 local changes: none (git status clean)
 custom_nodes:
   - name: ComfyUI-GGUF
     repo: https://github.com/leejet/ComfyUI-GGUF
     commit: 373048b8403a7820620065210a691263d4da0a61
-    installed: 2026-11-07 (Unet Loader (GGUF); needs the gguf pip package, see comfyui-venv.freeze.txt)
+    installed: 2026-11-07 (Unet Loader (GGUF) + CLIPLoaderGGUF; needs the gguf pip package, see comfyui-venv.freeze.txt)
+    note: this fork's CLIPLoaderGGUF also requires the `type` input (same list as the stock CLIPLoader)
+  - name: ComfyUI-HyperFlow-Flash
+    repo: https://github.com/Video-Rebirth/ComfyUI-HyperFlow-Flash
+    commit: c807a89653569531b5c61ef691060acf467c552c
+    installed: 2026-11-10 (HyperFlow Loader / GGUF Loader / Sigmas for HyperFlow H3 Flash; only dep is gguf)
+notes:
+  - 2026-11-10: upgraded 0.37.0 (a716932) -> 0.44.0 for native MiniMax-H3 support (>= 0.43.0);
+    venv deps refreshed (comfy-kitchen 0.2.41, frontend 1.58.5), torch 2.14.0 kept.
+  - HyperFlow H3 Flash qualified on this install; see docs/reports/hyperflow-h3-flash-mac-20261111.md.

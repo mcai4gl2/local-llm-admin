@@ -11,6 +11,7 @@ maintenance remain in [ops](../ops/README.md).
 | [Embeddings](embed/reference.py) | Original embedding/rerank reference capture |
 | [Decision](decision/README.md) | Original decision-sidecar qualification tools |
 | [Gateway timeline](gateway_timeline/README.md) | Fixed off/on client latency and cancellation workload for an approved rollout |
+| [HyperFlow H3 Flash on Mac](hyperflow-h3-flash-mac/README.md) | ComfyUI-MPS replication of the HyperFlow H3 Flash video walkthrough; setup notes and gotchas |
 
 Old reports retain their pass/fail/inconclusive outcomes and original measurement scope.
 Moving a bundle does not authorize new live experiments. Any tool that changes a running

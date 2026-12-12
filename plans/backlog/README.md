@@ -9,6 +9,7 @@
 | [Splash broader qualification](splash-qualification.md) | Deferred; define new windows and criteria before further measurements |
 | [Strata client requests](platform/strata-request-followup.md) | Correction deployed; await the exact client failure and image requirement before further changes |
 - [ComfyUI image follow-up](platform/20261107_comfyui-image-followup.md) | MFLUX 4-bit done; only optional 6/8-bit timings and a 10-image pass remain |
+| [HyperFlow H3 Flash follow-up](platform/20261111_hyperflow-followup.md) | Deferred; GGUF and INT8 t2va qualified, i2v/ref2va, Q8 and 4-step measurements remain |
 
 Backlog items are not current implementation commitments. Move a scoped plan into
 [active](../active/README.md) when work begins.
