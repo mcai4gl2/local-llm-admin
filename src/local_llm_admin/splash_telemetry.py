@@ -1,4 +1,4 @@
-"""Splash 1.4.0 readings; no polling, request-history inference or database writes.
+"""Audited Splash readings; no polling, request-history inference or database writes.
 
 See docs/splash-telemetry.md. Response lifecycle intervals and native execution
 counters have different populations and must not be reconciled implicitly.
@@ -127,7 +127,7 @@ def source_coverage(enabled: bool) -> dict[str, Any]:
     """Capabilities are evidence, not an assertion that collection is running."""
     return {
         "source": SPLASH_SOURCE,
-        "runtime": "1.4.0",
+        "runtime": None,
         "enabled": enabled,
         "coverage": "not_collected" if enabled else "disabled",
         "per_request_history": "unsupported",
@@ -141,7 +141,8 @@ def source_coverage(enabled: bool) -> dict[str, Any]:
 
 
 def bind_reading(
-    before: EngineObservation, after: EngineObservation, document: object, *, model: str
+    before: EngineObservation, after: EngineObservation, document: object, *, model: str,
+    runtime_version: str | None = None, runtime_sha256: str | None = None,
 ) -> dict[str, Any] | None:
     """Bind a fresh native snapshot to verified local generations on both sides."""
     if (
@@ -182,6 +183,8 @@ def bind_reading(
         "profile": before.reference,
         "fingerprint": fp,
         "model": model,
+        "runtime_version": runtime_version,
+        "runtime_sha256": runtime_sha256,
         "instance": instance_id,
         "restarts": restarts,
         "processes": [

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-13",
+  "status": "failed_overflow_restored",
+  "archive_sha256": "b64ff990ff61ed2cbbbd671e6d632c81b567fea7598910150f68802b99079d24",
+  "verified_members": 22,
+  "diagnostic_128k": {
+    "input_tokens": 122867,
+    "output_cap": 8192,
+    "completion_tokens": 73,
+    "elapsed_seconds": 59.434555917,
+    "exact_retrieval_values_pass": true,
+    "direct_json_parse_pass": false,
+    "presentation": "single Markdown JSON fence",
+    "qualifies_final_capacity": false
+  },
+  "native_256k": {
+    "loaded_context": 262144,
+    "memory_limit_gib": 40,
+    "frozen_cases": 16,
+    "all_native_recounts_match": true,
+    "suite_sha256": "d4bc00db2ef0a5a0e4bde3b6e8ae00c0cae99d15e77be3f3dd58e75de77f450f",
+    "overflow": {
+      "input_tokens": 30,
+      "requested_output_tokens": 262144,
+      "http_status": 200,
+      "completion_tokens": 2,
+      "finish_reason": "stop",
+      "pass": false,
+      "cause": "upstream clamps requested output to remaining context"
+    },
+    "near_limit_documents_executed": 0
+  },
+  "resources": {
+    "samples": 234,
+    "all_pressure_normal": true,
+    "minimum_available_gib": 22.892333984375,
+    "maximum_swap_growth_bytes": 0,
+    "maximum_sample_gap_seconds": 16.217288970947266
+  },
+  "restoration": {
+    "independently_verified": true,
+    "proof_sha256": "3aced3a58afd5c4c20383d41c678d60eb55b8dfcc27141a90e86cb596f0d4b6d",
+    "successful_splash_diagnostic_restorations": 6
+  },
+  "next": "Pinned strict total-budget frontend overlay; requalify overflow before capacity. No production promotion."
+}

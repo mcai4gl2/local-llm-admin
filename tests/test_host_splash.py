@@ -862,7 +862,7 @@ def test_host_loaded_readiness_rejects_changed_or_malformed_metadata(
     monkeypatch: pytest.MonkeyPatch,
     mutation: str,
 ) -> None:
-    from types import SimpleNamespace
+    from dataclasses import replace
 
     record = {
         "controller": {"pid": 100},
@@ -875,7 +875,9 @@ def test_host_loaded_readiness_rejects_changed_or_malformed_metadata(
         "profile": record["profile"],
         "processes": [{"pid": 100, "role": "controller"}, {"pid": 101, "role": "native"}],
     }
-    profile = SimpleNamespace(
+    path, _ = catalog(tmp_path)
+    profile = replace(
+        host_control.profiles.load_profiles(path, tmp_path)["stock-8bit-32k"],
         fingerprint=record["fingerprint"],
         model=record["model"],
         aliases=("local-qwen",),

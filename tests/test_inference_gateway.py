@@ -794,3 +794,99 @@ async def test_real_socket_streams_arrive_before_completion_and_disconnect_frees
         "completed", "disconnected", "disconnected", "rejected",
     ]
     timeline.close()
+
+
+@pytest.mark.parametrize("code", ["context_length_exceeded", "context_window_exceeded"])
+async def test_context_overflow_is_clear_without_exposing_native_message(code: str) -> None:
+    def serve(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        assert body["max_tokens"] == 8192
+        assert len(body["messages"][0]["content"]) == 1_100_000
+        return httpx.Response(400, json={"error": {"code": code,
+            "message": "private runtime path and prompt details"}})
+    app, _ = setup_gateway(serve)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app),
+                                 base_url="http://shared.test") as client:
+        response = await client.post("/chat/completions", headers=AUTH, json={
+            "model": "local-model", "max_tokens": 8192,
+            "messages": [{"role": "user", "content": "x" * 1_100_000}],
+        })
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "context_length_exceeded"
+    assert "input and output" in response.json()["error"]["message"]
+    assert "private" not in response.text
+
+
+@pytest.mark.parametrize("loaded", [None, 131072, 262144, True, "262144"])
+async def test_model_discovery_advertises_only_verified_loaded_context(loaded: object) -> None:
+    app, registry = setup_gateway(lambda request: httpx.Response(200))
+    registry.resolve_inference.return_value = InferenceDescriptor(
+        ChatTarget("http://splash.test", "mlx-community/Qwen4-35B-A3B-4bit"),
+        identity={"configured_context": 262144, "loaded_context": loaded},
+    )
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app),
+                                 base_url="http://shared.test") as client:
+        response = await client.get("/models", headers=AUTH)
+    assert response.status_code == 200
+    rows = response.json()["data"]
+    assert len(rows) >= 2
+    if type(loaded) is int:
+        assert all(row["max_model_len"] == loaded for row in rows)
+    else:
+        assert all("max_model_len" not in row for row in rows)
+
+
+@pytest.mark.parametrize("upstream_error", [False, True])
+async def test_client_closing_at_done_preserves_terminal_outcome(
+    live_server: Any, tmp_path: Any, upstream_error: bool,
+) -> None:
+    from fastapi.responses import StreamingResponse
+
+    from local_llm_admin.admission import Admission
+    from local_llm_admin.gateway_timeline import GatewayTimeline
+
+    closed = asyncio.Event()
+    native = FastAPI()
+
+    @native.post("/v1/chat/completions")
+    async def complete() -> Any:
+        async def stream() -> AsyncIterator[bytes]:
+            try:
+                document = ({"error": {"code": "native_error"}} if upstream_error else
+                            {"choices": [], "usage": {"prompt_tokens": 253951,
+                                                      "completion_tokens": 133}})
+                yield b"data: " + json.dumps(document).encode() + b"\n\n"
+                yield b"data: [DONE]\n\n"
+                # A valid client finishes at DONE, without waiting for HTTP EOF.
+                await asyncio.Event().wait()
+            finally:
+                closed.set()
+
+        return StreamingResponse(stream(), media_type="text/event-stream")
+
+    timeline = GatewayTimeline(tmp_path / "done.sqlite")
+    gate = Admission({"mlx": 1})
+    async with live_server(native) as upstream:
+        registry = SimpleNamespace(resolve_inference=AsyncMock(return_value=
+            InferenceDescriptor(ChatTarget(upstream, "example/stock"))))
+        app = create_inference_app(Settings(inference_api_key=KEY), registry,
+                                   timeline=timeline, admission=gate)
+        async with live_server(app) as url, httpx.AsyncClient(base_url=url, timeout=3) as client:
+            async with client.stream("POST", "/chat/completions", headers=AUTH,
+                                     json={"model": "local-model", "stream": True}) as response:
+                async for line in response.aiter_lines():
+                    if line == "data: [DONE]":
+                        break
+            await asyncio.wait_for(closed.wait(), 2)
+            async with asyncio.timeout(2):
+                while gate.snapshot()["active"]:
+                    await asyncio.sleep(.01)
+    assert timeline.flush()
+    rows = timeline.list_requests(0, 9999999999)["requests"]
+    assert len(rows) == 1
+    assert rows[0]["outcome"] == ("upstream_error" if upstream_error else "completed")
+    if not upstream_error:
+        assert rows[0]["prompt_tokens"] == 253951
+        assert rows[0]["completion_tokens"] == 133
+    assert gate.snapshot()["unverified_native_cleanup"] == 0
+    timeline.close()

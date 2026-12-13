@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "activation_failed_before_model_readiness_original_restored",
+  "qualified": false,
+  "runtime": "Ollama 0.40.22",
+  "model": "qwen4:35b-a3b-dflash2-nvfp4",
+  "reported_profile_target": 32768,
+  "scope": "approved complete 24-task native quality comparison; first activation attempt",
+  "timing": {
+    "approved_at": 1797084851.910215,
+    "collection_deadline": 1797090851.910215,
+    "hard_deadline": 1797092051.910215,
+    "failure_at": 1797084926.2573628,
+    "restored_at": 1797085038.3086872
+  },
+  "failure": {
+    "first_error_type": "RuntimeError",
+    "first_error": "reachable listener owner is not visible",
+    "immediate_cleanup_error_type": "AccessDenied",
+    "immediate_cleanup_error_target": "recorded server process",
+    "subsequent_owning_absence_verified": true,
+    "loaded_model_ready": false,
+    "task_inference_started": false
+  },
+  "evidence": {
+    "private_archive_sha256": "f07d302e952e7e40798769d5ad81a758892fb1522056ac680b7d69df4c1bb511",
+    "source_observation": "lsof inventory is followed by a separate loopback connection probe; recorded failure matches an empty inventory and successful probe",
+    "hypotheses": [
+      "Listener may have bound between the two observations.",
+      "Persistent process/listener visibility restrictions are a competing explanation.",
+      "Cleanup access denial may coincide with process exit; the retained error does not establish that cause."
+    ],
+    "root_cause_status": "observation race reproduced deterministically; exact live interleaving not proved"
+  },
+  "correction": {
+    "private_owner_only": true,
+    "listener_inventory_attempts": 3,
+    "identity_read_attempts": 3,
+    "delay_between_attempts_s": 0.05,
+    "invariants": [
+      "Persistent denial is not treated as absence.",
+      "Newly visible listener PID remains subject to owning-generation checks.",
+      "Reused PID or changed command is refused before any signal."
+    ],
+    "regression_result": "seven new checks failed before correction; 83 combined private checks now pass",
+    "retry_bundle_sha256": "b939f425fc311ca2ff9bdce4e2ffbd8a6ba4b56651259a8b8799eb13ddbb4bc9",
+    "retry_policy": "separate owner directory and immutable tools; same approved scope and absolute deadline"
+  },
+  "restoration": {
+    "automatic": true,
+    "independent_proof": {
+      "verified_at": 1797085132.841773,
+      "original_identity_matches": true,
+      "candidate_absent": true,
+      "candidate_listener_absent": true,
+      "guarded_files_unchanged": true,
+      "reservations_free": true,
+      "functional": {
+        "restored": true,
+        "authenticated_discovery": true,
+        "authenticated_inference": true,
+        "desired_state_preserved": true,
+        "gpu_residents_absent": true,
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 20,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 32
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No quality, context, performance or integrated-path result from this failed activation.",
+    "No new approval window, memory allowance or production default change.",
+    "Corrected retry outcome must be retained separately."
+  ]
+}

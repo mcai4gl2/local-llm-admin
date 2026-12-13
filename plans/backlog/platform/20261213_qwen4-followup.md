@@ -1,0 +1,18 @@
+# Qwen4 optional follow-up
+
+Date: 2026-12-13
+Status: Deferred; not required for the completed 256K/concurrency-one deployment.
+Next decision: Choose a concrete workload or capacity need and predeclare a separate bounded window.
+
+The [rollout](../../../docs/reports/qwen4/20261213_production_rollout.md) leaves Qwen4 serving
+through the existing endpoint. Its known 22/24 task-quality outcome and incomplete matching
+baseline remain explicit accepted limitations.
+
+Potential follow-up: add regression tasks for SQL/schema fidelity and bug-report invention;
+complete a matching baseline if a comparative quality claim is needed. Separately qualify
+concurrency two, 1M context, lower KV precision, persistent caching, co-resident GPU services
+or video only when a real workload requires them. Ollama/oMLX adapter work needs evidence
+that resolves their context/memory/cache questions and justifies the integration effort.
+
+Keep the current serving configuration and paired rollback assets until a replacement
+passes its own criteria. Do not delete prepared assets referenced by the active catalog.

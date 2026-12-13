@@ -21,3 +21,5 @@ in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 - [Image studio](20261107_image-studio.md): template page (Turbo t2i/edit, Anima anime) with the admin's engine switching; enhancer encoders downloaded; 3-reference edit qualified; MFLUX 4-bit Turbo image produced.
 - [Optional admin login](20261108_admin-auth-toggle.md): `ADMIN_AUTH_ENABLED=false` trusted-LAN mode; deployed and live-verified with auth disabled.
 - [HyperFlow H3 Flash on the Mac](20261110_hyperflow-h3-flash-mac.md): freedidi.com video-model walkthrough replicated on the M5 Pro — ComfyUI upgraded to 0.44.0, GGUF Q4_K_M t2va qualified (28m42s, video + 32 kHz stereo audio) and INT8 convrot measured slower on MPS (33m43s). [Report](../../../docs/reports/hyperflow-h3-flash-mac-20261111.md); deferred scope in [backlog](../../backlog/platform/20261111_hyperflow-followup.md).
+
+- [Qwen4 setup and engine selection](20261212_qwen4-setup-and-engine-selection.md): deployed Splash 1.8.0 at 256K with verified gateway/UI/network behavior, retained paired rollback and explicitly accepted task-quality limitations.

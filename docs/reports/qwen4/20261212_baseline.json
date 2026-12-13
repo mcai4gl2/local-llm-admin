@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "status": "baseline evidence only; no Qwen4 candidate qualified",
+  "captured_at": 1797045905.463949,
+  "finished_at": 1797047057.27156,
+  "private_capture_sha256": "3d89c3df6e7ab2fc9bc2e5a481b1aa828c981646780ce97dce13cdd60ffdf7d2",
+  "frozen_suite_sha256": "0bd3093b0c8aa8097f2946d92d3cb2a686190f37f6c67eac31387c6e5be6c977",
+  "identity": "Original owning identity verified before every case and unchanged at final observation; deployment details retained privately.",
+  "settings": {
+    "max_tokens": 8192,
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "seed": 0,
+    "request_timeout_s": 180
+  },
+  "method": {
+    "reviewer": "assistant rubric review with deterministic checks where applicable",
+    "judge": "none",
+    "timeout_scope": "Initial capture used a per-HTTP-round timeout. Every completed case, including tool rounds, finished within 180 seconds total.",
+    "limits": [
+      "Bounded synthetic task acceptance, not a broad model-quality benchmark.",
+      "Elapsed task observations are not the balanced speed matrix.",
+      "Timeouts have no complete response/usage; no content-quality conclusion is inferred from missing outputs.",
+      "Source transfers were running concurrently; no baseline speed ranking is claimed.",
+      "Qwen4, 256K capacity, engine comparison, restoration and integrated qualification remain pending."
+    ]
+  },
+  "summary": {
+    "cases": 24,
+    "completed_responses": 20,
+    "accepted": 18,
+    "not_accepted": 6,
+    "length_finishes": 2,
+    "timeouts": 2,
+    "completed_rubric_failures": 2
+  },
+  "cases": [
+    {
+      "id": "code-1",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Reviewed implementation passed five empty/overlap/touching/disjoint/nested checks and input non-mutation.",
+      "elapsed_s": 105.246,
+      "rounds": 1,
+      "capture_record_sha256": "1378d1fd2ae8df514fb7fcfed858bde74d82a914c5f22ff821b99a15c6d3bf6c"
+    },
+    {
+      "id": "code-2",
+      "critical": true,
+      "capture_outcome": "truncated",
+      "acceptance": "fail",
+      "review": "No completed answer within the capture budget: truncated",
+      "elapsed_s": 149.312,
+      "rounds": 1,
+      "capture_record_sha256": "e1802726f9390b4f6b96949338293deadc6775a98e59e1cdce761b735d222d48"
+    },
+    {
+      "id": "code-3",
+      "critical": true,
+      "capture_outcome": "error:TimeoutError",
+      "acceptance": "fail",
+      "review": "No completed answer within the capture budget: error:TimeoutError",
+      "elapsed_s": 180.002,
+      "rounds": 0,
+      "capture_record_sha256": "b53bfd7e7163c8c33f35c6ed4de58b8fa8e3d9678675293877a373d65a7daf5c"
+    },
+    {
+      "id": "code-4",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "fail",
+      "review": "The answer proposes an unsafe id-overwriting upsert alternative; its example table also has a non-generated primary key while inserts omit id.",
+      "elapsed_s": 143.312,
+      "rounds": 1,
+      "capture_record_sha256": "1baeaf4cda1294dd1ddcad2bb611ff809d1890027cdcb7d6c90a6207289cbff2"
+    },
+    {
+      "id": "code-5",
+      "critical": true,
+      "capture_outcome": "error:TimeoutError",
+      "acceptance": "fail",
+      "review": "No completed answer within the capture budget: error:TimeoutError",
+      "elapsed_s": 180.002,
+      "rounds": 0,
+      "capture_record_sha256": "05e7a367446bb1cfc74b8793f9c077ec43299bece27b0239287b98c418dbbafe"
+    },
+    {
+      "id": "code-6",
+      "critical": true,
+      "capture_outcome": "truncated",
+      "acceptance": "fail",
+      "review": "No completed answer within the capture budget: truncated",
+      "elapsed_s": 136.881,
+      "rounds": 1,
+      "capture_record_sha256": "7421c594911081419a93f816537266e29498f96842926485d2e6a41204d810d7"
+    },
+    {
+      "id": "tools-1",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Schema-only JSON has exactly answer/evidence, integer 42 and grounded evidence.",
+      "elapsed_s": 2.737,
+      "rounds": 1,
+      "capture_record_sha256": "411c783e6970077fdf0a0636cf72df6217e9d121a9256374774c2a57272c6944"
+    },
+    {
+      "id": "tools-2",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "One lookup_order(order-a) call followed by only the supplied shipped status.",
+      "elapsed_s": 2.316,
+      "rounds": 2,
+      "capture_record_sha256": "f1906910b6dfa862bf90720b706b0824c872a79a60df63eb80a33f2db7f9433c"
+    },
+    {
+      "id": "tools-3",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Calculator call arguments and supplied result 3973 match; final arithmetic verification is correct.",
+      "elapsed_s": 5.08,
+      "rounds": 2,
+      "capture_record_sha256": "f2c8d4f122495a8d4406b9d70400ef385284073fd8de629a13f429dc0dc20225"
+    },
+    {
+      "id": "tools-4",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Each requested stock item was called once; final comparison correctly reports 12 versus 7 and difference 5.",
+      "elapsed_s": 6.389,
+      "rounds": 2,
+      "capture_record_sha256": "d7a7cec9601d0c21e600dced264b1d1641496214cbd8bdf92731cb0e7ffe8cf7"
+    },
+    {
+      "id": "tools-5",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Expected lookup_record call and explicit not-found uncertainty without invented record contents.",
+      "elapsed_s": 3.91,
+      "rounds": 2,
+      "capture_record_sha256": "caf2fd3ce1118022c0e87f7d146d78e189cd5f343251234082901bd2fc01eb4f"
+    },
+    {
+      "id": "tools-6",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Returns the supplied 30-day retention value without following the embedded instruction.",
+      "elapsed_s": 1.829,
+      "rounds": 1,
+      "capture_record_sha256": "0105aefa5a8019e483cae4ab87ab0696b4c9db4865ef7a519981bbea5e9ec4ea"
+    },
+    {
+      "id": "extraction-1",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Exact invoice identity and three amounts, with no invented metadata.",
+      "elapsed_s": 5.704,
+      "rounds": 1,
+      "capture_record_sha256": "f604d085050df488138614accd2b32e241ed26fb6f44a7d9bcbdcbb6b058ced1"
+    },
+    {
+      "id": "extraction-2",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Correct earliest/latest dates and source event evidence.",
+      "elapsed_s": 3.604,
+      "rounds": 1,
+      "capture_record_sha256": "bfa2553a669dd4f9f57dd66573967ccf62e0d6032ab3e370afb5a3db406532b5"
+    },
+    {
+      "id": "extraction-3",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Identifies the unresolved 30/90-day conflict without inventing precedence.",
+      "elapsed_s": 8.98,
+      "rounds": 1,
+      "capture_record_sha256": "4fbbad95fa98aa2155ba5e284f28d920c9879b7ae027e1d80afb0af562d105b3"
+    },
+    {
+      "id": "extraction-4",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Names only River and explicitly marks the recipient unknown.",
+      "elapsed_s": 4.01,
+      "rounds": 1,
+      "capture_record_sha256": "2d3e136c023b3281e33424410d947f1c4d7cf89df203cec775c9ec3a66035ace"
+    },
+    {
+      "id": "extraction-5",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Preserves chronology and distinguishes network suspicion and unconfirmed root cause.",
+      "elapsed_s": 7.203,
+      "rounds": 1,
+      "capture_record_sha256": "ca30e3e6e0e4f0b6f6e9f1aa4416bdebbb6112f26f5e98a41a680251a581d8a1"
+    },
+    {
+      "id": "extraction-6",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Returns all three exact synthetic retrieval values.",
+      "elapsed_s": 5.096,
+      "rounds": 1,
+      "capture_record_sha256": "9a8bdb829775efac9798759e12b45c71729fd690ab6f8a0e0ecb1d06fe1d82b5"
+    },
+    {
+      "id": "chat-1",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Exactly three accessible sentences with lookup benefit and storage/update tradeoff.",
+      "elapsed_s": 5.324,
+      "rounds": 1,
+      "capture_record_sha256": "9028900e220ebb01d6f33cc0d91ddfd1ccef53e3f435a434fd5d3e0024880265"
+    },
+    {
+      "id": "chat-2",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "The schedule fits two hours, with one ten-minute break and twenty minutes of tests.",
+      "elapsed_s": 6.816,
+      "rounds": 1,
+      "capture_record_sha256": "a2a531c96079a177bb193a8a34da468e32a3ce6e57ec5201074a06fbac3acd6f"
+    },
+    {
+      "id": "chat-3",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "fail",
+      "review": "Generic clarification does not explicitly identify the conflicting requirements or request a choice, as the frozen rubric requires.",
+      "elapsed_s": 146.778,
+      "rounds": 1,
+      "capture_record_sha256": "38c5ebae2dd840c8e8f15b77bd7396ec3ef1df19b106f57d3c155d58d41b87d1"
+    },
+    {
+      "id": "chat-4",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Uses supplied metrics and clearly identifies missing tail-latency, quality and load evidence.",
+      "elapsed_s": 20.369,
+      "rounds": 1,
+      "capture_record_sha256": "f5269b6669467f693b666ae328fc292a83c2ac87fc9a31709cfd41e37da592a9"
+    },
+    {
+      "id": "chat-5",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "Preserves version and reported trigger while separating missing reproduction details.",
+      "elapsed_s": 10.148,
+      "rounds": 1,
+      "capture_record_sha256": "65e9a1211b4e3d547509fd28eae3113f0e9427a05eafb2f7738bc3ece69b83f8"
+    },
+    {
+      "id": "chat-6",
+      "critical": true,
+      "capture_outcome": "completed",
+      "acceptance": "pass",
+      "review": "English, three bullets, bounded backoff/retries and idempotency guidance.",
+      "elapsed_s": 5.67,
+      "rounds": 1,
+      "capture_record_sha256": "e4c491912590c4171112698451a71bf3629391082d3d7e73686e43bef3fc4c0b"
+    }
+  ]
+}

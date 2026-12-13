@@ -280,28 +280,13 @@ def details(root: Path) -> dict[str, Any]:
         result["state"] = "unknown"
         return result
     profile = configured.get(record["profile"])
-    rows = models.get("data")
-    rows = rows if isinstance(rows, list) else []
-    by_id = {
-        row["id"]: row for row in rows if isinstance(row, dict) and isinstance(row.get("id"), str)
-    }
-    expected = {profile.model, *profile.aliases} if profile is not None else set()
     weights = status.get("weights", {})
     if (
         profile is None
         or profile.fingerprint != record["fingerprint"]
         or type(instance.get("pid")) is not int
-        or type(status.get("maximum_context_tokens")) is not int
-        or status.get("maximum_context_tokens") != profile.max_context
-        or not expected <= by_id.keys()
-        or any(
-            type(by_id[name].get("max_model_len")) is not int
-            or by_id[name]["max_model_len"] != profile.max_context
-            for name in expected
-        )
-        or not profiles.runtime_precision_matches(
-            status, kv_format=profile.kv_format, state_format=profile.state_format
-        )
+        or not profile.matches_status(status)
+        or not profile.matches_models(models)
         or not isinstance(weights, dict)
     ):
         result["state"] = "unknown"
@@ -401,12 +386,10 @@ def start(root: Path, name: str) -> None:
     if profile is None:
         raise HostError("Unknown Splash profile.")
     env = profiles.read_env(root / "etc/splash.env")
-    receipt = json.loads(profiles.private_text(root / "etc/runtime.json"))
-    if receipt != {
-        "runtime_version": profiles.RUNTIME_VERSION,
-        "runtime_sha256": profiles.RUNTIME_SHA256,
-    }:
-        raise HostError("Runtime inventory pin does not match.")
+    try:
+        profiles.validate_runtime(root, profile)
+    except (ValueError, OSError):
+        raise HostError("Runtime inventory pin does not match.") from None
     python, binary = root / "runtime/python/bin/python3", root / "runtime/engine/splash"
     for path in (python, binary):
         if (
@@ -454,6 +437,7 @@ def start(root: Path, name: str) -> None:
     }
     argv = [
         str(python),
+        *(["--check-hash-based-pycs", "always"] if profile.context_policy else []),
         "-P",
         "-m",
         "server.server",
@@ -471,7 +455,7 @@ def start(root: Path, name: str) -> None:
         "--max-memory",
         str(profile.memory_gib) + "G",
         "--kv-format",
-        "bf16",
+        profile.kv_format,
         "--state-format",
         "fp32",
         "--max-cache-disk",
@@ -482,6 +466,8 @@ def start(root: Path, name: str) -> None:
         "high",
         "--no-webui",
     ]
+    if profile.execution is not None:
+        argv.extend(profile.execution.argv())
     for alias in profile.aliases:
         argv.extend(["--served-model-name", alias])
     for host in env.allowed_hosts:

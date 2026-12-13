@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "first approved Ollama native-window activation attempt",
+  "approved_at": 1797075469.953946,
+  "collect_until": 1797081469.953946,
+  "hard_deadline": 1797082669.953946,
+  "outcome": "owner-wrapper failure during startup; automatic restoration failed; original recovered manually",
+  "model_loaded_successfully": false,
+  "inference_completed": false,
+  "candidate_qualified": false,
+  "candidate_selected": false,
+  "failure": {
+    "stage": "GPU discovery before successful model load",
+    "initial_error_detail": "owner start/status/stop failed; initial underlying stderr was not retained",
+    "source_audit_finding": "pinned runtime launches short-lived llama-server discovery children; initial wrapper accepted only Ollama model runners",
+    "causal_limit": "source and regression tests establish an incompatible ownership contract, but the original exception detail was not captured"
+  },
+  "restoration": {
+    "automatic_passed": false,
+    "manual_completed_at": 1797075623.4102058,
+    "independent_verified_at": 1797075661.801224,
+    "method": "prove supervisor exited and reservation unchanged; use recorded owner generations to stop candidate, then original restoration path",
+    "authenticated_discovery": true,
+    "authenticated_inference": true,
+    "desired_intents_preserved": true,
+    "protected_files_preserved": true,
+    "candidate_resources_absent": true,
+    "lifecycle_reservations_free": true
+  },
+  "correction": {
+    "private_tests_passed": 76,
+    "new_regressions": 5,
+    "audited_discovery_commands_only": true,
+    "helper_pid_generation_and_ports_retained": true,
+    "orphan_helpers_refused": true,
+    "new_immutable_bundle": true,
+    "retry_keeps_original_deadline": true
+  },
+  "sources": [
+    {
+      "url": "https://github.com/ollama/ollama/blob/v0.40.22/discover/llama_server.go",
+      "blob_sha": "ba8ace58cad9a5839f51703c926d4fad1d408a0b"
+    },
+    {
+      "url": "https://github.com/ollama/ollama/blob/v0.40.22/discover/native_probe.go",
+      "blob_sha": "190ebcbd360a379675e3d9d28da12cdc0ec48c51"
+    }
+  ],
+  "qualification": "No successful model readiness, 256K capacity, task, speed, observability or integrated-path qualification from this attempt."
+}

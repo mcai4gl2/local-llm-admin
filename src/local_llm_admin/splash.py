@@ -21,7 +21,6 @@ from .splash_profiles import (
     SplashProfile,
     load_profiles,
     read_ownership,
-    runtime_precision_matches,
 )
 from .splash_telemetry import bind_reading
 
@@ -212,27 +211,10 @@ class SplashClient:
         ):
             result["state"] = "unknown"
             return result
-        rows = models.get("data")
-        rows = rows if isinstance(rows, list) else []
-        by_id = {
-            row["id"]: row
-            for row in rows
-            if isinstance(row, dict) and isinstance(row.get("id"), str)
-        }
-        expected = {profile.model, *profile.aliases}
         weights = health.get("weights", {})
         if (
-            type(health.get("maximum_context_tokens")) is not int
-            or health.get("maximum_context_tokens") != profile.max_context
-            or not expected <= by_id.keys()
-            or any(
-                type(by_id[name].get("max_model_len")) is not int
-                or by_id[name]["max_model_len"] != profile.max_context
-                for name in expected
-            )
-            or not runtime_precision_matches(
-                health, kv_format=profile.kv_format, state_format=profile.state_format
-            )
+            not profile.matches_status(health)
+            or not profile.matches_models(models)
             or not isinstance(weights, dict)
         ):
             result["state"] = "unknown"
@@ -250,6 +232,11 @@ class SplashClient:
             max_context=profile.max_context,
             fingerprint=profile.fingerprint,
             api_verified=True,
+            runtime_version=profile.runtime_version,
+            runtime_sha256=profile.runtime_sha256,
+            kv_format=profile.kv_format,
+            state_format=profile.state_format,
+            qualification="unverified",
         )
         weights = health.get("weights")
         weights = weights if isinstance(weights, dict) else {}
@@ -259,7 +246,10 @@ class SplashClient:
             result["state"] = "released"
         elif ready == {"status": "ready"} and health.get("ready") is True:
             result.update(state="ready", ready=True)
-        reading = bind_reading(observed, observed, health, model=profile.model)
+        reading = bind_reading(
+            observed, observed, health, model=profile.model,
+            runtime_version=profile.runtime_version, runtime_sha256=profile.runtime_sha256,
+        )
         if reading is not None:
             result["telemetry"] = reading
         return result

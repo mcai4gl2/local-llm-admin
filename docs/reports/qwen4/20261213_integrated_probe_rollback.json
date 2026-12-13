@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "status": "installed_probe_failed_full_pair_rolled_back",
+  "failure": "Unauthenticated discovery probe constructed an invalid URL by concatenating a base without a trailing slash. No functional generation probe ran.",
+  "installed_readiness": {
+    "runtime": "1.8.0",
+    "loaded_context": 262144,
+    "profile_fingerprint": "2aa3e72d27e7555f742f",
+    "gateway_discovery_passed": true
+  },
+  "rollback": {
+    "previous_application_restored": true,
+    "previous_runtime_and_catalog_restored": true,
+    "private_environment_restored": true,
+    "original_desired_intent_restored": true,
+    "original_authenticated_inference_independently_verified": true
+  },
+  "correction": "Use URL.join for discovery; both base URL forms checked. Reuse unchanged application/runtime staging in a new bounded window.",
+  "archive": {
+    "sha256": "e8c642053b6e91f9d369aa4cba4852ce5a6a825ef95a644bc5a926d5f3e20e11",
+    "bytes": 8391,
+    "members": 21
+  },
+  "limits": [
+    "Installed readiness and model discovery are not completed integration qualification.",
+    "The earlier missing-fixture preflight made no live changes and is retained privately."
+  ]
+}

@@ -274,3 +274,16 @@ The subsequent [128K context rollout](reports/splash/context-128k-report.md) pre
 profile IDs while changing their limits and fingerprints. Keep prior 32K epochs and
 measurements attributed to their original fingerprints. This change adds no all-client
 usage ledger and does not complete the frozen performance/adoption comparison.
+
+## Qwen4 runtime attribution
+
+The 1.8.0 pilot keeps aggregate counters separate from shared-gateway request
+records. New snapshots carry the configured runtime version and archive digest
+in their generation-bound identity; changing either starts a separate epoch.
+Coverage reports an unknown runtime until an attributed reading supplies it.
+It does not label an uncollected or legacy reading as 1.4.0 by assumption.
+Schema-2 readiness requires fresh schema-8 status and verified loaded context,
+precision, memory ceiling and concurrency. Missing usage remains missing; counter
+regressions and stale samples retain the existing explicit gap behavior.
+These source-level checks do not qualify the new runtime counters or collection
+overhead. See the [pilot evidence protocol](../experiments/qwen4/README.md).

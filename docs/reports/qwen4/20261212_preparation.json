@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope": "isolated preparation only; no serving or workload qualification",
+  "prepared_at": 1797050065.7001522,
+  "source_verification": {
+    "lock_sha256": "0a3f55e53a8cec92ec21ecba8d7395186218e91ff3dcda1cc1b647e4726e1ce2",
+    "verified_bytes": 32969440632,
+    "models": [
+      {
+        "repository": "mlx-community/Qwen4-35B-A3B-4bit",
+        "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+        "manifest_sha256": "1dfe4d372336b07796ffec8ba8f561129a9aab5f5f5d7b0c947a147e182605fe",
+        "files": 17
+      },
+      {
+        "repository": "incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "manifest_sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344",
+        "files": 2
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "qwen4-stock-4bit-32k-bf16",
+      "fingerprint": "0633d1c1203dbe514462",
+      "max_context": 32768,
+      "kv_format": "bf16",
+      "qualified": false
+    },
+    {
+      "id": "qwen4-stock-4bit-128k-bf16",
+      "fingerprint": "86154743fa6bef8940ca",
+      "max_context": 131072,
+      "kv_format": "bf16",
+      "qualified": false
+    },
+    {
+      "id": "qwen4-stock-4bit-256k-bf16",
+      "fingerprint": "34883e4912ab26213858",
+      "max_context": 262144,
+      "kv_format": "bf16",
+      "qualified": false
+    },
+    {
+      "id": "qwen4-stock-4bit-256k-int8",
+      "fingerprint": "765ecb54451000b68df5",
+      "max_context": 262144,
+      "kv_format": "int8",
+      "qualified": false
+    },
+    {
+      "id": "qwen4-stock-4bit-256k-nvfp4",
+      "fingerprint": "451dafe5b90c6bcec5a6",
+      "max_context": 262144,
+      "kv_format": "nvfp4",
+      "qualified": false
+    }
+  ],
+  "archives": {
+    "splash": {
+      "version": "1.8.0",
+      "asset": "splash-1.8.0-arm64-macos26.tar.gz",
+      "sha256": "b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+      "archive_bytes": 121100167,
+      "native_sha256": "b7612798225aeab512b86d2a73c84e724dbbb2dcbb4086df0786674891644aa0",
+      "verification": "independently downloaded archive SHA-256 matched; native payload hashed; no candidate server launched"
+    },
+    "ollama": {
+      "version": "0.40.22",
+      "asset": "ollama-darwin.tgz",
+      "sha256": "52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042",
+      "archive_bytes": 193525367,
+      "native_sha256": "b832300874dd6fa293feffe4c876266e7a3b01e403368bc2b1c4c7d58c0717e9",
+      "verification": "independently downloaded archive SHA-256 matched; ollama payload hashed; binary not executed"
+    }
+  },
+  "live_state": {
+    "candidate_started": false,
+    "production_configuration_changed": false,
+    "maintenance_approved": false,
+    "original_authenticated_baseline_rechecked": true,
+    "restoration_cycle_tested": false
+  },
+  "validation": {
+    "full_suite_passed": 4024,
+    "skipped": 4,
+    "coverage_percent": 96.49,
+    "private_supervisor_simulations_passed": 17
+  },
+  "limits": [
+    "Prepared profile context is declared, not verified loaded context.",
+    "Source and preparation validation do not qualify 256K capacity, correctness, speed or observability.",
+    "The restoration verifier was exercised against the unchanged original service; this is not a completed restoration cycle.",
+    "The first proposed diagnostic window does not replace any full-plan qualification gate."
+  ]
+}

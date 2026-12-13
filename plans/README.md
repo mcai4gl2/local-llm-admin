@@ -32,3 +32,5 @@ progress and evidence remain historical; archiving does not turn missing qualifi
 into a pass. Use the current [design](../docs/DESIGN.md), [operating guides](../ops/README.md)
 and [report index](../docs/reports/splash/INDEX.md) before consulting historical plans.
 All plans are public-safe; deployment details remain outside git (see `AGENTS.md`).
+
+The [Qwen4 implementation](archive/platform/20261212_qwen4-setup-and-engine-selection.md) is deployed at 256K through the existing gateway. [Optional follow-up](backlog/platform/20261213_qwen4-followup.md) remains deferred.

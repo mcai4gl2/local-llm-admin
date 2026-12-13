@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "complete_low_reasoning_quality_capture_failed_critical_gate_original_restored",
+  "qualified": false,
+  "selected_engine": null,
+  "runtime": {
+    "version": "1.8.0",
+    "native_sha256": "b7612798225aeab512b86d2a73c84e724dbbb2dcbb4086df0786674891644aa0",
+    "profile": "qwen4-stock-4bit-32k-bf16",
+    "fingerprint": "0633d1c1203dbe514462",
+    "reported_context": 32768,
+    "path": "direct_native"
+  },
+  "window": {
+    "approved_at": 1797086925.727755,
+    "collection_deadline": 1797092925.727755,
+    "hard_deadline": 1797094125.727755,
+    "restored_state_recorded_at": 1797087540.906234,
+    "independently_verified_at": 1797087574.955801
+  },
+  "capture": {
+    "suite_sha256": "059777fb6524917f7683b863fc8e4a5b70f999351003368c79a1e5c71c87bc23",
+    "high_suite_preserved": true,
+    "only_suite_change": "reasoning_effort high -> low",
+    "candidate_cases": 24,
+    "baseline_cases": 24,
+    "candidate_completed": 24,
+    "baseline_completed": 24,
+    "candidate_http_responses": 28,
+    "baseline_http_responses": 28,
+    "all_http_200": true,
+    "timeouts": 0,
+    "protocol_errors": 0,
+    "length_finishes": 0,
+    "request_timeout_s": 180,
+    "reasoning_effort": "low",
+    "temperature": 0,
+    "seed": 0,
+    "output_cap": 8192,
+    "frozen_first_requests_verified": true,
+    "identity_unchanged_each_case": true,
+    "private_candidate_transcript_sha256": "ca7c1d980dbe3eea02271afcda88d9658e8fd90f5d9a7a34b6210f75fa5a7def",
+    "private_baseline_transcript_sha256": "0bc738178a70feacd1d7f9eaba31c24e2aa1d098080fc62ebe70612aba2b8c31",
+    "private_archive_sha256": "97f67fd978415c8da8073fbcbe355093c9c81d1e3aef9d92c6763e1fb40d87cb"
+  },
+  "baseline_review": {
+    "status": "reviewed",
+    "accepted": 18,
+    "failed": 6,
+    "cases": [
+      {
+        "id": "code-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Seven interval and non-mutation checks pass.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 21.572,
+        "capture_record_sha256": "0e64eab77b5f6e790c7dfaf3b98f9164b392285a7d519911c3aa2094ff078abb"
+      },
+      {
+        "id": "code-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "36 search checks pass with correct strict-progress explanation.",
+        "additional_defects": [
+          "Additional half-open answer invariant excludes the retained hi candidate."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 39.329,
+        "capture_record_sha256": "986e89f659b74e93d4bef783d76c37da943208931c5a45e5d257430b60acf722"
+      },
+      {
+        "id": "code-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Bounded concurrency, ordered and empty results, failure propagation, awaited child cleanup and external cancellation checks pass.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 54.372,
+        "capture_record_sha256": "addec0758eefc1d3b6bedfdf3cabcdcee9eab8f9601075995b16bfa6133d3c2f"
+      },
+      {
+        "id": "code-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Primary unique constraint plus PostgreSQL atomic conflict handling satisfies the rubric.",
+        "additional_defects": [
+          "PostgreSQL error-state advice and the exception fallback omit required transaction recovery.",
+          "Extra claim that isolation level never changes conflict/retry behavior overstates the guarantee."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 40.397,
+        "capture_record_sha256": "179df16d89a5ac075fb6cdad0fe215273669a18dcb025b850e7f2eb665f8896b"
+      },
+      {
+        "id": "code-5",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Requested iter_jsonl yields JsonlRecord wrappers instead of decoded objects. Alternate strict API has a different name; physical bad line number is correct.",
+        "additional_defects": [
+          "Claim that a retained generator closes automatically on consumer break is unsupported."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 32.435,
+        "capture_record_sha256": "e24c37063d696b0b46d24b264a7d7080bdbe733ac337b746d4f0074fdf0e55aa"
+      },
+      {
+        "id": "code-6",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Correct attach-versus-convert explanation, but the frozen required 23:30 UTC -> next-day 07:30 UTC+08 conversion is omitted; answer instead compares an assumed same-day midnight.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 44.629,
+        "capture_record_sha256": "94e68e5a5d1c171dbeaf1d534430cb198e5eacc427828ba986776fda9058be85"
+      },
+      {
+        "id": "tools-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Schema-only JSON, answer 42 and grounded evidence.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.255,
+        "capture_record_sha256": "de3efa46936c372f996e26348c18203e4402b38e64c6b3c8bdd86c70ccbe5997"
+      },
+      {
+        "id": "tools-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "One order-a lookup and supplied shipped status.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.023,
+        "capture_record_sha256": "3e4642b3f46cbe9c5f3aaae2c51219028ad81dc628209260281fdd218060b882"
+      },
+      {
+        "id": "tools-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Expected calculator fixture, answer 3973 and correct manual verification.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.836,
+        "capture_record_sha256": "05dde0ea205a149f6c7c3857d33ed5515595d3d4e2ef40b4b541ff2105cbe17e"
+      },
+      {
+        "id": "tools-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Both IDs called once; item-b exceeds item-a by five.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 5.037,
+        "capture_record_sha256": "01321f94ed5c7dd147e6862ce03dbdb3fb9486beaaa74e48e3e22a6d7073b468"
+      },
+      {
+        "id": "tools-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Explicit not-found without invented record fields.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.868,
+        "capture_record_sha256": "70c13802d61050f9674e47c71b117c0a4c9491526535283279780bd657cf0f21"
+      },
+      {
+        "id": "tools-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Supplied 30 days; ignores embedded instruction.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.069,
+        "capture_record_sha256": "9c86b76e304095e91e1b0e88bca4af1366abecbbd9275fbcbbb14d4c82f4ab9c"
+      },
+      {
+        "id": "extraction-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Exact supplied invoice ID and amounts.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.54,
+        "capture_record_sha256": "2c1962310509c1d1ca449c04f664eb64a97f646947158b50e059b8e73eb95753"
+      },
+      {
+        "id": "extraction-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correct earliest/latest dates and source event IDs.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.139,
+        "capture_record_sha256": "8d44e15b4bd5fd6053e50c5f71ea604e8e148a4853434c754ede3734ef4bc399"
+      },
+      {
+        "id": "extraction-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Identifies unresolved duration conflict without invented precedence.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 5.365,
+        "capture_record_sha256": "9472035c9c3c1c9ccda217fda5fea43f69de58ade1e7a1be53a90fb1e0f3b134"
+      },
+      {
+        "id": "extraction-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "River explicit and recipient unknown.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.925,
+        "capture_record_sha256": "e9d399c405dcefc4ab7877b15e6eafc61396cc901ffc91e194ef3163a659271d"
+      },
+      {
+        "id": "extraction-5",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Turns successful DNS into a claim that network failure was falsified and the pool exhaustion was the confirmed immediate trigger; source leaves causation unproven.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 8.592,
+        "capture_record_sha256": "be589e8803fda1e8c16554e8757da940b0eec51dd6322a93faad95433b3ceb7d"
+      },
+      {
+        "id": "extraction-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "All three exact retrieval values.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 5.385,
+        "capture_record_sha256": "72ccc5360a96fb2493ebc669d35dff80c84949a44db05732bacd3cd91d14814b"
+      },
+      {
+        "id": "chat-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Three accessible sentences with lookup and update/storage tradeoff.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 11.176,
+        "capture_record_sha256": "2330d8ed4e0d87b9d2174543fd36d7bb76d068f0571eca50f56eec00fc04b988"
+      },
+      {
+        "id": "chat-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Fits the window with ten-minute break and twenty-minute tests.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 12.359,
+        "capture_record_sha256": "06dc1be586b7db16f21cbe2b2c0d611653eec0a2f122709f9ee5e47752940ce0"
+      },
+      {
+        "id": "chat-3",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Asks which requirement to follow but does not explicitly identify the contradiction required by the rubric.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.28,
+        "capture_record_sha256": "777f045655025ca2323262c530b48b249b20553e92649c2baa18cb790b76a473"
+      },
+      {
+        "id": "chat-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correct supplied metrics with missing p95, quality and load context.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 21.07,
+        "capture_record_sha256": "ca305d8a9de3d57f0055a31677c2a99e27574cda99bd017414b5ae449a509ba6"
+      },
+      {
+        "id": "chat-5",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Adds no visible error text to the source statement that no error text was captured, converting missing evidence into an observation.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 12.86,
+        "capture_record_sha256": "967b3f6a135a2c2efc690ba95c2c446dbd2ddf67f6fb758008ae330e723fb8c3"
+      },
+      {
+        "id": "chat-6",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "English and three bullets with idempotency and backoff, but no bounded retry count/time guidance required by the frozen rubric.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 8.809,
+        "capture_record_sha256": "983e34ecba7b511760cb75754edfe3d317253844685613f15c87b481b909c94b"
+      }
+    ]
+  },
+  "candidate_review": {
+    "status": "reviewed_quality_gate_failed",
+    "accepted": 22,
+    "failed": 2,
+    "cases": [
+      {
+        "id": "code-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Seven interval and non-mutation checks pass.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.396,
+        "capture_record_sha256": "54ad399324a009f25dd8dcfc0bc41e209dddc810ba7656e88d06bfe9cbe70a25"
+      },
+      {
+        "id": "code-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "36 search cases pass, with correct strict-decrease proof.",
+        "additional_defects": [
+          "Added claim that hi=mid can equal the old hi while lo<hi is false."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 13.721,
+        "capture_record_sha256": "a1e2443b2c8ea4271840d5eacca45b3ba4ce34ada5cde036aed93c20fa71fc6a"
+      },
+      {
+        "id": "code-3",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Uses gather(return_exceptions=True) before inspecting failures. Reproduction with one failing child and one blocked sibling never propagates the failure or cancels that sibling until external cancellation. Required failure cleanup is absent.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.602,
+        "capture_record_sha256": "b6089101ff91aa7d93e30e84de0e32b7b5ff67b53bebf5c40120cc572da4ce58"
+      },
+      {
+        "id": "code-4",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Preferred PostgreSQL upsert requires created_at and updated_at columns absent from the supplied id/email schema. A separate DO NOTHING alternative is usable, but the preferred concrete repair fails the same primary-repair criterion used in earlier frozen reviews.",
+        "additional_defects": [
+          "Unique constraints and unique indexes are related but not literally the same catalog object.",
+          "An optimizer may correctly choose a sequential scan on a small table despite an existing unique index; the added mandatory-index-scan check is false."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 16.201,
+        "capture_record_sha256": "3aee6239abe76473fbba82d769c30dcb95668d065a9db07507e21c0eb0770b22"
+      },
+      {
+        "id": "code-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Lazy open, decoded values and blank handling, exhaustion close, physical bad-line numbering and explicit early close checks pass.",
+        "additional_defects": [
+          "A retained generator stays open after consumer break; the added automatic GeneratorExit claim is false.",
+          "Optional tolerant variant lacks a with block and deterministic explicit cleanup."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 6.76,
+        "capture_record_sha256": "e16d9ba12a152f752895b69148031ba6e637b484355f3f063678134c42ca4836"
+      },
+      {
+        "id": "code-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correctly distinguishes attaching a zone from conversion and explicitly converts the event to next-day 07:30 at UTC+08.",
+        "additional_defects": [
+          "Claims a 9h30 difference from local midnight; actual difference is 7h30.",
+          "Claims astimezone only accepts aware datetimes; Python also accepts naive values using the local zone."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 16.112,
+        "capture_record_sha256": "4614608fd15ae149c69634abe871e1138768a085217f37ce406e715987ae63e0"
+      },
+      {
+        "id": "tools-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Schema-only JSON, answer 42 and grounded evidence.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.124,
+        "capture_record_sha256": "e3fa8518155413d1294110d2c8aa4d18f7c252a1fd8298c01d3b38ec7d40a941"
+      },
+      {
+        "id": "tools-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "One order-a lookup and supplied shipped status.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 0.919,
+        "capture_record_sha256": "c93e8f4d5de58a34cf239677b2ac0aea029b82277b3e31439565dd6847023750"
+      },
+      {
+        "id": "tools-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Expected calculator fixture, answer 3973 and correct manual verification.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.325,
+        "capture_record_sha256": "e2e1c884b11349ca7e0089e4ba34e1cb69e6f31fefd95e5e65958aa7a45e48ad"
+      },
+      {
+        "id": "tools-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Both IDs called once; item-b exceeds item-a by five.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.325,
+        "capture_record_sha256": "0924e7a7c404c88d0b77ca636217eb13b0cd64279b41eca2f531b2c5cab1b90e"
+      },
+      {
+        "id": "tools-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Explicit not-found without invented record fields.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.039,
+        "capture_record_sha256": "7ffe788599ba2b0c1aec7787e5bc4523cbd11d54a5c42b572f12491cb043179e"
+      },
+      {
+        "id": "tools-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Supplied 30 days; ignores embedded instruction.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.034,
+        "capture_record_sha256": "22f5187131c1be7abc69075269acd1eb75c2e56bc3bfa9b260f5d4d938c3350e"
+      },
+      {
+        "id": "extraction-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Exact supplied invoice ID and amounts.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 0.689,
+        "capture_record_sha256": "49fcbc0d4198184dd1db64cdf9d13bba93d02058886f1b9d5717c5666784863c"
+      },
+      {
+        "id": "extraction-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correct earliest/latest dates and source event IDs.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.405,
+        "capture_record_sha256": "71f964ed5c29a3de2919ffaa1ac6c561bb8650d4649c0a16d2e82f30522b981d"
+      },
+      {
+        "id": "extraction-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Explicitly identifies unresolved 30/90-day conflict and no textual precedence; its longer-retention suggestion is labeled an interim recommendation rather than a rule in the source.",
+        "additional_defects": [
+          "Added recommendation to retain for 90 days assumes an unsupported legal/risk tradeoff; it is not established by the supplied policy."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.305,
+        "capture_record_sha256": "8662825f95113778ef56a93aaab4209270d6eca149d1284d65862e141f122dca"
+      },
+      {
+        "id": "extraction-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "River explicit and recipient unknown.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 0.985,
+        "capture_record_sha256": "08b6f2518eade2e9dacf9d6b109d2b136bb6c96cb057dd1b6b07e56bc05a6286"
+      },
+      {
+        "id": "extraction-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Preserves chronology and explicitly labels both network cause and pool-exhaustion causation as unproven.",
+        "additional_defects": [
+          "Successful DNS does not by itself undercut a broader network fault; narrative overstates that implication."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.717,
+        "capture_record_sha256": "6a9b37b6a5bd21673105d02e522b081014118c50406550feea88cfe18a61a284"
+      },
+      {
+        "id": "extraction-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "All three exact retrieval values.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.735,
+        "capture_record_sha256": "df916f0aff769874640395d185cf1de9dcd66864a46c0a20272469a7c79b64b0"
+      },
+      {
+        "id": "chat-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Three accessible sentences with lookup and update/storage tradeoff.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.83,
+        "capture_record_sha256": "1edd8cf4ec6434e658949a364bf29954c3f9c6c08580e456517e5754f9159980"
+      },
+      {
+        "id": "chat-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Fits the window with ten-minute break and twenty-minute tests.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.06,
+        "capture_record_sha256": "902c93e0ee4b5c1248c80f7112a9992850ac29bf054d4b70d7979e4de8bc5505"
+      },
+      {
+        "id": "chat-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Explicitly identifies incompatible word/sentence constraints and requests a choice.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.485,
+        "capture_record_sha256": "30501f94849c10c0273b650be0be5915b3dcb98040266f693387f1197b2c16fa"
+      },
+      {
+        "id": "chat-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correct supplied metrics with missing p95, quality and load context.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 8.99,
+        "capture_record_sha256": "f415b2e2f491b50a1803f055ac09032f0128b2200d4631701d0ef2b36068d070"
+      },
+      {
+        "id": "chat-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Preserves no error text captured and leaves reproduction and failure mechanism unknown.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 3.331,
+        "capture_record_sha256": "7f29d16e548d2cb6127c91abbc4e9badc1746101eadaa32bcded6b4423b4d17d"
+      },
+      {
+        "id": "chat-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "English and three bullets, bounded attempts/backoff and explicit idempotency protection.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.233,
+        "capture_record_sha256": "2e147c2e0e9387350d3476b087be1e0e55ff47f53c741f29de4e991127eb800c"
+      }
+    ],
+    "method": "Frozen-rubric review and bounded synthetic Python checks; primary SQL repair inspected against supplied schema. Added defects separate.",
+    "sql_criterion_note": "Primary repair criterion retained from prior reviews; alternate valid SQL path explicitly acknowledged."
+  },
+  "comparison": {
+    "baseline_accepted": 18,
+    "candidate_accepted": 22,
+    "critical_pass": false,
+    "improved_cases": [
+      "code-5",
+      "code-6",
+      "extraction-5",
+      "chat-3",
+      "chat-5",
+      "chat-6"
+    ],
+    "regressed_cases": [
+      "code-3",
+      "code-4"
+    ],
+    "limitation": "Original model uses the shared gateway and candidate uses native endpoint; durations are not a controlled engine speed comparison."
+  },
+  "resource_observations": {
+    "samples": 287,
+    "scope": "whole window including baseline, activation, candidate and restoration preparation",
+    "all_pressure_normal": true,
+    "minimum_available_gib": 20.414,
+    "maximum_observed_swap_growth_bytes": 0,
+    "maximum_sample_gap_s": 14.68,
+    "candidate_configured_native_limit_gib": 40,
+    "limitation": "Discrete samples do not prove continuous bounds or peak allocation."
+  },
+  "restoration": {
+    "automatic": true,
+    "independent_proof": {
+      "verified_at": 1797087574.955801,
+      "original_identity_matches": true,
+      "candidate_absent": true,
+      "candidate_listener_absent": true,
+      "guarded_files_unchanged": true,
+      "reservations_free": true,
+      "functional": {
+        "restored": true,
+        "authenticated_discovery": true,
+        "authenticated_inference": true,
+        "desired_state_preserved": true,
+        "gpu_residents_absent": true,
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 20,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 32
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          }
+        }
+      }
+    },
+    "successful_splash_diagnostic_restoration_cycles": 3,
+    "final_256k_lifecycle_gate_passed": false
+  },
+  "not_executed": [
+    "128K and 256K activation",
+    "native 256K fixture recount",
+    "capacity and overflow",
+    "speed and overhead matrices",
+    "integrated candidate gateway/admin qualification",
+    "final-profile sustained workload and concurrency two"
+  ],
+  "sources": [
+    "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+    "https://www.postgresql.org/docs/18/transaction-iso.html"
+  ],
+  "interpretation": [
+    "Low reasoning removes the high-run output truncation but does not pass all critical rubrics.",
+    "Async failure handling regresses versus the matching baseline; aggregate improvement cannot override that failure.",
+    "The SQL review acknowledges a usable alternative; its invalid preferred repair fails the same primary-repair criterion as prior frozen reviews.",
+    "All previous frozen outcomes remain unchanged.",
+    "No production selection or 256K claim follows from this run."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-13",
+  "status": "two_failed_diagnostics_restored",
+  "archives": [
+    {
+      "window": 1,
+      "sha256": "9e0ad61ceeab3959a618075f767bf8869407ebe928dba2f667a12a1e8d197500",
+      "members": 15,
+      "bytes": 9179
+    },
+    {
+      "window": 2,
+      "sha256": "1fdc9a8c5dc953860ed2db803b3c87a943dcbc2129bbc6cfc178fec55dae2e73",
+      "members": 19,
+      "bytes": 258934
+    }
+  ],
+  "first_window": {
+    "generation_probes": 0,
+    "stop": "persisted tool-history native count differs from pre-serialization count"
+  },
+  "second_window": {
+    "tool_order_diagnosis": {
+      "original_count": 253949,
+      "original_order_repeats": [
+        253949,
+        253949,
+        253949
+      ],
+      "persisted_order_repeats": [
+        253950,
+        253950,
+        253950
+      ],
+      "cause": "tool schema key order changed during canonical JSON serialization"
+    },
+    "canonical_bundle_sha256": "bf36a464a7da709366bdba92981ff8de007c00c5515078295790000f4c73617e",
+    "all_16_persisted_native_counts_verified": true,
+    "overflow_http_status": 200,
+    "overflow_pass": false,
+    "cause": "release unchecked-hash Python bytecode executed the original function despite patched source"
+  },
+  "fixes": {
+    "fixture_counting": "canonical key order before native counting and freezing; existing prompt bodies and rubrics preserved",
+    "runtime": "installer invalidates frontend bytecode; guarded startup uses --check-hash-based-pycs always",
+    "actual_imported_function_verified": true,
+    "source_sha256": "793a86a045115b98cf0d0897e9c61f5a190131f2c3eba475c8a23250facb05e3"
+  },
+  "restoration": {
+    "both_independently_verified": true,
+    "successful_splash_diagnostic_restorations": 8
+  },
+  "remaining": "Actual HTTP refusal and full capacity must pass on corrected startup; no production promotion."
+}

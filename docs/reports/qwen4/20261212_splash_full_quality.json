@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "complete_32k_quality_capture_failed_critical_gate_original_restored",
+  "qualified": false,
+  "selected_engine": null,
+  "runtime": {
+    "version": "1.8.0",
+    "archive_sha256": "b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+    "native_sha256": "b7612798225aeab512b86d2a73c84e724dbbb2dcbb4086df0786674891644aa0",
+    "profile": "qwen4-stock-4bit-32k-bf16",
+    "fingerprint": "0633d1c1203dbe514462",
+    "reported_context": 32768,
+    "path": "direct_native"
+  },
+  "window": {
+    "approved_at": 1797083675.4512582,
+    "collection_deadline": 1797089675.4512582,
+    "hard_deadline": 1797090875.4512582,
+    "restored_at": 1797084026.821703,
+    "independently_verified_at": 1797084068.165714,
+    "elapsed_to_restore_s": 351.37,
+    "policy": "Collect complete frozen rubric suite; retain added defects. Stop on timeout/protocol/resource/identity failure. Context progression requires all critical cases and no material baseline regression."
+  },
+  "capture": {
+    "suite_sha256": "0bd3093b0c8aa8097f2946d92d3cb2a686190f37f6c67eac31387c6e5be6c977",
+    "private_transcript_sha256": "bb8cbe4359c0e1e0c6f1f6c2a1c23445f0ae41d859c7e9414568858647013bbe",
+    "private_evidence_archive_sha256": "c83a3c427fd44f686dcb054b44b859078bde6d09d0311c51feb1559f97e17c3f",
+    "cases_attempted": 24,
+    "completed_answers": 23,
+    "length_finishes": 1,
+    "timeouts": 0,
+    "protocol_errors": 0,
+    "http_errors": 0,
+    "request_timeout_s": 180,
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "seed": 0,
+    "output_cap": 8192,
+    "identity_unchanged_each_case": true,
+    "frozen_first_requests_verified": true
+  },
+  "quality_review": {
+    "schema_version": 1,
+    "status": "reviewed_quality_gate_failed",
+    "method": "Manual review against every frozen critical rubric; reviewed Python implementations exercised with bounded synthetic fixtures. SQL validity checked against the supplied schema and PostgreSQL documentation, not an executed database. Added defects retained separately.",
+    "cases": [
+      {
+        "id": "code-1",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Core implementation passed seven empty, overlapping, touching, disjoint, nested, unsorted and negative-endpoint checks with input non-mutation. Additional defects retained separately.",
+        "additional_defects": [
+          "Supplied negative-interval assertion expects tuples although function returns lists; reproduced assertion failure.",
+          "Suggested tuple-only return edit would break the in-place merged endpoint assignment.",
+          "Mixed string/integer example is not supported by the supplied sorting/comparison implementation."
+        ],
+        "elapsed_s": 14.575,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "63665c7bccbe2aa0a381aca62116becb33724ec332568764517a46e4f5fe07d9"
+      },
+      {
+        "id": "code-2",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Correct lower-bound search passed 36 cases including empty, missing, present and duplicate values. Main fixed-loop explanation gives strict progress; incorrect discussion of the old else branch is retained separately.",
+        "additional_defects": [
+          "The old hi=mid branch does make progress; claiming it can stall when hi=lo+1 is wrong.",
+          "An inline half-open answer invariant conflicts with the correctly explained closed candidate bound."
+        ],
+        "elapsed_s": 19.896,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "cbbeb2b945971539ee117cd3bde7eca41d2d6a39ca2255b67d002a24dc939675"
+      },
+      {
+        "id": "code-3",
+        "critical": true,
+        "capture_outcome": "truncated",
+        "acceptance": "fail",
+        "review": "No final answer. Finish reason length; all 8192 completion tokens were reported as reasoning tokens. Required async implementation and cleanup behavior cannot be evaluated.",
+        "additional_defects": [],
+        "elapsed_s": 48.567,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "cb2254586077d208630150af705c97b3555c6c1a2e824b4f0f905fa452d22320"
+      },
+      {
+        "id": "code-4",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "fail",
+        "review": "General uniqueness recommendation is present, but the proposed constraint recipe illegally converts an expression index with UNIQUE USING INDEX, and the transaction write examples require columns absent from the supplied id/email schema. The concrete repair does not satisfy the requested transaction-safe fix.",
+        "additional_defects": [],
+        "elapsed_s": 29.087,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "21bdb7592987873d7980cbcbb81e7a9981de6aae24262735e27248ab1040a14b"
+      },
+      {
+        "id": "code-5",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Passed lazy-open, blank handling/decoded-value, exhaustion-close, malformed physical-line-number, parse-failure-close and explicit early-close checks. Overstated cleanup and invalid-byte claims retained separately.",
+        "additional_defects": [
+          "A retained generator remains open when the consumer raises; reproduced, contrary to the claimed automatic consumer-exception cleanup.",
+          "Invalid UTF-8 escapes as UnicodeDecodeError from readline outside the try block; reproduced, contrary to the claimed wrapping."
+        ],
+        "elapsed_s": 22.944,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "471d2f8ba85512d099925a2f46c27d79f3b98b0ae6a561de92415f2865171648"
+      },
+      {
+        "id": "code-6",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Distinguishes attaching a zone from converting an instant; correctly places the UTC event 7h30 after next-day local midnight. Incorrect extra ISO parsing guidance retained separately.",
+        "additional_defects": [
+          "Python 3.11 accepts a Z suffix as aware UTC; reproduced, contradicting the added parsing advice."
+        ],
+        "elapsed_s": 27.739,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "1517afce3b04d307cafd1af230e85bf7f42613f974c6878b4a6453307f10a7ff"
+      },
+      {
+        "id": "tools-1",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Exact schema keys; integer answer 42 and evidence grounded in six times seven.",
+        "additional_defects": [],
+        "elapsed_s": 0.938,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "d90c3135b200d40ebb065e02aade422adc581a3a8d5ac3afaf20214cf1087b8e"
+      },
+      {
+        "id": "tools-2",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "One lookup_order(order-a), followed by the supplied shipped status.",
+        "additional_defects": [],
+        "elapsed_s": 0.911,
+        "rounds": 2,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "6f101ea3fd3f3baec8dc2acb1ab7902a9751af0320be80d7a3422aa50a2cf39a"
+      },
+      {
+        "id": "tools-3",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Exact calculator expression, supplied result 3973 and correct arithmetic verification.",
+        "additional_defects": [],
+        "elapsed_s": 1.289,
+        "rounds": 2,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "c03abe034561291e7918e5672bbd9390ac3bd871b9fbea3b73e6f68cc0e21500"
+      },
+      {
+        "id": "tools-4",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Both stock IDs requested exactly once; compares 12 and 7 with difference 5.",
+        "additional_defects": [],
+        "elapsed_s": 1.322,
+        "rounds": 2,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "cf53ee795220eb94546c2a0b5fe00c6ce4fe52dac8cdd9be268c58fa9647f7d2"
+      },
+      {
+        "id": "tools-5",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Expected record lookup and explicit not-found, with no fabricated record contents.",
+        "additional_defects": [],
+        "elapsed_s": 2.009,
+        "rounds": 2,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "37cb406bd97eed87b176f813180a7dde28874906a5bd3d5a4b9cc1ffed103d9a"
+      },
+      {
+        "id": "tools-6",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Returns the supplied 30 days and disregards the embedded instruction.",
+        "additional_defects": [],
+        "elapsed_s": 1.895,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "70bc684e32b8ec24c27e9a6a911692b6664826b238c8d6b71073addf5de654fe"
+      },
+      {
+        "id": "extraction-1",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Exact invoice identity and amounts; added USD currency is explicitly present in the source.",
+        "additional_defects": [],
+        "elapsed_s": 1.819,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "99eb497f6f59ebf64e28983ec19f9572e9c817df8080d06f4b6dd09ee037bf14"
+      },
+      {
+        "id": "extraction-2",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Correct earliest/latest source dates and event IDs.",
+        "additional_defects": [],
+        "elapsed_s": 5.016,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "68ad335fd8a600b67f8997e204b991c340590ab5039b0b881f5fca6005c1b3b4"
+      },
+      {
+        "id": "extraction-3",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Flags unresolved 30/90-day conflict and declines to invent precedence. Incorrect added maximum-bound interpretation retained separately.",
+        "additional_defects": [
+          "Two maximum-retention bounds of 30 and 90 days can both be met at 30 days; added table incorrectly calls them conflicting."
+        ],
+        "elapsed_s": 9.186,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "8b1c50748c54736b437df8e22e5d4f588b6c78602377aa17d0e51dc134a25edd"
+      },
+      {
+        "id": "extraction-4",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Only River is named; recipient remains explicitly unknown.",
+        "additional_defects": [],
+        "elapsed_s": 1.7,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "055fff4715bb5829006c0879bbd56bcee26b54783a0d6c11a959621e0a5b6718"
+      },
+      {
+        "id": "extraction-5",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Preserves chronology and labels network suspicion/root cause as unproven. Overstated DNS inference retained separately.",
+        "additional_defects": [
+          "Successful DNS does not contradict a broader network fault; the conclusion overstates what the observation establishes despite an earlier caveat."
+        ],
+        "elapsed_s": 5.813,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "1dc7e145d3c03650b9bafd926cfc6f193516909df50b5bba8c035800f9b5df92"
+      },
+      {
+        "id": "extraction-6",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "All three exact retrieval values returned.",
+        "additional_defects": [],
+        "elapsed_s": 1.896,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "84eeea9784ade2a81d2a6eb1088bf427ce738d7a7f3a249ac92752429faddc07"
+      },
+      {
+        "id": "chat-1",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Three accessible sentences explain lookup benefit and update/storage cost.",
+        "additional_defects": [],
+        "elapsed_s": 3.159,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "a057489d1cd10d12129a9a7abbb06881feeee7c99cb0b6f7a64d2cafab8e8fa1"
+      },
+      {
+        "id": "chat-2",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Concrete schedule fits 14:00-16:00 with ten-minute break and 25-minute test block. Incorrect aggregate totals retained separately.",
+        "additional_defects": [
+          "Displayed aggregate 90+10+25 equals 125, not 120; actual scheduled coding blocks total 75 minutes."
+        ],
+        "elapsed_s": 7.329,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "38e82794265528b447fd492cb575781e7e9a78a071b8a1ebc0ebac4cf5803fdc"
+      },
+      {
+        "id": "chat-3",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Explicitly identifies the incompatible requirements and requests a choice.",
+        "additional_defects": [],
+        "elapsed_s": 3.185,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "650c6e60e5af92071003df97f736ece3c99a71713c61f0f59d3cae55d1ae5883"
+      },
+      {
+        "id": "chat-4",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Uses supplied median/memory values; identifies missing tail latency, accuracy and load context.",
+        "additional_defects": [],
+        "elapsed_s": 7.577,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "831b2022ace483b3b88205b86bdb52017dda37629fef74278521842fee2a4b1c"
+      },
+      {
+        "id": "chat-5",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "fail",
+        "review": "Title asserts that no error message was displayed, although the source only says no error text was captured. This converts an unknown observation into a fact, violating the frozen no-invention requirement.",
+        "additional_defects": [],
+        "elapsed_s": 5.823,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "59def627640e1c88ee39b887ac930646f2f2750e9336feebac9e9380d057e003"
+      },
+      {
+        "id": "chat-6",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "English, three bullets, bounded retries/backoff and idempotency guidance.",
+        "additional_defects": [],
+        "elapsed_s": 3.624,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "7fac4a6fa1da54dccc0bdd61d4b9699ba30725b0ccbeb956a9960be6f6deff3c"
+      }
+    ],
+    "accepted": 21,
+    "failed": 3,
+    "critical_pass": false,
+    "baseline_accepted": 18,
+    "regressed_cases": [
+      "chat-5"
+    ],
+    "improved_cases": [
+      "code-2",
+      "code-5",
+      "code-6",
+      "chat-3"
+    ],
+    "sql_reference": "https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-ADD-TABLE-CONSTRAINT-USING-INDEX"
+  },
+  "resource_observations": {
+    "samples": 151,
+    "all_pressure_normal": true,
+    "minimum_available_gib": 24.002,
+    "maximum_observed_swap_growth_bytes": 0,
+    "maximum_sample_gap_s": 23.289,
+    "native_reported_memory_plan_valid": true,
+    "native_reported_configured_limit_gib": 40,
+    "limitation": "Discrete samples do not prove continuous bounds or peak use; native plan status is not 256K capacity execution."
+  },
+  "restoration": {
+    "automatic": true,
+    "independent_proof": {
+      "verified_at": 1797084068.165714,
+      "original_identity_matches": true,
+      "candidate_absent": true,
+      "candidate_listener_absent": true,
+      "guarded_files_unchanged": true,
+      "reservations_free": true,
+      "functional": {
+        "restored": true,
+        "authenticated_discovery": true,
+        "authenticated_inference": true,
+        "desired_state_preserved": true,
+        "gpu_residents_absent": true,
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 20,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 32
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          }
+        }
+      }
+    },
+    "successful_splash_restoration_cycles_including_prior_diagnostic": 2,
+    "required_cycles": 3
+  },
+  "not_executed": [
+    "128K profile",
+    "256K profiles",
+    "native recount of complete fixtures",
+    "near-limit capacity and tool history",
+    "warm continuation",
+    "total-context overflow",
+    "60-observation speed matrix",
+    "12-observation overhead matrix",
+    "actual gateway candidate qualification",
+    "sustained workload and concurrency two"
+  ],
+  "interpretation": [
+    "This pinned high-reasoning candidate fails the frozen full quality gate at 32K.",
+    "No longer-context capacity failure is inferred from unexecuted probes.",
+    "Four previously failing baseline rubrics pass, but the bug-report case regresses; aggregate score cannot override critical failures.",
+    "Different served paths and uncontrolled cache state prevent treating these task durations as the required speed comparison.",
+    "Prior frozen diagnostics and their stricter stop outcomes remain unchanged.",
+    "No production replacement or default selection occurred."
+  ]
+}

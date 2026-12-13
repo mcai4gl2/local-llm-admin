@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "status": "failed_strict_json_presentation_restored",
+  "archive": {
+    "sha256": "f7e17555eba252973d938d764c378a88b05c7a0b4ffaf999b4a102d8c90b2106",
+    "members": 19,
+    "bytes": 17908
+  },
+  "native_recount_cases": 16,
+  "overflow": {
+    "pass": true,
+    "http_status": 400,
+    "code": "context_length_exceeded",
+    "input_tokens": 30,
+    "requested_output_tokens": 262144
+  },
+  "capacity_1": {
+    "input_tokens": 253947,
+    "output_reservation": 8192,
+    "completion_tokens": 141,
+    "reasoning_tokens": 63,
+    "elapsed_seconds": 132.53947029076517,
+    "finish_reason": "stop",
+    "all_three_fact_values_exact": true,
+    "strict_json_pass": false,
+    "presentation": "single Markdown JSON fence",
+    "qualified": false
+  },
+  "resources": {
+    "samples": 105,
+    "minimum_available_gib": 23.599929809570312,
+    "all_pressure_normal": true,
+    "maximum_swap_growth_bytes": 0
+  },
+  "restoration": {
+    "independently_verified": true,
+    "successful_splash_diagnostic_restorations": 9
+  },
+  "next": "Use explicit response_format json_object; preserve input documents and strict retrieval criteria; recount and qualify new request configuration. No capacity qualification or production promotion yet."
+}

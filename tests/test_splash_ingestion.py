@@ -210,3 +210,19 @@ def test_snapshot_cursor_rejects_nonfinite_and_invalid_ids(tmp_path: Path, curso
     store = EngineTelemetryStore(tmp_path / "admin.sqlite")
     with pytest.raises(ValueError, match="cursor"):
         store.page(0, 200, before=cursor)
+
+
+def test_runtime_identity_is_retained_in_export_and_coverage(tmp_path: Path) -> None:
+    obs = observation(profile="qwen4-stock-4bit-256k")
+    record = bind_reading(obs, obs, document(), model="example/model",
+                          runtime_version="1.8.0", runtime_sha256="a" * 64)
+    assert record is not None
+    assert record["identity"]["runtime_version"] == "1.8.0"
+    old = bind_reading(obs, obs, document(), model="example/model",
+                       runtime_version="1.4.0", runtime_sha256="b" * 64)
+    assert old is not None and record["epoch"] != old["epoch"]
+    store = EngineTelemetryStore(tmp_path / "telemetry.db")
+    assert store.coverage(True, now=0)["runtime"] is None
+    store.record(record, now=10)
+    assert store.coverage(True, now=11)["runtime"] == "1.8.0"
+    assert store.readings(0, 20)[0]["identity"]["runtime_sha256"] == "a" * 64

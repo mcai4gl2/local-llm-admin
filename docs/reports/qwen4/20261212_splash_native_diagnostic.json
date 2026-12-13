@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "scope": "bounded direct-native 32K diagnostics; broader correctness stop before 128K/256K",
+  "outcome": "unqualified_original_restored",
+  "runtime": "Splash 1.8.0",
+  "profile": "qwen4-stock-4bit-32k-bf16",
+  "profile_fingerprint": "0633d1c1203dbe514462",
+  "loaded_context": 32768,
+  "declared_metal_ceiling_gib": 40,
+  "functional_cases": [
+    {
+      "id": "authenticated-models",
+      "accepted": true,
+      "outcome": null,
+      "status": 200,
+      "http_status": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "cached_tokens": null,
+      "finish_reason": null,
+      "elapsed_s": null,
+      "first_reasoning_s": null,
+      "first_answer_s": null
+    },
+    {
+      "id": "missing-key",
+      "accepted": true,
+      "outcome": null,
+      "status": 401,
+      "http_status": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "cached_tokens": null,
+      "finish_reason": null,
+      "elapsed_s": null,
+      "first_reasoning_s": null,
+      "first_answer_s": null
+    },
+    {
+      "id": "unknown-model",
+      "accepted": true,
+      "outcome": null,
+      "status": 404,
+      "http_status": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "cached_tokens": null,
+      "finish_reason": null,
+      "elapsed_s": null,
+      "first_reasoning_s": null,
+      "first_answer_s": null
+    },
+    {
+      "id": "stream-high",
+      "accepted": true,
+      "outcome": "completed",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": 29,
+      "completion_tokens": 24,
+      "reasoning_tokens": 21,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 0.1673995405435562,
+      "first_reasoning_s": 0.05627937521785498,
+      "first_answer_s": 0.16682604048401117
+    },
+    {
+      "id": "stream-low",
+      "accepted": true,
+      "outcome": "completed",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": 29,
+      "completion_tokens": 17,
+      "reasoning_tokens": 14,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 0.10565925016999245,
+      "first_reasoning_s": 0.04600250069051981,
+      "first_answer_s": 0.10521616786718369
+    },
+    {
+      "id": "stream-none",
+      "accepted": true,
+      "outcome": "completed",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": 30,
+      "completion_tokens": 2,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 0.07200295943766832,
+      "first_reasoning_s": null,
+      "first_answer_s": 0.04626316763460636
+    },
+    {
+      "id": "json-schema",
+      "accepted": true,
+      "outcome": "completed",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": 36,
+      "completion_tokens": 8,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 0.13387887552380562,
+      "first_reasoning_s": null,
+      "first_answer_s": 0.08976450003683567
+    },
+    {
+      "id": "vision-red",
+      "accepted": true,
+      "outcome": "completed",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": 101,
+      "completion_tokens": 2,
+      "reasoning_tokens": 0,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 0.14769179094582796,
+      "first_reasoning_s": null,
+      "first_answer_s": 0.12508416548371315
+    },
+    {
+      "id": "cancel-recover",
+      "accepted": true,
+      "outcome": "cancelled",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "reasoning_tokens": null,
+      "cached_tokens": null,
+      "finish_reason": null,
+      "elapsed_s": 0.06662437506020069,
+      "first_reasoning_s": 0.06639095768332481,
+      "first_answer_s": null
+    },
+    {
+      "id": "cancel-recovery",
+      "accepted": true,
+      "outcome": "completed",
+      "status": null,
+      "http_status": 200,
+      "prompt_tokens": 29,
+      "completion_tokens": 24,
+      "reasoning_tokens": 21,
+      "cached_tokens": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 0.14577287528663874,
+      "first_reasoning_s": 0.04519454203546047,
+      "first_answer_s": 0.14536800049245358
+    }
+  ],
+  "cancellation": {
+    "native_cancelled_counter_before": 0,
+    "native_cancelled_counter_after": 1,
+    "active_and_pending_requests_after": 0,
+    "successful_followup": true,
+    "partial_cancelled_usage": "unknown, not zero"
+  },
+  "task_review": {
+    "core_rubric_passes": [
+      "code-1",
+      "tools-2",
+      "extraction-1",
+      "chat-1"
+    ],
+    "code_core_cases_passed": 9,
+    "code_input_mutation_observed": false,
+    "additional_answer_defects": [
+      "Supplied negative-interval test expects tuples although the function returns lists; that test fails.",
+      "Optional merge_sorted variation references merged without initializing it."
+    ],
+    "scope": "four frozen core rubrics only; not full task-suite acceptance or a claim that every supplied code example works",
+    "capture_sha256": "28ce979463f9f3ff405563c05dea75b7e7627ce84af673358fc6d3e2f691359c"
+  },
+  "decision": {
+    "frozen_core_rubric_passes": 4,
+    "full_24_case_suite_completed": false,
+    "broader_answer_correctness": false,
+    "stop_reason": "Supplied code test fails and optional function references an undefined variable; stop rule applied without relabeling the four frozen core rubrics as failures."
+  },
+  "resources_while_ready": {
+    "samples": 113,
+    "minimum_available_gib": 28.239,
+    "pressure_always_normal": true,
+    "maximum_swap_growth_bytes": 0
+  },
+  "restoration": {
+    "automatic_retry_restoration_succeeded": true,
+    "authenticated_original_inference_verified": true,
+    "all_captured_semantic_intents_preserved": true,
+    "candidate_processes_and_listener_absent": true,
+    "reservations_released": true,
+    "within_original_deadline": true,
+    "completed_successful_candidate_restoration_cycles": 1,
+    "earlier_automatic_failure": "20261212_native_activation_failure.json"
+  },
+  "not_tested": [
+    "128K or 256K serving",
+    "near-limit generation and retrieval",
+    "overflow refusal: body frozen, inference not run after correctness stop",
+    "full speed and overhead matrices",
+    "final integrated gateway path",
+    "three successful restoration cycles",
+    "Ollama comparison"
+  ],
+  "evidence_sha256": {
+    "functional_capture": "f3cdf59de495e2d32d7dde9b21574f331a2012ddbafcd5445dd4ab9f5bbc4877",
+    "task_capture": "28ce979463f9f3ff405563c05dea75b7e7627ce84af673358fc6d3e2f691359c",
+    "private_window_bundle": "6865e776498cccceaad8f81c09929af256a7115dd5db6fce15c89e9cd8312be8"
+  },
+  "timing_limit": "Short diagnostic HTTP observations are not a speed benchmark or an engine ranking."
+}

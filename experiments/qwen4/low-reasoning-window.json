@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "approved": false,
+  "candidate": "Splash 1.8.0 with pinned stock Qwen4 4-bit and DFlash2",
+  "scope": "Matching original-service low-reasoning baseline, then complete 24-task native low-reasoning quality comparison at 32K; restore original",
+  "maximum_seconds": 7200,
+  "restoration_reserve_seconds": 1200,
+  "profiles": [
+    "qwen4-stock-4bit-32k-bf16"
+  ],
+  "source_high_suite_sha256": "0bd3093b0c8aa8097f2946d92d3cb2a686190f37f6c67eac31387c6e5be6c977",
+  "low_suite_sha256": "059777fb6524917f7683b863fc8e4a5b70f999351003368c79a1e5c71c87bc23",
+  "only_suite_change": "body.reasoning_effort high -> low in all 24 cases",
+  "request_timeout_seconds": 180,
+  "output_allowance": 8192,
+  "temperature": 0,
+  "seed": 0,
+  "quality_policy": "Original frozen critical rubrics and material-baseline-regression rule; preserve added defects separately. Stop on timeout, protocol, resource or ownership failure; preserve unexecuted cases.",
+  "baseline_policy": "Current original model through authenticated shared gateway, same low suite. Baseline failure does not rewrite high baseline or lower candidate rubrics; preserve partial result and its limits.",
+  "resource_policy": {
+    "native_allocation_ceiling_gib": 40,
+    "minimum_available_gib": 8,
+    "pressure": "normal",
+    "swap_rule": "stop above baseline plus 16 MiB for two observations"
+  },
+  "tools_sha256": "8004e9c9ba6c504f150c9a5404ba48a21f6aa6aaa2f51fa4cc27da54c0142f36",
+  "restoration": "existing tested owning supervisor plus independent original identity, authenticated inference, intents, protected-file hashes, candidate exit and reservation checks",
+  "excluded": [
+    "128K/256K activation",
+    "overflow",
+    "KV precision changes",
+    "performance ranking",
+    "production default change",
+    "candidate selection"
+  ],
+  "high_results": "All prior frozen suites and reports remain unchanged. Low cannot retroactively qualify high."
+}

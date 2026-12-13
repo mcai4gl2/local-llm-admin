@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "scope": "Ollama isolated preparation and disabled-window preflight only",
+  "prepared_at": 1797070420.586061,
+  "source_verification": {
+    "model": "qwen4:35b-a3b-dflash2-nvfp4",
+    "manifest_sha256": "43527c09f44fa6a1a93595f6f666bdd36de03411cb3eee8848dfc8c6f6087b56",
+    "verified_blobs": 1563,
+    "verified_bytes": 36682127728,
+    "runtime_executed": false
+  },
+  "runtime": {
+    "version": "0.40.22",
+    "archive_bytes": 193525367,
+    "archive_sha256": "52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042",
+    "binary_sha256": "b832300874dd6fa293feffe4c876266e7a3b01e403368bc2b1c4c7d58c0717e9",
+    "isolated_version_probe_passed": true,
+    "inference_server_started": false
+  },
+  "transfer_history": [
+    {
+      "outcome": "controlled offline restart",
+      "workers_before": 4,
+      "workers_after": 8,
+      "whole_blobs_retained": true
+    },
+    {
+      "outcome": "controlled offline restart",
+      "workers_before": 8,
+      "workers_after": 32,
+      "whole_blobs_retained": true
+    },
+    {
+      "outcome": "failed after active transfers drained",
+      "workers": 32,
+      "verified_blobs_retained": 743,
+      "verified_bytes_retained": 24644232281,
+      "root_cause": "unclassified; original diagnostic unavailable"
+    },
+    {
+      "outcome": "failed after active transfers drained",
+      "workers": 8,
+      "verified_blobs_retained": 1171,
+      "verified_bytes_retained": 33440727657,
+      "root_cause": "unclassified; secondary cancellation may have masked first error"
+    },
+    {
+      "outcome": "single missing blob verified",
+      "published_bytes": 9916536,
+      "historical_failure_explained": false
+    },
+    {
+      "outcome": "complete and whole store reverified",
+      "workers": 8,
+      "verified_blobs": 1563,
+      "verified_bytes": 36682127728
+    }
+  ],
+  "disabled_preflight": {
+    "approved_window": false,
+    "lifecycle_executed": false,
+    "original_identity_matches": true,
+    "protected_files_match": true,
+    "desired_state_matches": true,
+    "jobs_quality_admission_idle": true,
+    "gpu_residents_absent": true,
+    "candidates_absent": true,
+    "lifecycle_reservations_free": true,
+    "normal_pressure": true
+  },
+  "original_authenticated_discovery": true,
+  "original_authenticated_inference": true,
+  "validation": {
+    "full_suite_passed": 4052,
+    "skipped": 4,
+    "coverage_percent": 96.45,
+    "seconds": 968.77,
+    "focused_staging_tests": 28,
+    "private_lifecycle_capture_simulations": 71,
+    "ruff": "passed",
+    "strict_mypy": "passed"
+  },
+  "proposed_live_scope": {
+    "separate_approval_required": true,
+    "maximum_seconds": 7200,
+    "restoration_reserve_seconds": 1200,
+    "diagnostic_context": 32768,
+    "concurrency": 1,
+    "sampled_runner_stop_gib": 40,
+    "native_allocation_cap_verified": false,
+    "minimum_available_gib": 8,
+    "normal_memory_pressure_required": true,
+    "sustained_swap_growth_stop": true
+  },
+  "qualification": {
+    "qualified": false,
+    "selected": false,
+    "required_context": 262144,
+    "context_capacity_tested": false,
+    "speed_ranked": false,
+    "gateway_integration_tested": false,
+    "ollama_restoration_cycles_completed": 0
+  },
+  "limitations": [
+    "Reported context is a soft setting until input-plus-output refusal is demonstrated.",
+    "Runner memory is cached with no exported sample timestamp; polling may miss transient overshoot.",
+    "No native 40 GiB hard allocation cap is established.",
+    "Native bearer authentication and cancellation counters are not established.",
+    "Simulation and restored-original checks are not a live challenger lifecycle cycle.",
+    "Prior Splash correctness stop and failed restoration evidence remain unchanged."
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 2,
+  "runtime_version": "1.8.0",
+  "runtime_sha256": "b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+  "asset_roots": [
+    "/Volumes/Models/qwen4-pilot/assets"
+  ],
+  "profiles": {
+    "qwen4-stock-4bit-32k-bf16": {
+      "label": "Qwen4 stock 4-bit \u00b7 32K \u00b7 BF16 KV (unqualified)",
+      "cohort": "qwen4-stock-4bit",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "aliases": [
+        "local-qwen"
+      ],
+      "target": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/mlx-community/Qwen4-35B-A3B-4bit",
+        "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+        "sha256": "1dfe4d372336b07796ffec8ba8f561129a9aab5f5f5d7b0c947a147e182605fe"
+      },
+      "draft": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344"
+      },
+      "prepared": "qwen4-stock-4bit-32k-bf16",
+      "max_context": 32768,
+      "memory_gib": 40,
+      "kv_format": "bf16",
+      "state_format": "fp32",
+      "reasoning": true,
+      "execution": {
+        "cached_states": "exact",
+        "activations": "bf16",
+        "ple_memory": "2G",
+        "ple_file_cache": "off",
+        "expert_memory": "off",
+        "max_concurrent_requests": 1
+      }
+    },
+    "qwen4-stock-4bit-128k-bf16": {
+      "label": "Qwen4 stock 4-bit \u00b7 128K \u00b7 BF16 KV (unqualified)",
+      "cohort": "qwen4-stock-4bit",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "aliases": [
+        "local-qwen"
+      ],
+      "target": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/mlx-community/Qwen4-35B-A3B-4bit",
+        "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+        "sha256": "1dfe4d372336b07796ffec8ba8f561129a9aab5f5f5d7b0c947a147e182605fe"
+      },
+      "draft": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344"
+      },
+      "prepared": "qwen4-stock-4bit-128k-bf16",
+      "max_context": 131072,
+      "memory_gib": 40,
+      "kv_format": "bf16",
+      "state_format": "fp32",
+      "reasoning": true,
+      "execution": {
+        "cached_states": "exact",
+        "activations": "bf16",
+        "ple_memory": "2G",
+        "ple_file_cache": "off",
+        "expert_memory": "off",
+        "max_concurrent_requests": 1
+      }
+    },
+    "qwen4-stock-4bit-256k-bf16": {
+      "label": "Qwen4 stock 4-bit \u00b7 256K \u00b7 BF16 KV (unqualified)",
+      "cohort": "qwen4-stock-4bit",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "aliases": [
+        "local-qwen"
+      ],
+      "target": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/mlx-community/Qwen4-35B-A3B-4bit",
+        "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+        "sha256": "1dfe4d372336b07796ffec8ba8f561129a9aab5f5f5d7b0c947a147e182605fe"
+      },
+      "draft": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344"
+      },
+      "prepared": "qwen4-stock-4bit-256k-bf16",
+      "max_context": 262144,
+      "memory_gib": 40,
+      "kv_format": "bf16",
+      "state_format": "fp32",
+      "reasoning": true,
+      "execution": {
+        "cached_states": "exact",
+        "activations": "bf16",
+        "ple_memory": "2G",
+        "ple_file_cache": "off",
+        "expert_memory": "off",
+        "max_concurrent_requests": 1
+      }
+    },
+    "qwen4-stock-4bit-256k-int8": {
+      "label": "Qwen4 stock 4-bit \u00b7 256K \u00b7 INT8 KV (unqualified)",
+      "cohort": "qwen4-stock-4bit",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "aliases": [
+        "local-qwen"
+      ],
+      "target": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/mlx-community/Qwen4-35B-A3B-4bit",
+        "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+        "sha256": "1dfe4d372336b07796ffec8ba8f561129a9aab5f5f5d7b0c947a147e182605fe"
+      },
+      "draft": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344"
+      },
+      "prepared": "qwen4-stock-4bit-256k-int8",
+      "max_context": 262144,
+      "memory_gib": 40,
+      "kv_format": "int8",
+      "state_format": "fp32",
+      "reasoning": true,
+      "execution": {
+        "cached_states": "exact",
+        "activations": "bf16",
+        "ple_memory": "2G",
+        "ple_file_cache": "off",
+        "expert_memory": "off",
+        "max_concurrent_requests": 1
+      }
+    },
+    "qwen4-stock-4bit-256k-nvfp4": {
+      "label": "Qwen4 stock 4-bit \u00b7 256K \u00b7 NVFP4 KV (unqualified)",
+      "cohort": "qwen4-stock-4bit",
+      "model": "mlx-community/Qwen4-35B-A3B-4bit",
+      "aliases": [
+        "local-qwen"
+      ],
+      "target": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/mlx-community/Qwen4-35B-A3B-4bit",
+        "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+        "sha256": "1dfe4d372336b07796ffec8ba8f561129a9aab5f5f5d7b0c947a147e182605fe"
+      },
+      "draft": {
+        "path": "/Volumes/Models/qwen4-pilot/assets/incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344"
+      },
+      "prepared": "qwen4-stock-4bit-256k-nvfp4",
+      "max_context": 262144,
+      "memory_gib": 40,
+      "kv_format": "nvfp4",
+      "state_format": "fp32",
+      "reasoning": true,
+      "execution": {
+        "cached_states": "exact",
+        "activations": "bf16",
+        "ple_memory": "2G",
+        "ple_file_cache": "off",
+        "expert_memory": "off",
+        "max_concurrent_requests": 1
+      }
+    }
+  }
+}

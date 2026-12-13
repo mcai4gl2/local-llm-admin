@@ -1,6 +1,4 @@
 # Active work
 
-No implementation is in progress.
-
-Completed implementations belong in the [archive](../archive/README.md). Delivery checks
-remain in the PR; proposed or deferred scope belongs in [backlog](../backlog/README.md).
+No active implementation plans. Completed work is in the [archive](../archive/README.md);
+proposed or deferred scope is in [backlog](../backlog/README.md).

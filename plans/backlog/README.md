@@ -13,3 +13,5 @@
 
 Backlog items are not current implementation commitments. Move a scoped plan into
 [active](../active/README.md) when work begins.
+
+- [Qwen4 optional follow-up](platform/20261213_qwen4-followup.md): deployed at 256K/concurrency one; choose a concrete need before broader quality, context, concurrency, cache or challenger work.

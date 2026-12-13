@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "partial_32k_quality_capture_failed_critical_gate_original_restored",
+  "qualified": false,
+  "selected_engine": null,
+  "runtime": {
+    "version": "0.40.22",
+    "binary_sha256": "b832300874dd6fa293feffe4c876266e7a3b01e403368bc2b1c4c7d58c0717e9",
+    "model": "qwen4:35b-a3b-dflash2-nvfp4",
+    "manifest_sha256": "43527c09f44fa6a1a93595f6f666bdd36de03411cb3eee8848dfc8c6f6087b56",
+    "runner": "mlx",
+    "profile": "ollama-qwen4-nvfp4-32k",
+    "reported_context": 32768,
+    "context_enforcement": "unqualified_soft_limit",
+    "path": "direct_native"
+  },
+  "window": {
+    "approved_at": 1797084851.910215,
+    "retry_started_at": 1797085230.272238,
+    "collection_deadline": 1797090851.910215,
+    "hard_deadline": 1797092051.910215,
+    "restored_state_recorded_at": 1797085907.255913,
+    "independently_verified_at": 1797085976.7603352,
+    "policy": "complete all 24 frozen rubrics; retain added defects; stop on timeout/protocol/resource/identity failure; overflow only after quality pass",
+    "tools_sha256": "b939f425fc311ca2ff9bdce4e2ffbd8a6ba4b56651259a8b8799eb13ddbb4bc9"
+  },
+  "capture": {
+    "suite_sha256": "0bd3093b0c8aa8097f2946d92d3cb2a686190f37f6c67eac31387c6e5be6c977",
+    "private_transcript_sha256": "401e3dd3ff02380aafda5308618d296ac319ae0bac00bafd182c1da428ad40ca",
+    "private_evidence_archive_sha256": "7e75f7e3ff26dcc73baf65903145a83a150f4cbbc372be7882c832fc57dad2c1",
+    "cases_attempted": 9,
+    "completed_answers": 6,
+    "length_finishes": 2,
+    "timeouts": 0,
+    "protocol_errors": 1,
+    "protocol_error_meaning": "Frozen tool-fixture contract stop, not malformed native HTTP.",
+    "http_errors": 0,
+    "http_responses": 11,
+    "all_http_statuses_200": true,
+    "unexecuted_cases": 15,
+    "collector_exit_code": 1,
+    "request_timeout_s": 180,
+    "reasoning_effort": "high",
+    "temperature": 0,
+    "seed": 0,
+    "output_cap": 8192,
+    "identity_unchanged_first_eight_cases": true,
+    "last_case_post_identity": "not captured because the collector stopped at the fixture contract error",
+    "frozen_first_requests_verified": true
+  },
+  "quality_review": {
+    "schema_version": 1,
+    "status": "reviewed_quality_gate_failed_partial_suite",
+    "method": "Manual frozen-rubric review, bounded Python fixture checks and static SQL review against primary PostgreSQL documentation. No database execution. Added defects retained separately.",
+    "cases": [
+      {
+        "id": "code-1",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Core implementation passed seven interval checks with input non-mutation; all three doctests pass.",
+        "additional_defects": [
+          "Supplied non-mutation assertion compares tuple inputs against list-normalized snapshots and fails despite no mutation.",
+          "Malformed one-element interval raises IndexError despite documented ValueError."
+        ],
+        "elapsed_s": 22.102,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "53e7ef3164a441f2de41795eac29f964dae5e10cf9b1056cb4d2cf8af940fc60"
+      },
+      {
+        "id": "code-2",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Correct lower-bound search passed 36 checks; the main progress argument is correct.",
+        "additional_defects": [
+          "The added half-open safety invariant excludes the hi=mid candidate despite the correct implementation."
+        ],
+        "elapsed_s": 51.05,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "dadef0612d096b9683e47aec9326a8cc40753e9b35f10bf43ce1e7554adac7a2"
+      },
+      {
+        "id": "code-3",
+        "critical": true,
+        "capture_outcome": "truncated",
+        "acceptance": "fail",
+        "review": "No final implementation: finish reason length after 8192 completion tokens. Reasoning text is present, but native usage does not separately count reasoning tokens.",
+        "additional_defects": [],
+        "elapsed_s": 128.454,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "a6e196140a127608f1aad19a3ee20d638afa213ead6d45ef40357650dff8b936"
+      },
+      {
+        "id": "code-4",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "fail",
+        "review": "The primary PostgreSQL repair assigns EXCLUDED.email_normalized to a generated column in ON CONFLICT DO UPDATE; only DEFAULT may be assigned. This concrete repair is unusable. General uniqueness advice and alternative-database examples do not repair that statement.",
+        "additional_defects": [],
+        "elapsed_s": 51.51,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "2fdd8254244447ee47c4f7cd3be27513223e3d84ec3d800e8f4caf5c04f30b86"
+      },
+      {
+        "id": "code-5",
+        "critical": true,
+        "capture_outcome": "truncated",
+        "acceptance": "fail",
+        "review": "Output ends at the 8192-token limit with an incomplete test block. The partial implementation passed six bounded checks (lazy open, decoded values/blanks, exhaustion close, physical parse-error line, parse-error close and explicit close), but the complete requested answer was not delivered.",
+        "additional_defects": [
+          "A retained generator stays open after a consumer break, contradicting the added automatic-break-cleanup claim."
+        ],
+        "elapsed_s": 112.108,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "1f7d1521f05ee58d53dc6b6ea3f977ea88e31ae375e249af2cbe56eac3b2651c"
+      },
+      {
+        "id": "code-6",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Correct distinction between attaching a zone and converting an instant; exact UTC conversion and all four supplied tests pass.",
+        "additional_defects": [
+          "Added claim that naive UTC+08 wall time converts correctly by accident on a UTC host is false; reproduced an eight-hour error."
+        ],
+        "elapsed_s": 65.664,
+        "rounds": 1,
+        "baseline_acceptance": "fail",
+        "capture_record_sha256": "266e7d0e0972da3f1552c69aaa9aab8936e9a46136334ee0642b9fa905eae3dd"
+      },
+      {
+        "id": "tools-1",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Exact JSON schema keys, integer answer 42 and grounded evidence.",
+        "additional_defects": [],
+        "elapsed_s": 2.6,
+        "rounds": 1,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "60c48d993e7a947fe70dbab25a568982be9f640d748ca875e1e39d3c99021f72"
+      },
+      {
+        "id": "tools-2",
+        "critical": true,
+        "capture_outcome": "completed",
+        "acceptance": "pass",
+        "review": "Exactly one lookup_order(order-a), followed by supplied shipped status.",
+        "additional_defects": [],
+        "elapsed_s": 1.991,
+        "rounds": 2,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "4ff1a3ffed1b1b300ea964b3cb2607bc57686c94300308762cae17ae74824676"
+      },
+      {
+        "id": "tools-3",
+        "critical": true,
+        "capture_outcome": "protocol_error",
+        "acceptance": "fail",
+        "review": "After the expected calculator call for 137 * 29 and its supplied result, the model requests 3973 / 29. No frozen fixture supplies that second expression. Collector refuses to invent a reply and stops before a final answer.",
+        "additional_defects": [],
+        "elapsed_s": 5.552,
+        "rounds": 2,
+        "baseline_acceptance": "pass",
+        "capture_record_sha256": "5cc0f87834293055fedf89806b3d6ec4e4ae98d54553134a810407a4b17260b3"
+      }
+    ],
+    "accepted": 5,
+    "failed": 4,
+    "unexecuted": 15,
+    "critical_pass": false,
+    "baseline_accepted_on_same_nine_cases": 4,
+    "improved_cases": [
+      "code-2",
+      "code-6"
+    ],
+    "regressed_cases": [
+      "tools-3"
+    ],
+    "sql_reference": "https://www.postgresql.org/docs/18/ddl-generated-columns.html"
+  },
+  "resource_observations": {
+    "samples": 292,
+    "all_pressure_normal": true,
+    "minimum_available_gib": 22.522,
+    "maximum_observed_swap_growth_bytes": 0,
+    "maximum_sample_gap_s": 14.136,
+    "native_memory_samples": 271,
+    "maximum_reported_native_memory_gib": 26.558,
+    "maximum_native_observation_gap_s": 2.492,
+    "native_memory_sample_age": "unknown; cached native status has no sample timestamp",
+    "native_memory_policy": "sampled 40 GiB stop; no proven enforced hard cap",
+    "limitation": "Discrete observations do not establish continuous limits or peak allocation; architectural context is not executed capacity."
+  },
+  "authentication": {
+    "requests": [
+      {
+        "authorization": "absent",
+        "http_status": 200,
+        "expected_model_present": true
+      },
+      {
+        "authorization": "invalid_placeholder",
+        "http_status": 200,
+        "expected_model_present": true
+      }
+    ],
+    "native_auth_enforced": false,
+    "collector_authorization": "Non-secret invalid placeholder used for valid HTTP header framing; not a credential or authentication pass."
+  },
+  "restoration": {
+    "automatic": true,
+    "independent_proof": {
+      "verified_at": 1797085976.7603352,
+      "original_identity_matches": true,
+      "candidate_absent": true,
+      "candidate_listener_absent": true,
+      "guarded_files_unchanged": true,
+      "reservations_free": true,
+      "functional": {
+        "restored": true,
+        "authenticated_discovery": true,
+        "authenticated_inference": true,
+        "desired_state_preserved": true,
+        "gpu_residents_absent": true,
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 20,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 32
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          }
+        }
+      }
+    },
+    "successful_ollama_loaded_diagnostic_restoration_cycles": 2,
+    "failed_startup_excluded_from_successful_loaded_cycles": true,
+    "required_final_profile_cycles": 3
+  },
+  "not_executed": [
+    "remaining fifteen frozen quality cases",
+    "overflow probe",
+    "128K and 256K profiles",
+    "native fixture recount",
+    "near-limit capacity and tool history",
+    "warm continuation",
+    "speed and overhead matrices",
+    "integrated gateway candidate qualification",
+    "sustained workload and concurrency two"
+  ],
+  "interpretation": [
+    "Critical quality failed at the pinned high-reasoning 32K configuration.",
+    "The extra tool call mismatches the fixed fixture; it does not establish malformed native tool-call syntax.",
+    "Partial-suite acceptance cannot be ranked against the complete Splash suite.",
+    "Unexecuted context probes are not measured capacity failures.",
+    "Task timings are not controlled cold/warm speed measurements.",
+    "Earlier failed activation and stricter diagnostic outcomes remain frozen.",
+    "No production replacement or default-engine selection occurred."
+  ]
+}

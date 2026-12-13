@@ -4,7 +4,7 @@ Splash is opt-in and is not installed or started by this repository. MLX remains
 default. Current example profiles use 128K context (131072 total tokens), reasoning on, BF16 KV / FP32 recurrent state,
 no disk cache and idle release off. GPU sidecars and other engines must be stopped.
 
-Use the original pinned 1.4.0 standalone runtime; see
+The schema-1 catalog uses the original pinned 1.4.0 standalone runtime; see
 [inventory](../environment/splash.txt) and [Phase 2 plan](../../plans/archive/splash/20261027_splash-phase2-adapter-and-host-integration.md).
 Do not use instrumented Phase 0 packages or silently substitute checkpoints.
 After independently verifying the release archive checksum and unpacked original runtime,
@@ -237,3 +237,33 @@ full engines or infer model identity from a listening port.
 With private `etc/engine-ports.json`, startup excludes the configured MLX and Strata
 native ports rather than treating the shared 8080 listener as a GPU owner. Splash
 refuses a mismatch between that topology and its own private serving port.
+
+## Qwen4 pilot migration
+
+Schema 2 adds the pinned 1.8.0 Qwen4 pilot, explicit 32K/128K/256K profiles and
+BF16/INT8/NVFP4 KV variants. See the [pilot guide](../../experiments/qwen4/README.md)
+and `etc/profiles.qwen4.example.json`. These are unqualified configurations; do not
+select them as a production default. Runtime, catalog and preparation receipts
+must migrate and roll back together after owned stop proof. Schema 1 and its
+historical fingerprints remain unchanged.
+
+### Explicit total-context admission
+
+Splash 1.8.0 normally clamps the output ceiling to the space left by the rendered
+prompt. A schema-2 catalog may opt into `"context_policy": "strict_total_budget_v1"`
+at its top level. This changes each profile fingerprint and requires the same field
+in `etc/runtime.json`. The audited frontend overlay rejects input plus requested output
+above the loaded context with HTTP 400 / `context_length_exceeded`; an omitted output
+budget still uses the remaining space. Exact-boundary requests remain valid.
+
+After proving the runtime is stopped, review `ops/splash_context_guard.py RUNTIME`
+and apply with `--apply`. The installer accepts only the pinned upstream source, retains
+an immutable `.py.upstream` backup, and refuses symlinks, source drift or an ownership
+record. It invalidates frontend bytecode; guarded launches force Python to verify
+hash-based bytecode against source, including release pycs marked unchecked. Independently
+verify absence of unrecorded processes before applying. Update
+the catalog and runtime receipt together before launch. Profile loading and readiness
+verify the exact patched source even when asset inspection is disabled. The receipt's
+archive digest continues to identify the upstream archive; the context policy separately
+identifies the local overlay. This is an admission rule for the fixed configured context,
+not permission to change context dynamically outside the owning lifecycle.

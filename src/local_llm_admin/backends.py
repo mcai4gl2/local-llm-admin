@@ -32,7 +32,7 @@ from .engines import STRATA_PACKS, ComfyClient, StrataClient, TransitionRefused
 from .jobs import Step
 from .mlx import MlxClient, build_command, is_serving, validate_name
 from .splash import SplashClient
-from .splash_profiles import profile_name, runtime_precision_matches
+from .splash_profiles import profile_name
 
 
 def process_generation(pid: int | None) -> dict[str, Any] | None:
@@ -616,11 +616,7 @@ class SplashBackend:
             and type(instance.get("pid")) is int
             and instance.get("pid") == controller.pid
             and instance.get("model") == profile.model
-            and type(health.get("maximum_context_tokens")) is int
-            and health.get("maximum_context_tokens") == profile.max_context
-            and runtime_precision_matches(
-                health, kv_format=profile.kv_format, state_format=profile.state_format
-            )
+            and profile.matches_status(health)
             and isinstance(weights, dict)
             and health.get("ready") is True
             and not (weights.get("released") or weights.get("restoring"))

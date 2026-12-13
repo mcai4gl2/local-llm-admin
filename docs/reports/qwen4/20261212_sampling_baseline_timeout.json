@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "original_baseline_timeout_candidate_not_activated_original_verified",
+  "qualified": false,
+  "selected_engine": null,
+  "configuration": {
+    "max_tokens": 8192,
+    "reasoning_effort": "high",
+    "temperature": 1.0,
+    "seed": 0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "thinking_token_budget": 4096
+  },
+  "capture": {
+    "suite_sha256": "9e8a1bd8f1f7a37db5c2e1403556670e161fe21da7c18ddb46aa43ac18bf0fba",
+    "baseline_attempted": 4,
+    "baseline_completed": 3,
+    "timeouts": 1,
+    "request_timeout_s": 180,
+    "candidate_activated": false,
+    "private_transcript_sha256": "917ff8ef1876a69039d153de689203a5038e06650367cfed7e8f42c6ad3b089a",
+    "private_archive_sha256": "2b9d6785614e5ef3bad6c17c34a7c833175a1b31c6151ced054ec692078f2fdb",
+    "archive_member_digests_verified": 11
+  },
+  "baseline_review": {
+    "status": "partial_timeout_stop",
+    "accepted": 2,
+    "failed": 2,
+    "unexecuted": 20,
+    "cases": [
+      {
+        "id": "code-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Seven interval and non-mutation checks pass.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 85.777
+      },
+      {
+        "id": "code-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "36 search checks pass, with correct lower-bound invariant and strict-decrease proof.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 91.078
+      },
+      {
+        "id": "code-3",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Reproduction confirms a failed child does not cancel a blocked sibling or propagate until external cancellation; gather(return_exceptions=True) waits for all before inspecting errors.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 128.679
+      },
+      {
+        "id": "code-4",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "No completed answer within the fixed 180-second request limit. Timeout ends the baseline capture.",
+        "additional_defects": [],
+        "capture_outcome": "timeout",
+        "elapsed_s": 180.002
+      }
+    ]
+  },
+  "resource_observations": {
+    "samples": 338,
+    "all_pressure_normal": true,
+    "minimum_available_gib": 22.628,
+    "maximum_observed_swap_growth_bytes": 0,
+    "maximum_sample_gap_s": 2.022,
+    "limitation": "Discrete samples, not continuous-bound proof."
+  },
+  "original_service": {
+    "verified_at": 1797089047.231793,
+    "original_identity_matches": true,
+    "original_processes_unchanged": true,
+    "candidate_absent": true,
+    "guarded_files_unchanged": true,
+    "functional": {
+      "restored": true,
+      "authenticated_discovery": true,
+      "authenticated_inference": true,
+      "desired_state_preserved": true,
+      "gpu_residents_absent": true,
+      "usage": {
+        "prompt_tokens": 59,
+        "completion_tokens": 20,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "The original service remained selected with unchanged process identity; no candidate restoration cycle occurred.",
+    "This baseline is incomplete and cannot support a full material-regression comparison.",
+    "Candidate quality may be captured in a separately scoped window; neither capture alone qualifies deployment.",
+    "The local half-output thinking budget was honored in completed responses; it is not an upstream recommendation."
+  ]
+}

@@ -46,6 +46,7 @@ async def _upstream_refusal(
     on_document: Callable[[dict[str, Any]], None] | None = None,
 ) -> JSONResponse:
     message = "Selected engine refused the request"
+    code = "upstream_error"
     body = bytearray()
     try:
         async with asyncio.timeout(0.2):
@@ -62,6 +63,16 @@ async def _upstream_refusal(
                     reason = error.get("message") if isinstance(error, dict) else None
                     if (
                         response.status_code == 400
+                        and isinstance(error, dict)
+                        and error.get("code") in ("context_length_exceeded", "context_window_exceeded")
+                    ):
+                        code = "context_length_exceeded"
+                        message = (
+                            "Requested input and output exceed the selected model context limit. "
+                            "Reduce the conversation or output allowance."
+                        )
+                    if (
+                        response.status_code == 400
                         and isinstance(reason, str)
                         and reason.startswith("this server was started without the vision encoder")
                         and reason.endswith("so it cannot read images")
@@ -72,15 +83,18 @@ async def _upstream_refusal(
                         )
     except (httpx.HTTPError, ValueError, TimeoutError):
         pass
-    return _error(response.status_code, "upstream_error", message)
+    return _error(response.status_code, code, message)
 
 
 def _frame(
     frame: bytes, model: str, on_event: Callable[[dict[str, Any]], None] | None = None,
+    on_done: Callable[[], None] | None = None,
 ) -> bytes:
     lines = frame.splitlines()
     data = b"\n".join(line[5:].lstrip(b" ") for line in lines if line.startswith(b"data:"))
     if not data or data == b"[DONE]":
+        if data == b"[DONE]" and on_done is not None:
+            on_done()
         return frame + b"\n\n"
     document = json.loads(data)
     if not isinstance(document, dict):
@@ -101,6 +115,7 @@ def _frame(
 async def _events(
     response: httpx.Response, model: str,
     on_event: Callable[[dict[str, Any]], None] | None = None,
+    on_done: Callable[[], None] | None = None,
 ) -> AsyncIterator[bytes]:
     pending = bytearray()
     lines: list[bytes] = []
@@ -116,12 +131,12 @@ async def _events(
             if line:
                 lines.append(line)
             else:
-                yield _frame(b"\n".join(lines), model, on_event)
+                yield _frame(b"\n".join(lines), model, on_event, on_done)
                 lines, size = [], 0
         if size + len(pending) > MAX_EVENT_BYTES:
             raise ValueError("upstream event too large")
     if pending or lines:
-        yield _frame(b"\n".join([*lines, bytes(pending)]), model, on_event)
+        yield _frame(b"\n".join([*lines, bytes(pending)]), model, on_event, on_done)
 
 
 def create_inference_app(
@@ -166,10 +181,15 @@ def create_inference_app(
         except (BackendUnavailable, ValueError, OSError):
             return _error(503, "unavailable", "No verified ready engine is available")
         ids = dict.fromkeys([settings.inference_model_id, ACTIVE_MODEL_ID, descriptor.target.model])
+        loaded = descriptor.identity.get("loaded_context")
+        capacity = {"max_model_len": loaded} if type(loaded) is int and loaded > 0 else {}
         return JSONResponse(
             {
                 "object": "list",
-                "data": [{"id": name, "object": "model", "owned_by": "local"} for name in ids],
+                "data": [
+                    {"id": name, "object": "model", "owned_by": "local", **capacity}
+                    for name in ids
+                ],
             }
         )
 
@@ -303,13 +323,24 @@ def create_inference_app(
 
                 async def stream() -> AsyncIterator[bytes]:
                     assert response is not None
+                    done = False
+
+                    def finished() -> None:
+                        nonlocal done
+                        done = True
+                        # Clients may close immediately after DONE, before HTTP EOF.
+                        trace.terminal("upstream_error" if trace.stream_error else "completed", 200)
+
                     try:
-                        async for event in _events(response, model, trace.observe_document):
+                        async for event in _events(response, model, trace.observe_document, finished):
                             yield event
+                            if done:
+                                break
                         trace.terminal("upstream_error" if trace.stream_error else "completed", 200)
                     except (asyncio.CancelledError, GeneratorExit):
-                        gate.mark_native_cleanup_unverified()
-                        trace.terminal("disconnected", 200)
+                        if not done:
+                            gate.mark_native_cleanup_unverified()
+                            trace.terminal("disconnected", 200)
                         raise
                     except httpx.TimeoutException:
                         gate.mark_native_cleanup_unverified()

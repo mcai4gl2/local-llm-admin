@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "scope": "first native window activation attempt; candidate never launched",
+  "started_at": 1797060921.565938,
+  "restored_at": 1797061114.318113,
+  "outcome": "activation_failed_original_restored",
+  "failures": [
+    {
+      "phase": "activation",
+      "cause": "Engine-off restored OCR from desired running intent; pilot stopped embedding only, so the exclusive resident guard correctly refused."
+    },
+    {
+      "phase": "automatic_restoration",
+      "cause": "The remaining OCR resident also blocked original startup."
+    },
+    {
+      "phase": "manual_restoration",
+      "cause": "After original startup, API selection returned 409 because that engine was already active; scoped intent restoration was required."
+    }
+  ],
+  "recovery": {
+    "candidate_absence_verified": true,
+    "exited_supervisor_reservation_retained_after_identity_check": true,
+    "ocr_stopped_through_owner": true,
+    "original_runtime_and_profile_restored": true,
+    "only_window_owned_engine_off_intent_row_restored": true,
+    "authenticated_original_discovery_and_inference": true,
+    "semantic_intent_preserved": true
+  },
+  "qualification": {
+    "candidate_started": false,
+    "native_functional_tested": false,
+    "capacity_tested": false,
+    "speed_tested": false,
+    "automatic_restoration_passed": false
+  },
+  "followup": "Private procedure corrected with six failing-before-fix regressions; 28 simulations passed. Retry remains inside the same original approved deadline."
+}

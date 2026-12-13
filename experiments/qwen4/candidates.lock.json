@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "Runtime archives verified; Splash 32K diagnostic retained separately; no candidate qualified at 256K",
+  "splash": {
+    "version": "1.8.0",
+    "asset": "splash-1.8.0-arm64-macos26.tar.gz",
+    "sha256": "b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+    "source": "https://github.com/incoai/splash/releases/expanded_assets/1.8.0",
+    "archive_bytes": 121100167,
+    "native_sha256": "b7612798225aeab512b86d2a73c84e724dbbb2dcbb4086df0786674891644aa0",
+    "verification": "independently downloaded archive SHA-256 matched; native payload hashed; no candidate server launched"
+  },
+  "ollama": {
+    "version": "0.40.22",
+    "asset": "ollama-darwin.tgz",
+    "sha256": "52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042",
+    "source": "https://github.com/ollama/ollama/releases/expanded_assets/v0.40.22",
+    "model": "qwen4:35b-a3b-dflash2-nvfp4",
+    "manifest_sha256": "43527c09f44fa6a1a93595f6f666bdd36de03411cb3eee8848dfc8c6f6087b56",
+    "manifest_url": "https://registry.ollama.ai/v2/library/qwen4/manifests/sha256:43527c09f44fa6a1a93595f6f666bdd36de03411cb3eee8848dfc8c6f6087b56",
+    "manifest_bytes": 338012,
+    "declared_blob_bytes": 36682127728,
+    "layer_count": 1562,
+    "runner": "mlx",
+    "format": "safetensors",
+    "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "digest": "sha256:875861c7a4b2ed830e211122427c4724f5c7806061eee9c662a030b172975260",
+      "size": 409
+    },
+    "source_audit": {
+      "https://github.com/ollama/ollama/blob/v0.40.22/api/types.go": {
+        "blob_sha": "bce5fa7ee1eb9337ff3ba4110839fc6700ff1c81"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/server/routes.go": {
+        "blob_sha": "28aa81d1c6e22ca5e5be27edb8d0c6d6e54030b0"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/openai/openai.go": {
+        "blob_sha": "52324a48811111f463de9d15578cf4e22c99274f"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/mlxrunner/client.go": {
+        "blob_sha": "4b32086d7ae1f089e1f267de7fb59fc2c417c6f6"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/mlxrunner/server.go": {
+        "blob_sha": "ad7060597aa2ccce7f8bde858c2d57dcaf095a52"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/mlxrunner/runner.go": {
+        "blob_sha": "cfb8bea40320050c86ea7903459adbe908796f05"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/mlxrunner/pipeline.go": {
+        "blob_sha": "48734836d866d0d56a517e16b3a5482aa90224f0"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/server/prompt.go": {
+        "blob_sha": "a257eddafc987e6b7060ff73c7badabb74def577"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/manifest/paths.go": {
+        "blob_sha": "cf3bfa2569bf1a3fbc69ef12455566e259515a2d"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/server/images.go": {
+        "blob_sha": "d6030420b7a5d998450e9fda5d6016ea0443c516"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/cmd/cmd.go": {
+        "blob_sha": "c895b125f8a912f43112f7edb247efc2f112731b"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/envconfig/config.go": {
+        "blob_sha": "a52f307b6a35fdfa4f20c77b90b854e3527ebe2a"
+      },
+      "https://github.com/ollama/ollama/blob/v0.40.22/mlxrunner/memory.go": {
+        "blob_sha": "29b53dec38b6160aff6c2b1b4600639c2222e437"
+      }
+    },
+    "archive_bytes": 193525367,
+    "native_sha256": "b832300874dd6fa293feffe4c876266e7a3b01e403368bc2b1c4c7d58c0717e9",
+    "verification": "independently downloaded archive SHA-256 matched; executable payload hashed; isolated --version reported 0.40.22; no inference server started"
+  }
+}

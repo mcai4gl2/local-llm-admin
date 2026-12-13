@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "status": "user_accepted_documented_task_quality_limitations",
+  "qualified": false,
+  "production_deployed": false,
+  "source": "User confirmed they are good for deployment after being asked whether to accept the documented failures.",
+  "accepted_candidate": "Splash 1.8.0 published sampling with local half-output thinking budget",
+  "retained_quality_report": "20261212_splash_published_sampling_quality.json",
+  "retained_baseline_report": "20261212_sampling_baseline_timeout.json",
+  "known_failures": [
+    "SQL repair requires absent schema columns",
+    "Bug-report rewrite invents absence of an error message"
+  ],
+  "baseline_limit": "Matching baseline is partial; do not claim a complete material-regression pass.",
+  "effect": "Proceed with remaining qualification and rollout without asking again for this quality exception. Preserve failed and incomplete evidence.",
+  "unchanged_gates": [
+    "256K loaded context and native count agreement",
+    "near-limit retrieval, history, continuation and overflow refusal",
+    "resource and ownership limits",
+    "performance and observability evidence",
+    "actual gateway/admin integration",
+    "lifecycle and rollback"
+  ],
+  "next_window": {
+    "approved": true,
+    "authorization": "User accepts documented quality limitations and is good for deployment; previous broad live-work authorization persists",
+    "scope": "Splash 128K diagnostic progression and 256K native recount/capacity/overflow under unchanged 40 GiB ceiling, restoring original after window",
+    "maximum_seconds": 7200,
+    "restoration_reserve_seconds": 1200,
+    "profiles": [
+      "qwen4-stock-4bit-128k-bf16",
+      "qwen4-stock-4bit-256k-bf16"
+    ],
+    "prelaunch_plan": "Previously observed native BF16/FP32 40 GiB planner supports 835569 total context tokens. Recheck fresh plan and governor at each startup before workload; historical plan is not capacity proof. Native CLI has no standalone planning command.",
+    "diagnostic_128k": {
+      "rendered_input_target": 122880,
+      "output_cap": 8192,
+      "reasoning_effort": "none",
+      "temperature": 0,
+      "seed": 0,
+      "qualification_claim": false
+    },
+    "final_256k_sampling_policy": "qwen4-thinking-half-output",
+    "final_256k_reasoning_effort": "high",
+    "request_timeout_seconds": 900,
+    "native_count_timeout_seconds": 30,
+    "ordered_probes": [
+      "128K diagnostic",
+      "256K native suite freeze and independent recount",
+      "total-context overflow refusal",
+      "capacity-1",
+      "capacity-2",
+      "capacity-3",
+      "tool-history",
+      "warm-base",
+      "actual warm continuation"
+    ],
+    "budget_policy": "Start only when full request timeout plus review fits before reserve; preserve pending cells and split additional windows. Restore after each window.",
+    "resources": {
+      "native_allocation_ceiling_gib": 40,
+      "minimum_available_gib": 8,
+      "pressure": "normal",
+      "sustained_swap_growth_bytes": 16777216
+    },
+    "stop_policy": "timeout, unexpected refusal, retrieval/count mismatch, ownership or resource failure stops progression and restores original",
+    "tools_sha256": "f18dc62443a13c0e7181f943199b36c1b37358a41c4967d0d983e8c4cda02edb",
+    "excluded": [
+      "production default selection in this window",
+      "lower KV precision",
+      "speed ranking from diagnostics"
+    ]
+  }
+}

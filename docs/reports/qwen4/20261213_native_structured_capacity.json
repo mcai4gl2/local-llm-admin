@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-13",
+  "status": "native_capacity_passed_original_restored",
+  "archive": {
+    "sha256": "e18203d0d704f458d88f9f18fd415eb2f32ab9ad1814f7566155343667da85bc",
+    "members": 35,
+    "bytes": 84162
+  },
+  "runtime_version": "1.8.0",
+  "context_policy": "strict_total_budget_v1",
+  "profile_fingerprint": "2aa3e72d27e7555f742f",
+  "loaded_context": 262144,
+  "precision": {
+    "target": "MLX stock 4-bit",
+    "kv": "bf16",
+    "state": "fp32",
+    "activations": "bf16",
+    "cached_states_policy": "exact"
+  },
+  "settings": {
+    "memory_ceiling_gib": 40,
+    "native_concurrency": 1,
+    "response_format": {
+      "type": "json_object"
+    },
+    "reasoning_effort": "high",
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 0,
+    "repetition_penalty": 1,
+    "seed": 0,
+    "max_tokens": 8192,
+    "thinking_token_budget": 4096
+  },
+  "native_recount": {
+    "verified_cases": 16,
+    "source_suite_sha256": "5dd3977f6923795c74038163f95ff809649ddb6b7ad8a622855a3cd1c993bd7a"
+  },
+  "overflow": {
+    "pass": true,
+    "http_status": 400,
+    "code": "context_length_exceeded"
+  },
+  "cases": [
+    {
+      "case_id": "capacity-1",
+      "prompt_tokens": 253947,
+      "completion_tokens": 136,
+      "reasoning_tokens": 63,
+      "cached_tokens": 0,
+      "elapsed_s": 132.69709245860577,
+      "finish_reason": "stop",
+      "input_verified": true,
+      "exact_json_pass": true
+    },
+    {
+      "case_id": "capacity-2",
+      "prompt_tokens": 253930,
+      "completion_tokens": 133,
+      "reasoning_tokens": 61,
+      "cached_tokens": 0,
+      "elapsed_s": 133.42129174992442,
+      "finish_reason": "stop",
+      "input_verified": true,
+      "exact_json_pass": true
+    },
+    {
+      "case_id": "capacity-3",
+      "prompt_tokens": 253950,
+      "completion_tokens": 117,
+      "reasoning_tokens": 58,
+      "cached_tokens": 0,
+      "elapsed_s": 132.8972941664979,
+      "finish_reason": "stop",
+      "input_verified": true,
+      "exact_json_pass": true
+    },
+    {
+      "case_id": "tool-history",
+      "prompt_tokens": 253950,
+      "completion_tokens": 205,
+      "reasoning_tokens": 124,
+      "cached_tokens": 0,
+      "elapsed_s": 134.16888108383864,
+      "finish_reason": "stop",
+      "input_verified": true,
+      "exact_json_pass": true
+    },
+    {
+      "case_id": "warm-base",
+      "prompt_tokens": 249837,
+      "completion_tokens": 168,
+      "reasoning_tokens": 98,
+      "cached_tokens": 0,
+      "elapsed_s": 131.7916031247005,
+      "finish_reason": "stop",
+      "input_verified": true,
+      "exact_json_pass": true
+    },
+    {
+      "case_id": "warm-continuation",
+      "prompt_tokens": 250029,
+      "completion_tokens": 252,
+      "reasoning_tokens": 182,
+      "cached_tokens": 249984,
+      "elapsed_s": 1.2224747082218528,
+      "finish_reason": "stop",
+      "input_verified": true,
+      "exact_json_pass": true
+    }
+  ],
+  "warm_prefix": {
+    "cached_tokens": 249984,
+    "input_tokens": 250029,
+    "native_reuse_verified": true
+  },
+  "resources": {
+    "samples": 393,
+    "minimum_available_gib": 15.155960083007812,
+    "all_pressure_normal": true,
+    "maximum_swap_growth_bytes": 0,
+    "maximum_sample_gap_seconds": 15.114770412445068
+  },
+  "restoration": {
+    "independently_verified": true,
+    "successful_splash_diagnostic_restorations": 10
+  },
+  "limits": [
+    "This qualifies the bounded native structured-output capacity fixtures, not arbitrary long-context reasoning.",
+    "Prompt-only JSON-fence failures remain failed; explicit output mode is required for this result.",
+    "Known 22/24 task-quality outcome and incomplete matching baseline remain accepted limitations.",
+    "Production gateway, performance, collection overhead and rollout remain pending."
+  ]
+}

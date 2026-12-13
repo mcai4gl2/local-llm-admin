@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "qualified": false,
+  "selected_engine": null,
+  "scope": "Offline input preparation and stable oMLX source inspection; no inference or service activation",
+  "fixtures": {
+    "schema_version": 1,
+    "qualified": false,
+    "native_counts_verified": false,
+    "count_provenance": {
+      "kind": "offline_reference",
+      "implementation": "pinned compatibility Jinja and tokenizers; native encoder agreement required",
+      "tokenizer_sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+      "template_sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0",
+      "tokenizers_version": "0.23.3",
+      "jinja2_version": "3.1.6",
+      "counter_script_sha256": "2a03eca0cf4839a43bdd73acaecdc073a00adcdbcfcd2250a4170629bec5a676",
+      "normalization": [
+        "OpenAI function arguments JSON strings decoded to objects",
+        "none effort mapped to off",
+        "generation-mask delimiters omitted"
+      ],
+      "limitations": [
+        "Compatibility template warns that flat-string re-tokenization does not reproduce every native encoder rule.",
+        "No model loading, native count endpoint or capacity execution occurred."
+      ]
+    },
+    "bundle_sha256": "87076caaf6f4ce36a05a888b457d2fb83db3254ace67cf082e42ed0f6e4f5998",
+    "file_sha256": "77cc9300048d3791890695f3e5ace57a7ea584746ba1805966d6655195374670",
+    "counter_calls": 291,
+    "cases": [
+      {
+        "id": "speed-1k-p1",
+        "family": "incident",
+        "body_sha256": "71db8c0ffe3a76c5e8776ef0e5abc836d07803db07388395fd555adedd7bd9a1",
+        "prompt_tokens": 1017,
+        "target_tokens": 1024,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-1k-p2",
+        "family": "inventory",
+        "body_sha256": "57465f868df5cbf67ef1a4f640282cfc0eb0e216de9908baf73df577b9a42427",
+        "prompt_tokens": 1000,
+        "target_tokens": 1024,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-8k-p1",
+        "family": "incident",
+        "body_sha256": "5cc275de08e1570cf6be087b36a6635d52ebd2d8ddc452951b8d199fe1058d48",
+        "prompt_tokens": 8187,
+        "target_tokens": 8192,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-8k-p2",
+        "family": "inventory",
+        "body_sha256": "84eab23abfcbaab24957e32842e1812d972bc449f3d5e67579975c12bd99249d",
+        "prompt_tokens": 8179,
+        "target_tokens": 8192,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-24k-p1",
+        "family": "incident",
+        "body_sha256": "deb048efd70b76e596fdd57f28c2886e16aa859cb044a02aa7859098a80884bb",
+        "prompt_tokens": 24565,
+        "target_tokens": 24576,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-24k-p2",
+        "family": "inventory",
+        "body_sha256": "d31ea957b3b9ebf78f048de0718d49f3e7ccf82e9b24efa68244a12ddfd5cbb6",
+        "prompt_tokens": 24560,
+        "target_tokens": 24576,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-120k-p1",
+        "family": "incident",
+        "body_sha256": "f9b9572b4c519366f9827ed97800c329dda148bdecee6fd0972f08585d5e73dd",
+        "prompt_tokens": 122874,
+        "target_tokens": 122880,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-120k-p2",
+        "family": "inventory",
+        "body_sha256": "5db8a7f1db05f1ae2ea02aa4cd089cc3b9f1fd2fce0d3d0eca1af16080630da7",
+        "prompt_tokens": 122869,
+        "target_tokens": 122880,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-248k-p1",
+        "family": "incident",
+        "body_sha256": "29a89795b1888542d9a169e27bdbb1aefcdbaefbdd08e79b6f44411a408c1b0b",
+        "prompt_tokens": 253951,
+        "target_tokens": 253952,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "speed-248k-p2",
+        "family": "inventory",
+        "body_sha256": "b30f3a522214f2c345628a07ba0247e13042890b71971cb15a8f009a2c71ce9e",
+        "prompt_tokens": 253929,
+        "target_tokens": 253952,
+        "output_cap": 512,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "capacity-1",
+        "family": "incident",
+        "body_sha256": "dbf55fe652babe3c602dd979b2361aa3dd0fb7ee377dfe6819031c8624ea74ba",
+        "prompt_tokens": 253947,
+        "target_tokens": 253952,
+        "output_cap": 8192,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "capacity-2",
+        "family": "inventory",
+        "body_sha256": "ea26bb13270e19e6a06acda48b764934f4dc7c7f07f4afb5c873d6e1f48d8a44",
+        "prompt_tokens": 253930,
+        "target_tokens": 253952,
+        "output_cap": 8192,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "capacity-3",
+        "family": "calendar",
+        "body_sha256": "2f59641ad4008800a026ef8a2afdc57b81146b9d30dad5fced3b5c56d51239c5",
+        "prompt_tokens": 253950,
+        "target_tokens": 253952,
+        "output_cap": 8192,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "tool-history",
+        "family": "incident",
+        "body_sha256": "c0ec4777f37a4935d6bcb884c1ebb1357141197789dc78d2bfebbb79892764ae",
+        "prompt_tokens": 253949,
+        "target_tokens": 253952,
+        "output_cap": 8192,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "warm-base",
+        "family": "calendar",
+        "body_sha256": "79f253b465025bc582a6c18ef3a11983475f1a753668ca9435bafc3cb2b4f583",
+        "prompt_tokens": 249837,
+        "target_tokens": 249856,
+        "output_cap": 8192,
+        "expected_outcome": "exact_json_and_stop"
+      },
+      {
+        "id": "total-context-overflow",
+        "body_sha256": "766654057c9cac5709e68a1b4a76ea97df35c66eab47cc1734981e2f3897862b",
+        "prompt_tokens": 30,
+        "output_cap": 262144,
+        "expected_outcome": "explicit_context_budget_refusal",
+        "request_timeout_s": 20
+      }
+    ],
+    "speed_observations": 60,
+    "overhead_observations": 12
+  },
+  "omlx": {
+    "version": "0.8.5",
+    "archive": {
+      "name": "oMLX-0.8.5-macos26-27.dmg",
+      "bytes": 396337312,
+      "sha256": "fde2a188deaf4d80ba17a3c1d40723a05db0f90b07a33ddaa030c58d1bd49e39",
+      "digest_verified": true
+    },
+    "sources": [
+      {
+        "url": "https://github.com/jundot/omlx/blob/v0.8.5/omlx/server.py",
+        "git_blob_sha": "5806ff6d889a3ecb9f57cec78ea5bd3f71b37bb4",
+        "finding": "validate_context_window accepts prompt tokens and model identity, with no output-budget argument. This helper alone cannot establish full-route total-context enforcement."
+      },
+      {
+        "url": "https://github.com/jundot/omlx/blob/v0.8.5/omlx/model_settings.py",
+        "git_blob_sha": "0a46d106c97a496fedd837c6619c584433070312",
+        "finding": "Per-model maximum context is documented as a prompt-token rejection limit."
+      },
+      {
+        "url": "https://github.com/jundot/omlx/blob/v0.8.5/omlx/scheduler.py",
+        "git_blob_sha": "409c5dbde615e5f752dcaf4265abcac77d87679e",
+        "finding": "The audited cache conversion eligibility helper rejects caches preserving auxiliary KV state. QSA supplies this flag; other serving paths have not been exhaustively proved."
+      },
+      {
+        "url": "https://github.com/jundot/omlx/issues/5986",
+        "finding": "Open upstream report describes QSA cache precision remaining BF16 despite configured quantization; not local runtime evidence."
+      }
+    ],
+    "helper_probes": {
+      "scope": "isolated pinned-source helper probes with dependency stubs; not a running server",
+      "prompt_at_limit_accepted": true,
+      "prompt_above_limit_refused": true,
+      "context_helper_accepts_output_budget_argument": false,
+      "nonempty_prompt_with_full_window_output_not_rejected_by_this_helper": true,
+      "qsa_cache_eligibility": {
+        "affine4": false,
+        "affine8": false,
+        "turboquant": false
+      },
+      "limitations": [
+        "Full request routing and model execution were not exercised.",
+        "The eligibility result establishes refusal on this conversion path, not an exhaustive search of every cache path."
+      ]
+    },
+    "inspection": {
+      "mac_read_only_image_attach": "permission denied with both inspected commands; no elevation attempted",
+      "container_extraction": "7-Zip extracted payload but refused one relative interpreter symlink; not a successful complete app extraction",
+      "isolated_tokenizer_import": "0.23.3 imported for CPU-only reference counting",
+      "server_started": false,
+      "model_loaded": false
+    },
+    "unresolved": [
+      "Full-route total-context refusal",
+      "Actual QSA cache precision",
+      "Enforced memory ceiling and 256K resource fit",
+      "Pinned model artifact selection",
+      "Lifecycle, gateway, quality, performance and telemetry qualification"
+    ]
+  },
+  "limitations": [
+    "Offline compatibility-template counts require native revalidation; mismatch must produce a new frozen bundle, never an edited receipt.",
+    "The warm continuation is materialized only after a real accepted base answer; it has not executed.",
+    "No speed, overhead or capacity result is claimed.",
+    "Original service selection is unchanged."
+  ]
+}

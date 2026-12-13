@@ -1110,3 +1110,21 @@ def test_ocr_upload_escapes_results_and_downloads_each_format(ui: Any) -> None:
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert errors == []
+
+
+def test_qwen4_runtime_identity_keeps_loaded_and_qualified_capacity_separate(ui: Any) -> None:
+    page, current, _, _ = ui
+    backend = current["engine"]["backends"]["splash"]
+    target = backend["targets"][0]
+    target.update(runtime_version="1.8.0", kv_format="nvfp4", state_format="fp32",
+                  fingerprint="a" * 20, max_context=262144, qualification="unverified")
+    current["engine"]["splash"].update(runtime_version="1.8.0", max_context=262144,
+                                     fingerprint="a" * 20, qualification="unverified")
+    page.goto("http://admin.test/models")
+    card = page.locator("#backend-cards")
+    pw.expect(card).to_contain_text("256K")
+    pw.expect(card).to_contain_text("Runtime1.8.0")
+    pw.expect(card).to_contain_text("KV precisionnvfp4")
+    pw.expect(card).to_contain_text("Workload qualificationUnverified")
+    card.get_by_text("Technical identity", exact=True).click()
+    pw.expect(card).to_contain_text("Fingerprint: " + "a" * 20)

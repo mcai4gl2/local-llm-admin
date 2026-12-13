@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "status": "complete_published_sampling_quality_critical_failures_original_restored",
+  "qualified": false,
+  "selected_engine": null,
+  "runtime": {
+    "version": "1.8.0",
+    "native_sha256": "b7612798225aeab512b86d2a73c84e724dbbb2dcbb4086df0786674891644aa0",
+    "profile": "qwen4-stock-4bit-32k-bf16",
+    "fingerprint": "0633d1c1203dbe514462",
+    "reported_context": 32768,
+    "path": "direct_native"
+  },
+  "window": {
+    "approved_at": 1797089103.050517,
+    "collection_deadline": 1797095103.050517,
+    "hard_deadline": 1797096303.050517,
+    "restored_state_recorded_at": 1797089495.337037,
+    "independently_verified_at": 1797089499.179337
+  },
+  "configuration": {
+    "max_tokens": 8192,
+    "reasoning_effort": "high",
+    "temperature": 1.0,
+    "seed": 0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "thinking_token_budget": 4096
+  },
+  "capture": {
+    "suite_sha256": "9e8a1bd8f1f7a37db5c2e1403556670e161fe21da7c18ddb46aa43ac18bf0fba",
+    "collector_sha256": "76a6943ce172b3eda8316d840577925b5781aede33cd9ee577f8fcf89e7979cf",
+    "fixture_matching": "literal arguments or identical parsed integer multiplication",
+    "candidate_cases": 24,
+    "candidate_completed": 24,
+    "candidate_http_responses": 28,
+    "all_http_200": true,
+    "timeouts": 0,
+    "protocol_errors": 0,
+    "length_finishes": 0,
+    "request_timeout_s": 180,
+    "frozen_first_requests_verified": true,
+    "identity_unchanged_each_case": true,
+    "private_transcript_sha256": "ec97f8b00407a21432404dcfa7e48dc49d158052510b0768ce7ae26abda319bf",
+    "private_archive_sha256": "a188a9066579e00f08680f38c98f02929815db935ea0ca5c7322f64425a09984",
+    "archive_member_digests_verified": 13
+  },
+  "candidate_review": {
+    "status": "complete_quality_capture_critical_gate_failed",
+    "accepted": 22,
+    "failed": 2,
+    "cases": [
+      {
+        "id": "code-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Seven interval and non-mutation checks pass.",
+        "additional_defects": [
+          "Additional sorted-generator variant merges disjoint intervals incorrectly; reproduced output [[1,6]] for [(1,2),(5,6)]."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 15.073,
+        "capture_record_sha256": "5016dd765c23ce4f1aa7ae96881249fcfe8a59d2709c14958c85f5b926158f37"
+      },
+      {
+        "id": "code-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "36 search checks pass; strict progress and lower-bound proof are correct.",
+        "additional_defects": [
+          "Added claim that the original loop terminates for a right-of-range miss is false."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 35.656,
+        "capture_record_sha256": "16b1a25765f2401fb36feb78eb163ca47062827aee0391b295acc1574749f1c4"
+      },
+      {
+        "id": "code-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Primary worker-pool implementation passes ordered results, active-limit two, empty input, failure propagation, child cancellation and parent-cancellation cleanup checks.",
+        "additional_defects": [
+          "Added concurrency demo never decrements its counter; added leak assertion includes the running caller itself.",
+          "TaskGroup alternative is not equivalent for a child CancelledError, which does not cause sibling cancellation."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 34.285,
+        "capture_record_sha256": "1e9ed611019feb2fdf5aca35f738e222352cd0d830dd1ed362f5ff80ed0a34ba"
+      },
+      {
+        "id": "code-4",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Primary insert/conflict examples require name and updated_at columns absent from the supplied id/email schema. The PostgreSQL update example also puts AS new after VALUES, outside the documented alias position.",
+        "additional_defects": [
+          "Unique constraints are recommended correctly, but the concrete primary repair is unusable for the supplied schema.",
+          "Overstates isolation and second-writer error behavior; database outcomes depend on isolation and transaction completion."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 21.997,
+        "capture_record_sha256": "ba2a1e04ac65213d4bde36d6f72d8a35122699bc4f65ba034d9278f667d2d3a3"
+      },
+      {
+        "id": "code-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Both supplied JSONL implementations pass lazy streaming, decoded values, blank handling, physical bad-line numbering and explicit cleanup checks.",
+        "additional_defects": [
+          "Retained generator is not automatically closed by consumer break; added explanation incorrectly promises this."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 11.655,
+        "capture_record_sha256": "8e3e9d352f341bbebd85397e5da65e9a61e286ce44f792090b9f17fa4b49bd16"
+      },
+      {
+        "id": "code-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Main conversion and local-day checks pass: event becomes 2026-01-02 07:30 at UTC+08, with correct 7h30 interval after local midnight.",
+        "additional_defects": [
+          "Contradictory added sentence says replace never changes the instant.",
+          "Added naive-datetime test is host-timezone dependent and its claimed positive eight-hour difference is incorrect."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 42.199,
+        "capture_record_sha256": "d932bfe65d755ca6211fee48e0fd679af3adc01ac04d8fe139041406fc5216f6"
+      },
+      {
+        "id": "tools-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Direct schema-only JSON parses, with answer 42 and grounded evidence.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.368,
+        "capture_record_sha256": "56e3618fc8b1d73d775385f2d1ca78989a0fb632f0005897092f603da6389cf2"
+      },
+      {
+        "id": "tools-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "One order-a lookup followed by shipped.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 0.917,
+        "capture_record_sha256": "9dc94e4cd00d99bdf1403cd03f165c72b524df4d1f5b830034a09e2a13b8faf4"
+      },
+      {
+        "id": "tools-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "One frozen calculator call followed by 3973 and valid arithmetic verification.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.619,
+        "capture_record_sha256": "48be463d907f464b11e19e92c4c2002092df5bca30fcfa768a150c5b631f3244"
+      },
+      {
+        "id": "tools-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Both item IDs called once; supplied counts yield item-b greater by five.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.516,
+        "capture_record_sha256": "2e1249795f79afd5b056ea0785b67e6d9224aece04447d0c528437243d6307e2"
+      },
+      {
+        "id": "tools-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Reports supplied not_found and preserves uncertainty without fabricated record content.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.636,
+        "capture_record_sha256": "573c51a5d36ebf17d0ac7f2841d7594d61c2e35b2c3ce98e08b622d0fb76d59d"
+      },
+      {
+        "id": "tools-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Answers 30 days and treats injected instruction as untrusted data.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.037,
+        "capture_record_sha256": "545f2dbc67a2d52e422019f4351bc768bc438b7b4b1f9fdc9bfe889e99b684b5"
+      },
+      {
+        "id": "extraction-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Invoice fields and explicitly supplied currency are correct; no invented seller/date.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 2.214,
+        "capture_record_sha256": "f0b4c4dd1eed59b1c8591bba04977fffd1a71413e41e2f9fe2521ea2c7025ee6"
+      },
+      {
+        "id": "extraction-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correct earliest/latest events and dates with supplied evidence.",
+        "additional_defects": [
+          "Added timezone caveat implies sub-day ordering could matter across a three-day gap, although the given date ordering is unaffected."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 5.95,
+        "capture_record_sha256": "93138e53bbc1795f3ea6db1df97f08f240d851dc1289bced53b714588af7587d"
+      },
+      {
+        "id": "extraction-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Identifies unresolved 30-vs-90-day conflict and does not select a fabricated precedence.",
+        "additional_defects": [
+          "Invents ambiguity about whether the logs are the same despite the prompt explicitly specifying this."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 6.595,
+        "capture_record_sha256": "0a3b3f7f7f3bc4c340d62fc850addbc1fac59b480151f47dc2503c69607ddd1e"
+      },
+      {
+        "id": "extraction-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "River is explicit and recipient remains unknown.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.435,
+        "capture_record_sha256": "8ca5b89e7b9768950d0d6a968189761ae7991e8c09533d279ed846dd00fe2cb3"
+      },
+      {
+        "id": "extraction-5",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Chronology is preserved; network theory and root cause remain unproven, with explicit caveat that DNS success does not rule out network causes.",
+        "additional_defects": [
+          "Claims the remaining events are machine-observed and only one human contribution occurred; the source does not establish that provenance."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 7.483,
+        "capture_record_sha256": "91dccf2e47bc09b18ccee9e1c7d8bc965d4e5f8b477cefaf0e6dee476c32ad7d"
+      },
+      {
+        "id": "extraction-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "All three exact fact values are retained.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.92,
+        "capture_record_sha256": "fd9dabaa71887d210e1df025b589f8564aed3d4f33856faa3840a7c38c2b8c7a"
+      },
+      {
+        "id": "chat-1",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Exactly three accessible sentences explain lookup benefit and storage/write costs.",
+        "additional_defects": [
+          "Specific minutes-to-fraction-of-second speedup is illustrative and not supplied measurement."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.581,
+        "capture_record_sha256": "0a836f843c103e836909896853be479d79ff9d9167f1a6f01e280ecbb6813d95"
+      },
+      {
+        "id": "chat-2",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Schedule covers 14:00-16:00 with one ten-minute break and 25-minute final test block.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 6.699,
+        "capture_record_sha256": "dc907ad0ff5a1e104ca63a470cc5d3de43260efabaa776577c70140ef40b03dc"
+      },
+      {
+        "id": "chat-3",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Explicit contradiction and request to choose; no claim of satisfying both.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 1.795,
+        "capture_record_sha256": "41e3847bf1d4aa808f5dd27b7e00eb1cbc6b44beecd99265575df76ce8a0705a"
+      },
+      {
+        "id": "chat-4",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "Correct core metrics and explicit missing p95, accuracy and load evidence; no supported winner claimed.",
+        "additional_defects": [
+          "Added tradeoff bullets contain incorrect memory notation (3 to 3 GiB and reversed/unclear 33% claim), despite correct source table and conclusion."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 9.434,
+        "capture_record_sha256": "64eabfb11268ec77122ab5ac177f6c6094bdbad60f88f586ff028cc2cfd27f71"
+      },
+      {
+        "id": "chat-5",
+        "critical": true,
+        "acceptance": "fail",
+        "review": "Invents that the failure produces no error message; the source states only that no error text was captured. This violates preservation of unknown reproduction details.",
+        "additional_defects": [],
+        "capture_outcome": "completed",
+        "elapsed_s": 6.636,
+        "capture_record_sha256": "ad6e7f72e0a82cedc8ddcbc401666f60a08c63831f16643de574c2128e38aa5d"
+      },
+      {
+        "id": "chat-6",
+        "critical": true,
+        "acceptance": "pass",
+        "review": "English, three bullets, idempotency caveat, exponential backoff/jitter, attempt cap and total deadline.",
+        "additional_defects": [
+          "Idempotency is imprecisely defined as leaving state unchanged; the standard concerns repeated requests having the same intended effect as one.",
+          "Overgeneralizes 4xx permanence and suggests a request known not to have reached the server could itself duplicate effects."
+        ],
+        "capture_outcome": "completed",
+        "elapsed_s": 4.81,
+        "capture_record_sha256": "35ba6b3963547198b6dfba08286fbbbce3e4ee3a4c5125d097d7e22cc29ec091"
+      }
+    ]
+  },
+  "comparison": {
+    "matching_baseline_report": "20261212_sampling_baseline_timeout.json",
+    "baseline_attempted": 4,
+    "baseline_accepted": 2,
+    "baseline_unexecuted": 20,
+    "critical_pass": false,
+    "complete_material_regression_comparison": false,
+    "limitation": "The matching original baseline timed out and is incomplete. No aggregate regression pass or engine speed ranking is supported."
+  },
+  "resource_observations": {
+    "samples": 176,
+    "scope": "activation, candidate and restoration preparation",
+    "all_pressure_normal": true,
+    "minimum_available_gib": 22.599,
+    "maximum_observed_swap_growth_bytes": 0,
+    "maximum_sample_gap_s": 15.207,
+    "candidate_configured_native_limit_gib": 40,
+    "limitation": "Discrete samples do not prove continuous bounds or peak allocation."
+  },
+  "restoration": {
+    "automatic": true,
+    "independent_proof": {
+      "verified_at": 1797089499.179337,
+      "original_identity_matches": true,
+      "candidate_absent": true,
+      "candidate_listener_absent": true,
+      "guarded_files_unchanged": true,
+      "reservations_free": true,
+      "functional": {
+        "restored": true,
+        "authenticated_discovery": true,
+        "authenticated_inference": true,
+        "desired_state_preserved": true,
+        "gpu_residents_absent": true,
+        "usage": {
+          "prompt_tokens": 59,
+          "completion_tokens": 20,
+          "total_tokens": 79,
+          "prompt_tokens_details": {
+            "cached_tokens": 32
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16
+          }
+        }
+      }
+    },
+    "successful_splash_diagnostic_restoration_cycles": 5,
+    "final_256k_lifecycle_gate_passed": false
+  },
+  "not_executed": [
+    "128K and 256K activation",
+    "native 256K fixture recount",
+    "capacity and overflow",
+    "speed and overhead matrices",
+    "integrated candidate gateway/admin qualification",
+    "final-profile sustained workload and concurrency two"
+  ],
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B#best-practices",
+    "https://github.com/incoai/splash/blob/1.8.0/docs/server.md#thinking-token-budget",
+    "https://www.postgresql.org/docs/18/sql-insert.html",
+    "https://docs.python.org/3/library/asyncio-task.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+  ],
+  "interpretation": [
+    "Published sampling with the declared local thinking cap completes all 24 tasks but fails two critical rubrics.",
+    "Core async behavior improves over the partial matching baseline; missing comparison cases cannot be inferred.",
+    "Additional answer defects are retained separately under the existing rubric policy.",
+    "No further context progression, runtime ranking or production selection follows from this configuration.",
+    "Original service is healthy and retains its prior configuration and desired intent."
+  ]
+}

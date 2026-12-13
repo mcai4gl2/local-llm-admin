@@ -90,6 +90,7 @@ class EngineTelemetryStore(Database):
                 epoch=epoch,
                 profile=reading["profile"],
                 fingerprint=reading["fingerprint"],
+                runtime=reading["identity"].get("runtime_version"),
             )
             if added:
                 state.update(last_ingest=now, last_new_data=now)
@@ -130,6 +131,7 @@ class EngineTelemetryStore(Database):
                     "epoch",
                     "profile",
                     "fingerprint",
+                    "runtime",
                 )
             }
         )

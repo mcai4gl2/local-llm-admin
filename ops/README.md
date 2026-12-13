@@ -36,3 +36,35 @@ installation/model downloads, configuration changes, service starts/stops and ro
 belong to a separately approved live window. Use configured `MAC_HOST`/`MAC_DEST` targets.
 The host allow-list includes the OCR code and both hashed environment locks. Keep deployment
 backup manifests, provisioning receipts and route snapshots private for rollback.
+
+## Pinned Splash asset staging
+
+The Qwen4 pilot uses [splash_artifacts.py](splash_artifacts.py) to inventory, stage
+and verify only the immutable files in a reviewed model lock. Download requires
+an explicit disk reserve; all shards, tokenizer/template and processor assets
+are hashed before they are reported verified. It never installs a runtime or
+starts a service. Follow the [pilot guide](../experiments/qwen4/README.md) for the
+source lock, receipt semantics, runtime migration and live approval boundary.
+
+The challenger uses [ollama_artifacts.py](ollama_artifacts.py) with the pinned OCI manifest
+and candidate lock. It stages an isolated model store, verifies all unique blob hashes and
+sizes, and publishes the exact local tag only after full verification. It requires an
+explicit disk reserve and never invokes Ollama or changes a running service. The same
+[pilot guide](../experiments/qwen4/README.md) documents its approval boundary and limitations.
+
+
+Ollama blob staging defaults to four transfer workers; `--workers` accepts integers from
+one through 32. Increase it only when offline transfer throughput benefits and host headroom
+allows it. The disk reserve, complete blob verification and publish-after-verification rules
+apply at every worker count. Restarting a transfer must first stop its verified downloader;
+never overlap writers to the same blob store.
+
+Transient Ollama blob transfers retry at most three times with bounded backoff and a fresh
+temporary-file body. Bad size/digest, permanent HTTP errors and longer server backoff stop
+staging. The tool reports the draining state without signed URLs or server error text;
+wait for that downloader to exit before resuming its verified files.
+
+`ops/splash_context_guard.py RUNTIME [--apply]` reviews or installs the pinned Splash
+1.8.0 strict total-budget frontend overlay. It is for a verified stopped runtime;
+see [Splash context admission](../host/splash/README.md#explicit-total-context-admission)
+for the required catalog/receipt policy and independent process-absence check.

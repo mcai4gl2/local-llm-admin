@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "scope": "corrected Ollama 32K native diagnostic within original approved window",
+  "runtime_version": "0.40.22",
+  "model": "qwen4:35b-a3b-dflash2-nvfp4",
+  "manifest_sha256": "43527c09f44fa6a1a93595f6f666bdd36de03411cb3eee8848dfc8c6f6087b56",
+  "runner": "mlx",
+  "reported_context": 32768,
+  "context_enforcement": "unqualified soft setting; overflow probe not run after correctness stop",
+  "ready_at": 1797075858.8167412,
+  "approved_at": 1797075469.953946,
+  "collection_deadline": 1797081469.953946,
+  "hard_deadline": 1797082669.953946,
+  "stop_requested_at": 1797076035.377007,
+  "restored_at": 1797076057.510182,
+  "independent_restoration_verified_at": 1797076060.753553,
+  "functional_checks": [
+    {
+      "case": "unknown-model",
+      "outcome": "accepted",
+      "http_status": 404,
+      "finish_reason": null,
+      "native_usage_present": false
+    },
+    {
+      "case": "stream-high",
+      "outcome": "accepted",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "native_usage_present": true
+    },
+    {
+      "case": "stream-low",
+      "outcome": "accepted",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "native_usage_present": true
+    },
+    {
+      "case": "stream-none",
+      "outcome": "accepted",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "native_usage_present": true
+    },
+    {
+      "case": "json-schema",
+      "outcome": "accepted",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "native_usage_present": true
+    },
+    {
+      "case": "vision-red",
+      "outcome": "accepted",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "native_usage_present": true
+    },
+    {
+      "case": "cancel-recover",
+      "outcome": "client_stream_closed",
+      "http_status": 200,
+      "finish_reason": null,
+      "native_usage_present": false
+    },
+    {
+      "case": "post-cancel-recovery",
+      "outcome": "accepted",
+      "http_status": 200,
+      "finish_reason": "stop",
+      "native_usage_present": true
+    }
+  ],
+  "authentication": {
+    "native_discovery_without_bearer": 200,
+    "native_discovery_with_invalid_bearer": 200,
+    "native_bearer_enforcement": false,
+    "real_authenticated_candidate_gateway_tested": false
+  },
+  "task_review": {
+    "case": "code-1",
+    "core_rubric": "accepted",
+    "core_checks_passed": 7,
+    "provided_assertions": "passed",
+    "additional_answer_defects": [
+      {
+        "claim": "ValueError for malformed wrong-length interval",
+        "counterexample": [
+          [
+            1
+          ]
+        ],
+        "observed": "IndexError"
+      },
+      {
+        "claim": "executable docstring examples",
+        "observed": "one of eight fails because expected output includes a trailing comment"
+      }
+    ],
+    "broader_correctness_gate": "stopped",
+    "remaining_initial_tasks": [
+      "tools-2",
+      "extraction-1",
+      "chat-1"
+    ],
+    "remaining_initial_tasks_executed": false
+  },
+  "resources": {
+    "samples": 93,
+    "normal_pressure_all_samples": true,
+    "at_least_8_gib_available_all_samples": true,
+    "observed_swap_growth_bytes": 0,
+    "maximum_sample_gap_seconds": 15.086,
+    "native_40_gib_hard_cap_verified": false,
+    "native_memory_freshness": "cached; sample timestamp unavailable",
+    "native_memory_peak_verified": false
+  },
+  "restoration": {
+    "automatic_passed": true,
+    "original_authenticated_discovery": true,
+    "original_authenticated_inference": true,
+    "original_profile_fingerprint_context_preserved": true,
+    "all_desired_intents_preserved": true,
+    "protected_files_preserved": true,
+    "candidates_absent": true,
+    "reservations_free": true,
+    "successful_ollama_model_restoration_cycles": 1,
+    "required_cycles": 3,
+    "prior_failed_attempt_preserved": "20261212_ollama_activation_failure.json"
+  },
+  "validation": {
+    "private_checks_passed": 76,
+    "latest_public_code_suite_passed": 4052,
+    "latest_public_code_suite_skipped": 4,
+    "latest_public_code_coverage_percent": 96.45,
+    "public_code_changed_after_that_gate": false
+  },
+  "qualification": {
+    "qualified": false,
+    "selected": false,
+    "required_context": 262144,
+    "256k_capacity_tested": false,
+    "overflow_refusal_tested": false,
+    "full_task_suite_tested": false,
+    "speed_matrix_tested": false,
+    "overhead_matrix_tested": false,
+    "integrated_gateway_tested": false,
+    "production_default_changed": false
+  },
+  "limits": [
+    "Core interval behavior passed; added claims triggered the same broader answer-correctness stop used for Splash.",
+    "This outcome does not establish a 256K capacity failure; that gate was not executed.",
+    "Client stream closure and subsequent recovery do not establish native cancellation-counter coverage.",
+    "Native token counts were reported but not independently checked against a pinned rendered chat tokenizer.",
+    "No native memory hard cap, native sample timestamp or memory-peak proof; observed sampling gaps can miss transient overshoot.",
+    "The passing retry does not recover the initial failed attempt's missing exception detail.",
+    "No performance ranking or production engine selection is supported."
+  ]
+}

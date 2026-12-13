@@ -60,6 +60,23 @@ translates either to the selected native model and uses the caller-facing ID in 
 engine-specific IDs return 404 before inference dispatch. Clients never request a new
 weight load through this API.
 
+## Client keys and upstream keys
+
+The credential depends on which endpoint the caller uses:
+
+| Call | Credential |
+|---|---|
+| Client to LiteLLM proxy | A LiteLLM inference key authorized for the proxy's configured model route |
+| LiteLLM to the shared gateway | The route's upstream API key, matching `INFERENCE_API_KEY` |
+| Shared gateway to native Splash | `SPLASH_API_KEY`, supplied internally by the gateway |
+
+A LiteLLM virtual key is not automatically accepted by the shared gateway. Direct callers
+use the shared gateway key and an ID advertised by its authenticated `/v1/models` endpoint.
+A monitoring/admin integration key may have no inference models available; management
+access does not establish permission to generate. Matching the proxy route's upstream
+URL, model and key verifies configuration, but an actual proxy completion requires an
+authorized inference client key.
+
 ## API behavior and bounds
 
 Supported routes: authenticated `GET /v1/models`, `POST /v1/chat/completions` and
@@ -257,3 +274,19 @@ For a reasoning request, choose an explicit output limit and, when appropriate,
 `reasoning_budget_tokens` to reserve room for an answer. A five-token reasoning test can
 finish without answer text. Neither the frontend nor this troubleshooting guidance
 silently changes the caller's generation settings or installs model components.
+
+### Verified context and overflow
+
+Shared model discovery includes max_model_len on each alias only when the selected
+backend reports a verified loaded context. A configured profile limit alone is not
+advertised as loaded capacity. Native context-overflow refusals retain HTTP 400 and
+a sanitized context_length_exceeded error describing the input-plus-output limit;
+private native error text is not forwarded. Requests are forwarded intact, with no
+silent input truncation. Qwen4 256K workload qualification remains a separate live
+requirement in the [pilot guide](../experiments/qwen4/README.md).
+
+A native SSE `[DONE]` marker establishes the terminal outcome before it is forwarded.
+Clients may close at that marker without being recorded as disconnected. An earlier
+upstream error remains an error; a disconnect before the marker remains a cancellation
+with unverified native cleanup. The gateway closes the upstream connection and releases
+admission in every case.

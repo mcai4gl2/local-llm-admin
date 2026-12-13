@@ -312,6 +312,9 @@ function renderBackendCards(st) {
     const opened = previous ? previous.open : st.engine.active === b.id;
     const facts = [["Profile", EngineUI.targetLabel(b, EngineUI.target(st, b))], ["Model", status.model || "—"],
       ["Checkpoint", target.cohort || "—"],
+      ["Runtime", status.runtime_version || "Unknown"],
+      ["KV precision", target.kv_format || "Unknown"],
+      ["Workload qualification", "Unverified"],
       ["Configured context", EngineUI.context(context.configured) || "Not selected"],
       ["Loaded context", (EngineUI.context(context.loaded) || "Unknown") + " · " + context.state],
       ["Reasoning", target.reasoning ? "On by default" : "—"],
@@ -326,7 +329,10 @@ function renderBackendCards(st) {
       el("dl", {class: "facts"}, ...facts.map(([key, value]) => el("div", {}, el("dt", {text: key}), el("dd", {text: value})))),
       el("p", {class: "muted", text: "Context is the total prompt plus output window."}),
       el("a", {href: "/logs?source=" + encodeURIComponent(b.id), text: "Open engine logs"}),
-      el("details", {}, el("summary", {text: "Technical identity"}), el("p", {text: "Profile ID: " + (b.reference || "unknown")})));
+      el("details", {}, el("summary", {text: "Technical identity"}),
+        el("p", {text: "Profile ID: " + (b.reference || "unknown")}),
+        el("p", {text: "Configured runtime: " + (target.runtime_version || "unknown")}),
+        el("p", {text: "Fingerprint: " + (status.fingerprint || target.fingerprint || "unknown")})));
 
   }));
 }

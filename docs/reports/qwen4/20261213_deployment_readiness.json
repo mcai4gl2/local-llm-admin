@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "status": "incomplete_quality_gate_failed",
+  "qualified": false,
+  "production_deployed": false,
+  "selected_engine": null,
+  "authorization": {
+    "live_windows_and_rollout_granted": true,
+    "quality_requirement_change_granted": false,
+    "pending_decision": "Retain all-critical quality gate or explicitly accept known limitations; goal reactivation is not a waiver."
+  },
+  "current_live_check": {
+    "checked_at": 1797124904.695502,
+    "original_ready_identity_matches": true,
+    "candidate_absent": true,
+    "candidate_port_closed": true,
+    "last_supervisor_active": false,
+    "scope": "Read-only ownership/readiness check; authenticated original inference remains evidenced by the prior restoration report."
+  },
+  "evidence": {
+    "preparation": {
+      "file": "20261212_preparation.json",
+      "sha256": "751cc2845b24747506bd173917f95a3bf0121d848220976f0d9142b2722f1620"
+    },
+    "inputs": {
+      "file": "20261212_offline_inputs_and_omlx_audit.json",
+      "sha256": "26cf4c96b2546627d5dd52426728a072d09abef1d5d9e9d99eb1b5545ad9264f"
+    },
+    "splash_functional": {
+      "file": "20261212_splash_native_diagnostic.json",
+      "sha256": "be566b049ccb4affba1086f573105b6357e6cf7f6f7e4787395892256cf556eb"
+    },
+    "ollama_functional": {
+      "file": "20261212_ollama_native_diagnostic.json",
+      "sha256": "85edcf1c4b5108a545f97a3891d9093c6c17d58b2f25a57f702295e3e93bbd56"
+    },
+    "splash_quality": {
+      "file": "20261212_splash_published_sampling_quality.json",
+      "sha256": "c5f8285db3a3fb5814e1e8018e200401d5f2b29e4791c8a27da698221f1b3955"
+    },
+    "baseline": {
+      "file": "20261212_sampling_baseline_timeout.json",
+      "sha256": "263e962cea129d7521e2bfe1657f11074d8a02124928cee33c47df5f2b0058c8"
+    },
+    "ollama_quality": {
+      "file": "20261212_ollama_full_quality.json",
+      "sha256": "23f8f121b7c2442aebefe78dbf301b04a37735264460fbd56e3c4efb490aae58"
+    },
+    "splash_low": {
+      "file": "20261212_splash_low_quality.json",
+      "sha256": "66a78c381610588c26afd6a018280d4ce0853548f8c1b837c9aaaf2cf67c4dc8"
+    },
+    "splash_off": {
+      "file": "20261212_splash_off_quality.json",
+      "sha256": "f29db2c818d075f41147e0de5ce2f0b1996ed1405f27b513da99a876b9b38689"
+    },
+    "ollama_preparation": {
+      "file": "20261212_ollama_preparation.json",
+      "sha256": "d677e5833d11d484c3745f3b7c3785a5069700efaabebe0aeaebd29ca6658b71"
+    }
+  },
+  "gates": [
+    {
+      "id": "artifact_identity",
+      "status": "verified_for_staged_candidates",
+      "evidence": [
+        "preparation",
+        "ollama_preparation"
+      ],
+      "remaining": "No staged artifact or profile is thereby workload-qualified."
+    },
+    {
+      "id": "runtime_profile_compatibility",
+      "status": "implemented_locally_and_tested",
+      "evidence_files": [
+        "../../../tests/test_qwen4_profiles.py",
+        "../../../tests/test_host_splash.py"
+      ],
+      "remaining": "Live final-profile migration and gateway observations."
+    },
+    {
+      "id": "frozen_inputs",
+      "status": "prepared_reference_counts_only",
+      "evidence": [
+        "inputs"
+      ],
+      "remaining": "Native rendered recount at actual 256K owner; freeze matching sampler before counting."
+    },
+    {
+      "id": "live_authorization",
+      "status": "granted",
+      "remaining": "No repeated live-action permission is needed under existing scope."
+    },
+    {
+      "id": "functional",
+      "status": "partial_32k_native_evidence",
+      "evidence": [
+        "splash_functional",
+        "ollama_functional"
+      ],
+      "remaining": "All cases on final 256K profile and actual authenticated gateway, including tools, vision, cancellation, usage and error paths."
+    },
+    {
+      "id": "critical_tasks",
+      "status": "failed",
+      "evidence": [
+        "splash_quality",
+        "splash_low",
+        "splash_off",
+        "ollama_quality"
+      ],
+      "remaining": "A qualifying candidate or explicit changed acceptance requirement; preserve failures."
+    },
+    {
+      "id": "baseline_regression",
+      "status": "incomplete_for_latest_settings",
+      "evidence": [
+        "baseline",
+        "splash_quality"
+      ],
+      "remaining": "Twenty missing baseline cases preclude full material-regression comparison."
+    },
+    {
+      "id": "256k_capacity",
+      "status": "not_executed",
+      "remaining": "Loaded 262144 through runtime/gateway/admin; native counts; three distinct near-limit documents with 8192 reserved output; all fact retrievals; tool history; warm continuation; clear overflow refusal."
+    },
+    {
+      "id": "speed_matrix",
+      "status": "not_executed",
+      "remaining": "Ten prompts, five size bands, three repeats per cold/warm condition on final 256K profile; all failures and warmups retained."
+    },
+    {
+      "id": "observability",
+      "status": "unqualified_on_final_served_path",
+      "remaining": "Verify all six minimum areas, sources/units/populations/cadences/reset/freshness, cancellation and restart. Native partial evidence cannot qualify integrated path."
+    },
+    {
+      "id": "collection_overhead",
+      "status": "not_executed",
+      "remaining": "8K and 248K, minimum versus production instrumentation, three repeats each, same cache state; no dropped records; assess 5% median task-time threshold plus resource costs."
+    },
+    {
+      "id": "resources",
+      "status": "verified_only_for_bounded_32k_observations",
+      "evidence": [
+        "splash_quality",
+        "ollama_quality"
+      ],
+      "remaining": "Final 256K profile must meet normal pressure, >=8 GiB headroom and no sustained swap growth. Ollama native hard-cap evidence remains missing."
+    },
+    {
+      "id": "lifecycle",
+      "status": "diagnostic_restorations_only",
+      "evidence": [
+        "splash_quality",
+        "ollama_quality"
+      ],
+      "remaining": "Three successful cycles for the qualified final 256K configuration; diagnostic cycles are not substitutes."
+    },
+    {
+      "id": "engine_selection",
+      "status": "no_eligible_choice",
+      "remaining": "Rank only qualifying candidates; apply per-cell 15% median/10% first-answer thresholds and observability evidence. No winner from short native timings."
+    },
+    {
+      "id": "production_integration",
+      "status": "not_deployed",
+      "remaining": "Qualified runtime migration; unchanged public aliases and URL; accurate capabilities; gateway capacity/overflow/cancellation/attribution; sustained workload and separate concurrency-two test; visible admin/export agreement."
+    },
+    {
+      "id": "rollback",
+      "status": "original_retained_and_diagnostic_restoration_verified",
+      "evidence": [
+        "splash_quality"
+      ],
+      "remaining": "Final migration must preserve and verify original rollback set."
+    },
+    {
+      "id": "repository_gates",
+      "status": "passed_final_code_state",
+      "tests_passed": 4095,
+      "tests_skipped": 4,
+      "coverage_percent": 96.45,
+      "ruff": "passed",
+      "strict_mypy": "passed",
+      "instruction_and_profile_parity": "passed",
+      "remaining": "These Linux checks do not replace live qualification."
+    },
+    {
+      "id": "delivery_record",
+      "status": "incomplete",
+      "remaining": "Keep plan active while rollout is incomplete; archive only at actual completion, preserving failed outcomes. No commit authorized."
+    }
+  ],
+  "speed_matrix": [
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 1,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 1,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 8,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 8,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 24,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 24,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 120,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 120,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 248,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "splash_1_8_0",
+      "input_band_k": 248,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 1,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 1,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 8,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 8,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 24,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 24,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 120,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 120,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 248,
+      "cache": "cold",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    },
+    {
+      "candidate": "ollama_0_40_22",
+      "input_band_k": 248,
+      "cache": "warm",
+      "expected_observations": 6,
+      "observations": 0,
+      "task_median_s": null,
+      "first_answer_median_s": null,
+      "status": "not_executed"
+    }
+  ],
+  "observability_scorecard": [
+    {
+      "area": "identity_and_capacity",
+      "splash_final_256k_served_path": "unverified",
+      "ollama_final_256k_served_path": "unverified",
+      "omlx_final_256k_served_path": "unverified"
+    },
+    {
+      "area": "request_outcomes",
+      "splash_final_256k_served_path": "unverified",
+      "ollama_final_256k_served_path": "unverified",
+      "omlx_final_256k_served_path": "unverified"
+    },
+    {
+      "area": "token_accounting",
+      "splash_final_256k_served_path": "unverified",
+      "ollama_final_256k_served_path": "unverified",
+      "omlx_final_256k_served_path": "unverified"
+    },
+    {
+      "area": "resource_health",
+      "splash_final_256k_served_path": "unverified",
+      "ollama_final_256k_served_path": "unverified",
+      "omlx_final_256k_served_path": "unverified"
+    },
+    {
+      "area": "failure_diagnosis",
+      "splash_final_256k_served_path": "unverified",
+      "ollama_final_256k_served_path": "unverified",
+      "omlx_final_256k_served_path": "unverified"
+    },
+    {
+      "area": "reviewability",
+      "splash_final_256k_served_path": "unverified",
+      "ollama_final_256k_served_path": "unverified",
+      "omlx_final_256k_served_path": "unverified"
+    }
+  ],
+  "collection_overhead": {
+    "observations": 0,
+    "median_overhead_percent": null,
+    "status": "not_executed"
+  },
+  "integration_effort": {
+    "splash": "Existing backend compatibility changes are implemented and locally tested; final runtime/catalog migration and integrated qualification remain.",
+    "ollama": "No production owning backend adapter implemented; only isolated diagnostic owner exists. Scope adapter only if selection evidence justifies it.",
+    "omlx": "Optional source audit only; unresolved context/cache questions and no loaded model or production adapter."
+  },
+  "conclusion": "No qualified production choice. Preserve original service. The outstanding acceptance decision does not waive any other gate, and no missing measurement is treated as a pass."
+}

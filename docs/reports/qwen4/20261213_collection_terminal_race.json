@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-13",
+  "status": "collection_trial_failed_original_restored",
+  "profile_fingerprint": "2aa3e72d27e7555f742f",
+  "loaded_context": 262144,
+  "observed_requests": {
+    "warmups": 2,
+    "measured": 4,
+    "all_exact_json": true
+  },
+  "failure": "Completed 248K gateway response was incorrectly recorded as disconnected when the client closed immediately after SSE DONE. Token usage and profile attribution were correct.",
+  "overhead_qualification": "incomplete; no cost qualification from this trial",
+  "correction": "Record native terminal marker before yielding it; preserve completed/upstream_error outcomes and close native resources without a false cancellation flag. Real socket regression tests reproduce the original failure and pass after the fix.",
+  "validation": {
+    "focused_gateway_and_timeline_tests": 89,
+    "new_real_socket_regressions": 2
+  },
+  "restoration_independently_verified": true,
+  "archive": {
+    "sha256": "803b5286b7cd8f08c625ef66b3668f0cef7f5b3e222ca6e78c79845d8f1bb9a2",
+    "bytes": 121458,
+    "members": 36
+  }
+}
