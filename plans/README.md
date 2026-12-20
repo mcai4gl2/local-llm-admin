@@ -38,3 +38,5 @@ The [Qwen4 implementation](archive/platform/20261212_qwen4-setup-and-engine-sele
 The [community checkpoint qualification](archive/platform/20261218_qwen4-community-rollout.md) is closed with the candidate installed but not promoted. Stock remains default; the [next decision](backlog/platform/20261218_qwen4-community-followup.md) preserves observed quality failures.
 
 The [OCRia Nano trial](archive/platform/20261220_ocria-nano-comparison.md) retained PaddleOCR. See the [measurements](../docs/reports/ocr/20261220-ocria-comparison.md) and [optional follow-up](backlog/platform/20261220_ocria-followup.md).
+
+The [Muse Glimmer trial](archive/platform/20261220_muse-glimmer-evaluation.md) closed without promotion. The [paired results](../docs/reports/muse/20261220-comparison.md) cover coding, tools, extraction and chat.

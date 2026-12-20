@@ -22,10 +22,9 @@ Backlog items are not current implementation commitments. Move a scoped plan int
 
 ## Local model evaluations
 
-The [December research review](../../researches/2026-12-20-local-model-capabilities.md) recommends three independent trials. All are proposed.
+The [December research review](../../researches/2026-12-20-local-model-capabilities.md) recommends three independent trials. The [Muse comparison](../archive/platform/20261220_muse-glimmer-evaluation.md) closed without promotion. The other two trials remain proposed.
 
 | Plan | Next decision |
 |---|---|
-| [Muse Glimmer 1.5 versus stock Qwen4](platform/20261220_muse-glimmer-evaluation.md) | Start with the isolated 32K coding and tools comparison? |
 | [d1-2B versus OpenJev](platform/20261220_d1-decision-evaluation.md) | Choose critical tasks and minimum memory savings. |
 | [LFM3-Audio-2B voice notes](platform/20261220_lfm3-audio-evaluation.md) | Select required languages and consented recordings. |

@@ -29,3 +29,5 @@ in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 - [Splash resident admission](20261220_splash-residents.md) covers profile-specific admission for embeddings, reranking and OCR with 256K chat.
 
 - [OCRia Nano comparison](20261220_ocria-nano-comparison.md) — Isolated Mac trial complete. Paddle retained after Nano missed quality and chat throughput gates.
+
+- [Muse Glimmer 1.5 comparison](20261220_muse-glimmer-evaluation.md) — 22/24 primary cases for each engine. Muse missed the latency and reliability gates.

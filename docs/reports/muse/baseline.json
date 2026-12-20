@@ -1,0 +1,410 @@
+{
+  "passed": 22,
+  "repeats_passed": 10,
+  "cases": [
+    {
+      "case": "code-1",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 17.35,
+      "output_tokens": 2950,
+      "prompt_tokens": [
+        87
+      ]
+    },
+    {
+      "case": "code-2",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 23.677,
+      "output_tokens": 4102,
+      "prompt_tokens": [
+        98
+      ]
+    },
+    {
+      "case": "code-3",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 42.605,
+      "output_tokens": 6237,
+      "prompt_tokens": [
+        71
+      ]
+    },
+    {
+      "case": "code-4",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 15.982,
+      "output_tokens": 2075,
+      "prompt_tokens": [
+        67
+      ]
+    },
+    {
+      "case": "code-5",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 5.879,
+      "output_tokens": 648,
+      "prompt_tokens": [
+        73
+      ]
+    },
+    {
+      "case": "code-6",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 36.35,
+      "output_tokens": 5805,
+      "prompt_tokens": [
+        97
+      ]
+    },
+    {
+      "case": "tools-1",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.242,
+      "output_tokens": 166,
+      "prompt_tokens": [
+        89
+      ]
+    },
+    {
+      "case": "tools-2",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 1.572,
+      "output_tokens": 55,
+      "prompt_tokens": [
+        210,
+        282
+      ]
+    },
+    {
+      "case": "tools-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.85,
+      "output_tokens": 139,
+      "prompt_tokens": [
+        203,
+        273
+      ]
+    },
+    {
+      "case": "tools-4",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.217,
+      "output_tokens": 177,
+      "prompt_tokens": [
+        206,
+        340
+      ]
+    },
+    {
+      "case": "tools-5",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.769,
+      "output_tokens": 231,
+      "prompt_tokens": [
+        204,
+        290
+      ]
+    },
+    {
+      "case": "tools-6",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 3.314,
+      "output_tokens": 333,
+      "prompt_tokens": [
+        73
+      ]
+    },
+    {
+      "case": "extraction-1",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.445,
+      "output_tokens": 245,
+      "prompt_tokens": [
+        84
+      ]
+    },
+    {
+      "case": "extraction-2",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 4.782,
+      "output_tokens": 808,
+      "prompt_tokens": [
+        112
+      ]
+    },
+    {
+      "case": "extraction-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 8.382,
+      "output_tokens": 958,
+      "prompt_tokens": [
+        84
+      ]
+    },
+    {
+      "case": "extraction-4",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.275,
+      "output_tokens": 197,
+      "prompt_tokens": [
+        61
+      ]
+    },
+    {
+      "case": "extraction-5",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 8.112,
+      "output_tokens": 1094,
+      "prompt_tokens": [
+        105
+      ]
+    },
+    {
+      "case": "extraction-6",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 2.613,
+      "output_tokens": 166,
+      "prompt_tokens": [
+        1674
+      ]
+    },
+    {
+      "case": "chat-1",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 5.249,
+      "output_tokens": 445,
+      "prompt_tokens": [
+        56
+      ]
+    },
+    {
+      "case": "chat-2",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 7.559,
+      "output_tokens": 1178,
+      "prompt_tokens": [
+        73
+      ]
+    },
+    {
+      "case": "chat-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 3.197,
+      "output_tokens": 323,
+      "prompt_tokens": [
+        66
+      ]
+    },
+    {
+      "case": "chat-4",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 13.222,
+      "output_tokens": 1764,
+      "prompt_tokens": [
+        89
+      ]
+    },
+    {
+      "case": "chat-5",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 7.216,
+      "output_tokens": 855,
+      "prompt_tokens": [
+        70
+      ]
+    },
+    {
+      "case": "chat-6",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 5.412,
+      "output_tokens": 629,
+      "prompt_tokens": [
+        75
+      ]
+    },
+    {
+      "case": "code-3",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 34.933,
+      "output_tokens": 4787,
+      "prompt_tokens": [
+        71
+      ]
+    },
+    {
+      "case": "code-4",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 28.609,
+      "output_tokens": 3673,
+      "prompt_tokens": [
+        67
+      ]
+    },
+    {
+      "case": "code-6",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 31.069,
+      "output_tokens": 5037,
+      "prompt_tokens": [
+        97
+      ]
+    },
+    {
+      "case": "tools-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 1.599,
+      "output_tokens": 139,
+      "prompt_tokens": [
+        203,
+        273
+      ]
+    },
+    {
+      "case": "chat-5",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 7.189,
+      "output_tokens": 919,
+      "prompt_tokens": [
+        70
+      ]
+    },
+    {
+      "case": "code-3",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 39.416,
+      "output_tokens": 5643,
+      "prompt_tokens": [
+        71
+      ]
+    },
+    {
+      "case": "code-4",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 10.227,
+      "output_tokens": 1363,
+      "prompt_tokens": [
+        67
+      ]
+    },
+    {
+      "case": "code-6",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 39.595,
+      "output_tokens": 6107,
+      "prompt_tokens": [
+        97
+      ]
+    },
+    {
+      "case": "tools-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 1.704,
+      "output_tokens": 157,
+      "prompt_tokens": [
+        203,
+        273
+      ]
+    },
+    {
+      "case": "chat-5",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 8.835,
+      "output_tokens": 1156,
+      "prompt_tokens": [
+        70
+      ]
+    },
+    {
+      "case": "code-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 20.559,
+      "output_tokens": 2996,
+      "prompt_tokens": [
+        71
+      ]
+    },
+    {
+      "case": "code-4",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 8.971,
+      "output_tokens": 1125,
+      "prompt_tokens": [
+        67
+      ]
+    },
+    {
+      "case": "code-6",
+      "passed": false,
+      "transport": "completed",
+      "seconds": 21.996,
+      "output_tokens": 3646,
+      "prompt_tokens": [
+        97
+      ]
+    },
+    {
+      "case": "tools-3",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 1.625,
+      "output_tokens": 139,
+      "prompt_tokens": [
+        203,
+        273
+      ]
+    },
+    {
+      "case": "chat-5",
+      "passed": true,
+      "transport": "completed",
+      "seconds": 8.216,
+      "output_tokens": 868,
+      "prompt_tokens": [
+        70
+      ]
+    }
+  ],
+  "schema_probe_ttft_seconds": 0.061,
+  "suite_sha256": "9e8a1bd8f1f7a37db5c2e1403556670e161fe21da7c18ddb46aa43ac18bf0fba",
+  "samples": 254,
+  "peak_pressure": 1,
+  "peak_swap_growth_mib": 0.0,
+  "peak_rss_kib": 5561152,
+  "physical_footprint_peak_G": 29.1
+}
