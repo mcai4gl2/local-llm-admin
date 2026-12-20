@@ -22,9 +22,9 @@ Backlog items are not current implementation commitments. Move a scoped plan int
 
 ## Local model evaluations
 
-The [December research review](../../researches/2026-12-20-local-model-capabilities.md) recommends three independent trials. The [Muse comparison](../archive/platform/20261220_muse-glimmer-evaluation.md) closed without promotion. The other two trials remain proposed.
+The [December research review](../../researches/2026-12-20-local-model-capabilities.md) recommends three independent trials. The [Muse comparison](../archive/platform/20261220_muse-glimmer-evaluation.md) closed without promotion. The [d1 comparison](../archive/platform/20261220_d1-decision-evaluation.md) closed after routing failures.
 
 | Plan | Next decision |
 |---|---|
-| [d1-2B versus OpenJev](platform/20261220_d1-decision-evaluation.md) | Choose critical tasks and minimum memory savings. |
+| [d1 ticket classification](../../docs/reports/decision/20261220-d1.md) | Deferred. Decide whether human-reviewed ticket suggestions justify a larger independent test set. |
 | [LFM3-Audio-2B voice notes](platform/20261220_lfm3-audio-evaluation.md) | Select required languages and consented recordings. |

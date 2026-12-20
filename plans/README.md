@@ -40,3 +40,5 @@ The [community checkpoint qualification](archive/platform/20261218_qwen4-communi
 The [OCRia Nano trial](archive/platform/20261220_ocria-nano-comparison.md) retained PaddleOCR. See the [measurements](../docs/reports/ocr/20261220-ocria-comparison.md) and [optional follow-up](backlog/platform/20261220_ocria-followup.md).
 
 The [Muse Glimmer trial](archive/platform/20261220_muse-glimmer-evaluation.md) closed without promotion. The [paired results](../docs/reports/muse/20261220-comparison.md) cover coding, tools, extraction and chat.
+
+The [LiquidAI d1 evaluation](archive/platform/20261220_d1-decision-evaluation.md) retained OpenJev. The [comparison](../docs/reports/decision/20261220-d1.md) covers probability quality, cold and warm latency and memory.

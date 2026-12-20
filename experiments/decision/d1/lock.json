@@ -1,0 +1,13 @@
+{
+  "repo": "LiquidAI/d1-2B",
+  "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+  "weight": "b5e573687315e82ea80f4f7dd8d76b5cec3b6ee97e3509fd0493cfebb203719f",
+  "processor": {
+    "calibration.json": "2f8209e2d018aa686b3b421db0e8e3ca2c68335e",
+    "processor_config.json": "95b03f77cb9ad9011e33cb17bed765cb393d219c",
+    "tokenizer.json": "a39eed58008cbcbc09e5b629b81338a654269c64cd13348aaa6090f4db75c7e7",
+    "tokenizer_config.json": "42a71ec485fb54bdaa97a7088ed4c548029fbd5a"
+  },
+  "suite_sha256": "ddcd511a2baf69c3458122f9b63214d954ef25ce36f8dc41358a923a08e7bf39",
+  "openjev": "dcd20947b5ddad5be4a8f5aed6aa6dd245653823"
+}
