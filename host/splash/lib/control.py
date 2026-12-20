@@ -526,6 +526,22 @@ def start(root: Path, name: str) -> None:
         raise HostError("Splash startup failed; owned resources were stopped.") from None
 
 
+def reservation(root: Path, names: list[str]) -> int:
+    """Only a loaded and explicitly reviewed profile may share with residents."""
+    status = details(root)
+    if status["state"] != "ready" or not names:
+        raise HostError("Splash sharing requires readiness.")
+    profile = profiles.load_profiles(root / "etc/profiles.json", root).get(status["profile"])
+    if not profile or not profile.execution or profile.fingerprint != status["fingerprint"]:
+        raise HostError("Unverified Splash profile.")
+    policy = json.loads(profiles.private_text(root / "etc/residents.json"))
+    allowed = policy.get(profile.fingerprint) if isinstance(policy, dict) else None
+    if (not isinstance(allowed, list) or not set(names) <= {"qwen-embed", "paddleocr-vl"}
+            or any(name not in allowed for name in names)):
+        raise HostError("Unreviewed Splash resident combination.")
+    return profile.memory_gib
+
+
 def main() -> int:
     if len(sys.argv) < 3:
         return 2
@@ -537,6 +553,8 @@ def main() -> int:
         elif action == "stop" and len(sys.argv) == 3:
             stop(root)
             print("Splash stopped.")
+        elif action == "reservation":
+            print(reservation(root, sys.argv[3:]))
         elif action == "guard" and len(sys.argv) == 3:
             return 0 if observe(root)["state"] == "absent" else 1
         elif action == "status" and sys.argv[3:] in ([], ["--json"]):

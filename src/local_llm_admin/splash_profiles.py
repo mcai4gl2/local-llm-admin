@@ -291,6 +291,23 @@ def _qwen4_assets(asset: Asset, roots: tuple[Path, ...]) -> None:
             raise ProfileError("missing or escaped Qwen4 shard")
 
 
+def _qwen4_community_config(asset: Asset) -> None:
+    path = asset.path / "config.json"
+    if path.stat().st_size > 1_048_576:
+        raise ProfileError("oversized Qwen4 configuration")
+    config = json.loads(path.read_text(), object_pairs_hook=_object)
+    if not isinstance(config, dict) or config.get("model_type") != "qwen4_moe":
+        raise ProfileError("community checkpoint must declare the Qwen4 MoE architecture")
+    quantization = config.get("quantization")
+    if (
+        not isinstance(quantization, dict)
+        or type(quantization.get("bits")) is not int or quantization["bits"] != 4
+        or quantization.get("mode") != "affine"
+        or type(quantization.get("group_size")) is not int or quantization["group_size"] != 64
+    ):
+        raise ProfileError("community checkpoint must declare 4-bit affine group-64 weights")
+
+
 def _receipt(root: Path, profile: SplashProfile) -> None:
     try:
         doc = json.loads(
@@ -366,12 +383,16 @@ def load_profiles(
                 or any(not c.isprintable() or c in "<>" for c in label)
             ):
                 raise ProfileError("invalid Splash profile label")
-            cohorts = ("qwen4-stock-4bit",) if modern else ("stock-8bit", "modified-4bit")
+            cohorts = ("qwen4-stock-4bit", "qwen4-community-4bit") if modern else (
+                "stock-8bit", "modified-4bit"
+            )
             if raw["cohort"] not in cohorts:
                 raise ProfileError("unknown Splash checkpoint cohort")
             model = model_alias(raw["model"])
-            if modern and model != "mlx-community/Qwen4-35B-A3B-4bit":
-                raise ProfileError("unsupported Qwen4 checkpoint")
+            if modern:
+                stock = model == "mlx-community/Qwen4-35B-A3B-4bit"
+                if stock != (raw["cohort"] == "qwen4-stock-4bit"):
+                    raise ProfileError("Qwen4 checkpoint does not match its cohort")
             execution = _execution(raw["execution"]) if modern else None
             if len(model.split("/")) != 2:
                 raise ProfileError("Splash model must be an owner/repository ID")
@@ -432,6 +453,8 @@ def load_profiles(
             if require_assets:
                 if modern:
                     _qwen4_assets(profile.target, roots)
+                    if profile.cohort == "qwen4-community-4bit":
+                        _qwen4_community_config(profile.target)
                 _receipt(root, profile)
             result[name] = profile
         if len({p.prepared for p in result.values()}) != len(result):

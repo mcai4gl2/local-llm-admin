@@ -4,7 +4,7 @@
 |---|---|
 | [Regression cases and candidate qualification](platform/20261101_regression-cases-and-candidate-qualification.md) | Proposed; choose reviewed chat-capture scope, task suite and thresholds |
 | [Resource-fit and qualified profiles](platform/20261101_resource-fit-and-qualified-profiles.md) | Proposed; confirm advisory scope and first bounded qualification workload |
-| [Resident sharing follow-up](platform/20261031_resident-sharing-followup.md) | Deferred; qualify additional OCR sharing models and investigate observed long-running embedding memory drift |
+| [Resident sharing follow-up](platform/20261031_resident-sharing-followup.md) | Bounded Splash checks complete. Sustained joint load and long-running embedding memory drift remain open |
 | [Knowledge base](platform/20261017_knowledge-base.md) | Proposed, not started; choose an implementation scope |
 | [Splash broader qualification](splash-qualification.md) | Deferred; define new windows and criteria before further measurements |
 | [Strata client requests](platform/strata-request-followup.md) | Correction deployed; await the exact client failure and image requirement before further changes |
@@ -15,3 +15,5 @@ Backlog items are not current implementation commitments. Move a scoped plan int
 [active](../active/README.md) when work begins.
 
 - [Qwen4 optional follow-up](platform/20261213_qwen4-followup.md): deployed at 256K/concurrency one; choose a concrete need before broader quality, context, concurrency, cache or challenger work.
+
+- [Qwen4 community default decision](platform/20261218_qwen4-community-followup.md): candidate installed and tested, stock retained after coding/long-history failures; decide whether to accept those limitations or evaluate an alternative.

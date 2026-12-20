@@ -27,6 +27,8 @@ def qwen4_catalog(root: Path) -> tuple[Path, dict]:
                    "expert_memory": "off", "max_concurrent_requests": 1},
     )
     target = Path(raw["target"]["path"])
+    write(target / "config.json", {"model_type": "qwen4_moe",
+                                   "quantization": {"bits": 4, "mode": "affine", "group_size": 64}})
     (target / "tokenizer.json").write_text("{}")
     (target / "tokenizer_config.json").write_text("{}")
     (target / "chat_template.jinja").write_text("template")
@@ -310,5 +312,72 @@ def test_qwen4_shard_index_is_nonempty_bounded_json(tmp_path: Path, contents: st
     path, doc = qwen4_catalog(tmp_path)
     target = Path(doc["profiles"][NAME]["target"]["path"])
     (target / "model.safetensors.index.json").write_text(contents)
+    with pytest.raises(ProfileError):
+        load_profiles(path, tmp_path)
+
+
+COMMUNITY_MODEL = "example/Qwen4-35B-A3B-Community-4bit"
+COMMUNITY_COHORT = "qwen4-community-4bit"
+
+
+def test_qwen4_community_has_distinct_identity_and_keeps_resource_contract(tmp_path: Path) -> None:
+    path, doc = qwen4_catalog(tmp_path)
+    stock = load_profiles(path, tmp_path)[NAME]
+    doc["profiles"][NAME].update(cohort=COMMUNITY_COHORT, model=COMMUNITY_MODEL)
+    write(path, doc)
+    candidate = load_profiles(path, tmp_path)[NAME]
+    assert candidate.fingerprint != stock.fingerprint
+    assert candidate.public()["cohort"] == COMMUNITY_COHORT
+    assert candidate.model == COMMUNITY_MODEL
+    assert candidate.max_context == stock.max_context == 262144
+    assert candidate.memory_gib == stock.memory_gib == 40
+    assert candidate.execution == stock.execution
+    assert candidate.runtime_sha256 == stock.runtime_sha256
+    assert candidate.public()["qualification"] == "unverified"
+
+
+@pytest.mark.parametrize("cohort,model", [
+    ("qwen4-stock-4bit", COMMUNITY_MODEL),
+    (COMMUNITY_COHORT, "mlx-community/Qwen4-35B-A3B-4bit"),
+])
+def test_qwen4_refuses_mismatched_checkpoint_cohort(tmp_path: Path, cohort: str, model: str) -> None:
+    path, doc = qwen4_catalog(tmp_path)
+    doc["profiles"][NAME].update(cohort=cohort, model=model)
+    write(path, doc)
+    with pytest.raises(ProfileError):
+        load_profiles(path, tmp_path, require_assets=False)
+
+
+@pytest.mark.parametrize("mutation", ["receipt", "shard", "memory", "concurrency"])
+def test_qwen4_community_retains_fail_closed_validation(tmp_path: Path, mutation: str) -> None:
+    path, doc = qwen4_catalog(tmp_path)
+    raw = doc["profiles"][NAME]
+    raw.update(cohort=COMMUNITY_COHORT, model=COMMUNITY_MODEL)
+    if mutation == "receipt":
+        raw["target"]["revision"] = "b" * 40
+    elif mutation == "shard":
+        (Path(raw["target"]["path"]) / "model.safetensors").unlink()
+    elif mutation == "memory":
+        raw["memory_gib"] = 0
+    else:
+        raw["execution"]["max_concurrent_requests"] = 0
+    write(path, doc)
+    with pytest.raises(ProfileError):
+        load_profiles(path, tmp_path)
+
+
+@pytest.mark.parametrize("config", [
+    {}, {"model_type": "unrelated", "quantization": {"bits": 4, "mode": "affine"}},
+    {"model_type": "qwen4_moe", "quantization": {"bits": 8, "mode": "affine"}},
+    {"model_type": "qwen4_moe", "quantization": {"bits": 4, "mode": "unknown"}},
+])
+def test_qwen4_community_requires_declared_architecture_and_quantization(
+    tmp_path: Path, config: dict,
+) -> None:
+    path, doc = qwen4_catalog(tmp_path)
+    raw = doc["profiles"][NAME]
+    raw.update(cohort=COMMUNITY_COHORT, model=COMMUNITY_MODEL)
+    write(Path(raw["target"]["path"]) / "config.json", config)
+    write(path, doc)
     with pytest.raises(ProfileError):
         load_profiles(path, tmp_path)

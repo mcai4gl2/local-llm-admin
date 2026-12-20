@@ -1128,3 +1128,22 @@ def test_qwen4_runtime_identity_keeps_loaded_and_qualified_capacity_separate(ui:
     pw.expect(card).to_contain_text("Workload qualificationUnverified")
     card.get_by_text("Technical identity", exact=True).click()
     pw.expect(card).to_contain_text("Fingerprint: " + "a" * 20)
+
+
+def test_profile_labels_distinguish_checkpoints_in_the_same_cohort(ui: Any) -> None:
+    page, current, _, mutations = ui
+    targets = current["engine"]["backends"]["splash"]["targets"]
+    for target, name in zip(targets, ("Community A", "Community B"), strict=True):
+        target.update(label=f"Splash · {name} · 256K · BF16 KV",
+                      cohort="qwen4-community-4bit", max_context=262144)
+    page.goto("http://admin.test/models")
+    selector = page.locator("#engine-target")
+    for target, name in zip(targets, ("Community A", "Community B"), strict=True):
+        option = selector.locator(f'option[value="{target["value"]}"]')
+        pw.expect(option).to_have_text(f"Splash · {name} · BF16 KV · 256K context")
+    pw.expect(page.locator("#engine-current")).to_have_text("Splash · Community A · BF16 KV")
+    selector.select_option(targets[1]["value"])
+    page.locator("#engine-apply").click()
+    pw.expect(page.locator("#confirm-title")).to_contain_text("Community B · BF16 KV")
+    assert mutations == []
+    assert page.evaluate("EngineUI.targetLabel({label: 'Splash'}, {cohort: 'fallback'})") == "Splash · fallback"

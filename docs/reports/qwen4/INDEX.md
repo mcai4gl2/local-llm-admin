@@ -66,3 +66,5 @@ later runs and corrected reviews require separate records preserving this outcom
 - [Controlled collection cost](20261213_collection_controlled.json): 120 measured requests in paired batches plus six warmups; identical output work, complete records and both overhead estimates within 5%; original restored.
 
 - [Installed probe failure and paired rollback](20261213_integrated_probe_rollback.json): installed 256K readiness/discovery passed; a probe URL error stopped checks, and the previous application/runtime/environment/intent were restored and independently verified.
+
+- [Community checkpoint qualification](20261218_community_qualification.md): installed and tested; service diagnostics, restart and rollback passed. Coding and long-history workflow failures prevent promotion; stock remains default.

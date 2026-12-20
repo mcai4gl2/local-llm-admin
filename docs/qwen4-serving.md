@@ -55,6 +55,42 @@ baseline is incomplete, so there is no complete regression comparison. Low/off r
 runs also retain their failed and incomplete outcomes. Consult the frozen reports before
 changing reasoning settings on the assumption that all modes are equally qualified.
 
+## Community checkpoint selection
+
+Schema-2 catalogs also support an operator-reviewed `qwen4-community-4bit` cohort.
+The [community qualification](reports/qwen4/20261218_community_qualification.md) installed
+and tested a privately pinned candidate with the same runtime, draft, resource limits
+and 256K context. Stock remains the default: the candidate has coding regressions and
+returned a tool call instead of the required answer in the long tool-history fixture.
+Its service, cache, restart, external-access and UI checks passed; those passes do not
+remove the task-quality failures. Exact source and deployment identities stay private.
+
+Use the admin's installed profile list for model selection. The ordinary admin engine
+switch drains requests and preserves ownership; switching back to the installed stock
+profile restores the qualified default on the same runtime. Keep both profiles' source
+views, prepared directories and receipts. The broader paired-runtime rollback below
+applies when changing runtime/application versions, not to an ordinary profile selection.
+
+## Sharing Splash with embeddings and OCR
+
+Splash starts with exclusive access. After the reviewed profile is ready, use **Models**
+to start embeddings/reranking and OCR individually. Repeat after switching back to Splash.
+TTS and Decision remain blocked. Check the service cards for readiness, since the
+watchdog suppresses missing-service alerts while Splash owns the engine.
+
+To opt in, install the matching Splash CLI, resident guard, service wrappers and admin.
+Create a private mode-0600 `etc/residents.json` under the Splash root. Map each reviewed
+profile fingerprint to a list of permitted service IDs, for example
+`{"<reviewed fingerprint>":["qwen-embed","paddleocr-vl"]}`. Verify the loaded fingerprint
+with `bin/splash status --json`. Recheck each fingerprint after any profile change.
+Missing or mismatched policy blocks new starts. Stop residents before removing the file.
+
+Both the preview and locked start count the full Splash limit and all resident reservations.
+For example, 34 GiB plus 9 GiB and 12 GiB fits a 58 GiB budget. A 40 GiB profile fits
+either service individually. Use Splash preparation for a separate profile, keep the original
+available for rollback and verify the strict context limit under load. Idle memory alone
+cannot establish capacity.
+
 ## Diagnostics and scope
 
 Use the admin dashboard and Performance view for loaded identity, context, host resources
@@ -107,7 +143,7 @@ journaling and occupied-destination failures, plus full paired reversal.
 ## Deferred scope
 
 One-million-token context, concurrent full-context requests, lower-precision KV variants,
-persistent caching, co-resident GPU services and video need separate qualification.
+persistent caching, additional GPU services and video need separate qualification.
 Ollama did not establish the required memory/context enforcement; oMLX remains an optional
 alternative with unresolved context/cache compatibility. Neither has a production adapter
 from this change. These limitations are not converted into successful results by rollout.

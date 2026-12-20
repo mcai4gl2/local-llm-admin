@@ -142,3 +142,24 @@ async def test_service_view_uses_registered_models(client, monkeypatch):
     assert views[1]["models"] == ["third-model"]
     assert views[1]["capabilities"] == ["classification"]
     assert views[1]["ui_path"] == "/third"
+
+
+async def test_shared_splash_service_matches_embedding_page(client, monkeypatch, fake_embed) -> None:
+    from dataclasses import replace
+
+    control = client.app.state.control
+    plan = await control.service_budget("qwen-embed", "normal")
+
+    async def shared_budget(*args: Any) -> sidecars_mod.SidecarPlan:
+        return replace(plan, splash_gb=34)
+
+    monkeypatch.setattr(control, "exclusive_running", lambda: "splash")
+    monkeypatch.setattr(control, "service_budget", shared_budget)
+    for expected in ("stopped", "ready"):
+        if expected == "ready":
+            fake_embed.start()
+        view = (await client.get("/api/services")).json()["services"][0]
+        status = (await client.get("/api/embed")).json()
+        assert view["availability"] == status["availability"]
+        assert status["availability"]["owner"] is None
+        assert status["availability"]["state"] == expected

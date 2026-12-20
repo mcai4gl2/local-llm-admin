@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "runtime_version": "1.8.0",
+  "runtime_sha256": "b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+  "asset_roots": [
+    "/Volumes/Models/model-assets"
+  ],
+  "profiles": {
+    "qwen4-community-4bit-256k-bf16": {
+      "label": "Qwen4 community 4-bit \u00b7 256K \u00b7 BF16 KV (unqualified)",
+      "cohort": "qwen4-community-4bit",
+      "model": "example/Qwen4-35B-A3B-Community-4bit",
+      "aliases": [
+        "local-model"
+      ],
+      "target": {
+        "path": "/Volumes/Models/model-assets/community-qwen4",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "draft": {
+        "path": "/Volumes/Models/model-assets/incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+        "sha256": "eddacb012991007ea07a3f24eb99a8e75d8b07952542c56757edb4ae06998344"
+      },
+      "prepared": "qwen4-community-4bit-256k-bf16",
+      "max_context": 262144,
+      "memory_gib": 40,
+      "kv_format": "bf16",
+      "state_format": "fp32",
+      "reasoning": true,
+      "execution": {
+        "cached_states": "exact",
+        "activations": "bf16",
+        "ple_memory": "2G",
+        "ple_file_cache": "off",
+        "expert_memory": "off",
+        "max_concurrent_requests": 1
+      }
+    }
+  }
+}

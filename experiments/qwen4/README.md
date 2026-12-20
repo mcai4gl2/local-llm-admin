@@ -54,8 +54,8 @@ managed Splash root:
 
 - Schema 1 remains the original 1.4.0 pin, original cohorts, BF16 KV / FP32 state,
   32K or 128K limits, and unchanged legacy fingerprints.
-- Schema 2 is restricted to the pinned 1.8.0 runtime and stock Qwen4 MLX 4-bit
-  cohort. It accepts 32K, 128K and 256K, with separately identified BF16, INT8 or
+- Schema 2 is restricted to the pinned 1.8.0 runtime and explicit Qwen4
+  MLX 4-bit cohorts (stock and operator-reviewed community checkpoints). It accepts 32K, 128K and 256K, with separately identified BF16, INT8 or
   NVFP4 KV profiles. FP32 state, exact cached states, BF16 activations, original
   weights and explicit residency settings are required. Concurrency is explicitly
   one or two; two is a separately qualified follow-up.
@@ -536,3 +536,22 @@ retrieval/capacity/speed fixtures, before counting. It supplies no expected fact
 forced answers. The overflow control stays unchanged. Prompt-only formatting remains the
 default, and its earlier failed results are retained. Continuations preserve the output
 mode and use the actual accepted assistant response.
+
+## Community checkpoint qualification
+
+The `qwen4-community-4bit` cohort supports a separately prepared checkpoint with a
+private immutable source lock, manifest verification and runtime preparation receipt.
+Its source config must declare Qwen4 MoE with 4-bit affine group-64 quantization.
+The stock cohort remains restricted to the stock repository; cross-labelling stock as
+community or community as stock is refused. Runtime preparation and live qualification
+still determine compatibility; a metadata declaration is not a qualification pass.
+
+The [example catalog](../../host/splash/etc/profiles.qwen4-community.example.json)
+uses placeholder target identity and is unqualified. Prepare separately, retain stock
+receipts and use the normal drain/owned-switch lifecycle. The same runtime, context
+and memory checks apply. Private asset revisions and manifests are fingerprinted.
+
+Use the existing published-sampling task suite unchanged for matching stock/candidate
+captures. The [behavior suite](community-behavior-suite.json) adds four bounded,
+benign sensitive-topic and uncertainty probes. Review actual answers separately from
+transport completion. These probes cannot establish universal refusal-free behavior.

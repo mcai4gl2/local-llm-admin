@@ -270,6 +270,20 @@ def _budget(manifest: dict[str, Any], owners: list[dict[str, Any]], mlx_gb: floa
         raise GuardError("Aggregate model and resident memory exceeds the limit.")
 
 
+def _splash_reservation(names: list[str]) -> int:
+    try:
+        result = subprocess.run(
+            ["/Volumes/Models/splash/bin/splash", "reservation", *names],
+            capture_output=True, text=True, timeout=10, check=True,
+        )
+        cost = int(result.stdout)
+        if cost > 0:
+            return cost
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    raise GuardError("Splash profile or resident combination is unavailable.")
+
+
 def guard(manifest: dict[str, Any], policy: str, reference: str | None = None) -> None:
     inventory = processes()
     observed = [(owner, *_running(owner, inventory)) for owner in manifest["owners"]]
@@ -288,6 +302,11 @@ def guard(manifest: dict[str, Any], policy: str, reference: str | None = None) -
             _, target_gb = _mlx_state(manifest, reference)
             _budget(manifest, active, target_gb)
         return
+    sharing = policy == "shared"
+    if sharing:
+        if manifest["schema_version"] != 1:
+            raise GuardError("Splash sharing requires a resident catalog.")
+        policy = "resident"
     if policy not in ("resident", "slot"):
         raise GuardError("Unknown resident guard policy.")
     if manifest["schema_version"] == 0 and policy == "slot":
@@ -303,6 +322,14 @@ def guard(manifest: dict[str, Any], policy: str, reference: str | None = None) -
     if policy == "slot" and any(o["category"] == "sidecar" and o["id"] != reference for o in active):
         raise GuardError("Another sidecar owns the exclusive slot.")
     engines = _engine_inventory(manifest, inventory)
+    if len(engines) == 1 and engines[0]["id"] == "splash" and policy == "resident":
+        residents = {o["id"]: o for o in [*active, candidate]}
+        if any(not o["enabled"] or o["category"] != "service" for o in residents.values()):
+            raise GuardError("Invalid resident alongside Splash.")
+        _budget(manifest, list(residents.values()), _splash_reservation(list(residents)))
+        return
+    if sharing:
+        raise GuardError("Expected sole Splash ownership.")
     if any(engine["exclusive"] for engine in engines) or len(engines) > 1:
         raise GuardError("An exclusive or ambiguous engine owns resources.")
     name, mlx_gb = _mlx_state(manifest) if engines else (None, 0.0)

@@ -1221,3 +1221,25 @@ def test_shared_gateway_listener_is_not_a_native_owner(
         assert json.loads(h.record.read_text())["port"] == 8085
         assert h.run("stop").returncode == 0
     assert proxy.poll() is None
+
+
+def test_resident_opt_in_is_profile_and_service_specific(tmp_path, host_control, monkeypatch):
+    from types import SimpleNamespace
+
+    status = {"state": "ready", "profile": "example", "fingerprint": "a" * 20}
+    monkeypatch.setattr(host_control, "details", lambda root: status)
+    profile = SimpleNamespace(fingerprint="a" * 20, memory_gib=40, execution=True)
+    monkeypatch.setattr(host_control.profiles, "load_profiles", lambda *args: {"example": profile})
+    policy = tmp_path / "etc/residents.json"
+    policy.parent.mkdir()
+    write(policy, {"a" * 20: ["qwen-embed"]})
+    assert host_control.reservation(tmp_path, ["qwen-embed"]) == 40
+    for service in ("paddleocr-vl", "openjev"):
+        with pytest.raises(host_control.HostError):
+            host_control.reservation(tmp_path, [service])
+    status["state"] = "starting"
+    with pytest.raises(host_control.HostError):
+        host_control.reservation(tmp_path, ["qwen-embed"])
+    status.update(state="ready", fingerprint="b" * 20)
+    with pytest.raises(host_control.HostError):
+        host_control.reservation(tmp_path, ["qwen-embed"])

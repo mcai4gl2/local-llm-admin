@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import subprocess
 import threading
 import time
 import uuid
@@ -1172,12 +1173,30 @@ class ControlService:
         slot = self.sidecars.running()
         if len(slot) > 1:
             raise self._conflict(slot)
+        services = self.sidecars.services_running()
+        exclusive = self.backends.exclusive_labels(observations)
+        splash_gb = 0
+        if (self.settings.splash_enabled and exclusive == ["Splash"] and not slot
+                and (self.settings.splash_root / "etc/residents.json").is_file()):
+            try:
+                result = subprocess.run(
+                    [str(self.settings.splash_path), "reservation",
+                     *sorted({s.name for s in [*services, spec]})],
+                    capture_output=True, text=True, timeout=10, check=True,
+                )
+                cost = int(result.stdout)
+                if 0 < cost <= 256:
+                    splash_gb = cost
+                    exclusive = []
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
         return plan_service_start(
+            splash_gb=splash_gb,
             spec=spec,
             sidecar=slot[0] if slot else None,
-            services=self.sidecars.services_running(),
+            services=services,
             comfy_running=False,
-            exclusive_engines=self.backends.exclusive_labels(observations),
+            exclusive_engines=exclusive,
             mlx_running=mlx_running,
             mlx_name=name,
             mlx_gb=self._mlx_estimate(name) if mlx_running else None,

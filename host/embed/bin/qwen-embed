@@ -184,8 +184,12 @@ cmd_status() {
 }
 
 cmd_start() {
-  engine_splash_guard
-  engine_resident_guard resident "qwen-embed"
+  if [[ -f /Volumes/Models/splash/etc/residents.json && -f /Volumes/Models/splash/run/splash.json ]]; then
+    engine_resident_guard shared "qwen-embed"
+  else
+    engine_splash_guard
+    engine_resident_guard resident "qwen-embed"
+  fi
   local pid="" w=""
   if pid="$(current_pid)"; then
     echo "qwen-embed is already running (pid $pid)" >&2

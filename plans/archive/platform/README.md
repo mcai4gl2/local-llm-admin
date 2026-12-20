@@ -23,3 +23,7 @@ in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 - [HyperFlow H3 Flash on the Mac](20261110_hyperflow-h3-flash-mac.md): freedidi.com video-model walkthrough replicated on the M5 Pro — ComfyUI upgraded to 0.44.0, GGUF Q4_K_M t2va qualified (28m42s, video + 32 kHz stereo audio) and INT8 convrot measured slower on MPS (33m43s). [Report](../../../docs/reports/hyperflow-h3-flash-mac-20261111.md); deferred scope in [backlog](../../backlog/platform/20261111_hyperflow-followup.md).
 
 - [Qwen4 setup and engine selection](20261212_qwen4-setup-and-engine-selection.md): deployed Splash 1.8.0 at 256K with verified gateway/UI/network behavior, retained paired rollback and explicitly accepted task-quality limitations.
+
+- [Qwen4 community qualification](20261218_qwen4-community-rollout.md): profile support and candidate installed; service checks passed, quality/long-history failures retained, stock remains default.
+
+- [Splash resident admission](20261220_splash-residents.md) covers profile-specific admission for embeddings, reranking and OCR with 256K chat.

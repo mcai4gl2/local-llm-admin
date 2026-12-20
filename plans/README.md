@@ -11,7 +11,7 @@ records all 28 cross-backend UI findings, delivered changes and local validation
 
 The [PaddleOCR-VL and generic resident-services implementation](archive/platform/20261030_paddleocr-resident-services.md)
 records completed local code and tests. [Live rollout and qualification](archive/platform/20261030_paddleocr-rollout-qualification.md)
-completed the approved native release and bounded qualification. Broader sharing and
+completed the approved native release and bounded qualification. The [Splash sharing check](archive/platform/20261220_splash-residents.md) covers a reviewed 256K profile. Broader sharing and
 long-running memory behavior are [deferred](backlog/platform/20261031_resident-sharing-followup.md).
 
 The [drain-before-switch implementation](archive/platform/20261101_drain-before-switch.md)
@@ -34,3 +34,5 @@ and [report index](../docs/reports/splash/INDEX.md) before consulting historical
 All plans are public-safe; deployment details remain outside git (see `AGENTS.md`).
 
 The [Qwen4 implementation](archive/platform/20261212_qwen4-setup-and-engine-selection.md) is deployed at 256K through the existing gateway. [Optional follow-up](backlog/platform/20261213_qwen4-followup.md) remains deferred.
+
+The [community checkpoint qualification](archive/platform/20261218_qwen4-community-rollout.md) is closed with the candidate installed but not promoted. Stock remains default; the [next decision](backlog/platform/20261218_qwen4-community-followup.md) preserves observed quality failures.

@@ -14,6 +14,7 @@ case "${1:-}" in
   start) [[ $# == 2 ]] || { echo "Usage: splash start <profile>" >&2; exit 2; }
          engine_run splash_call start "$2" ;;
   stop) [[ $# == 1 ]] || exit 2; engine_run splash_call stop ;;
+  reservation) splash_call "$@" ;;
   status) splash_call "$@" ;;
   *) echo "Usage: splash start <profile> | stop | status [--json]" >&2; exit 2 ;;
 esac

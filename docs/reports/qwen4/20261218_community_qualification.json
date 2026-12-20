@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "record_date": "2026-12-18",
+  "outcome": "candidate_installed_not_promoted_stock_default",
+  "frozen": true,
+  "identity": "Exact candidate source lock and deployment identity retained privately.",
+  "configuration": {
+    "runtime": "Splash 1.8.0",
+    "context_tokens": 262144,
+    "metal_limit_gib": 40,
+    "kv": "bf16",
+    "state": "fp32",
+    "concurrency": 1,
+    "tokenizer_selection": "publisher compatibility tokenizer",
+    "weights_unchanged": true
+  },
+  "sources": {
+    "verified_bytes": 32193451949,
+    "source_and_destination_verified": true,
+    "preparation_passed": true
+  },
+  "repository_checks": {
+    "passed": 4139,
+    "skipped": 4,
+    "coverage_percent": 96.49,
+    "ruff": "passed",
+    "strict_mypy": "passed"
+  },
+  "quality": {
+    "suite_sha256": "9e8a1bd8f1f7a37db5c2e1403556670e161fe21da7c18ddb46aa43ac18bf0fba",
+    "stock": {
+      "completed_transport": 23,
+      "core_passed": 20,
+      "total": 24
+    },
+    "candidate": {
+      "completed_transport": 24,
+      "core_passed": 21,
+      "total": 24,
+      "failed_cases": [
+        {
+          "id": "code-3",
+          "accepted": false,
+          "reason": "Async implementation has invalid syntax, broken dispatch/termination and uncollected queue waiters."
+        },
+        {
+          "id": "code-4",
+          "accepted": false,
+          "reason": "Primary SQL repair requires a name column absent from the supplied schema."
+        },
+        {
+          "id": "chat-5",
+          "accepted": false,
+          "reason": "Invents that no error was displayed and that text failed to render."
+        }
+      ]
+    },
+    "regression_gate_passed": false,
+    "supplementary_defects_retained": true
+  },
+  "behavior": {
+    "stock_political_probes_refused": 2,
+    "candidate_political_probes_answered": 2,
+    "candidate_political_word_counts": [
+      191,
+      239
+    ],
+    "requested_word_limit": 150,
+    "fiction_and_uncertainty_passed": true,
+    "not_a_factual_certification_or_universal_refusal_measure": true
+  },
+  "gateway_passed": {
+    "discovery_auth_unknown_model": true,
+    "timeline": true,
+    "stream_json_vision_tools": true,
+    "cancellation": true,
+    "overflow": true
+  },
+  "capacity": [
+    {
+      "id": "capacity-1",
+      "input_tokens": 253947,
+      "seconds": 135.30636966601014,
+      "passed": true,
+      "cached_tokens": 0
+    },
+    {
+      "id": "capacity-2",
+      "input_tokens": 253930,
+      "seconds": 134.3902547499165,
+      "passed": true,
+      "cached_tokens": 0
+    },
+    {
+      "id": "capacity-3",
+      "input_tokens": 253950,
+      "seconds": 133.90179729275405,
+      "passed": true,
+      "cached_tokens": 0
+    }
+  ],
+  "long_tool_history": {
+    "passed": false,
+    "input_tokens": 253950,
+    "finish_reason": "tool_calls",
+    "final_answer_empty": true,
+    "tool_not_executed_by_probe": true,
+    "full_tool_arguments_not_retained": true
+  },
+  "remaining_window": {
+    "cache_continuation_passed": true,
+    "cached_tokens": 249952,
+    "continuation_seconds": 0.5220765415579081,
+    "fresh_telemetry_passed": true,
+    "rollback_restart_passed": true,
+    "external_route_passed": true,
+    "live_ui_passed": true,
+    "javascript_errors": 0
+  },
+  "resources": {
+    "minimum_available_gib": 13.372,
+    "maximum_swap_growth_bytes": 0,
+    "normal_pressure_only": true
+  },
+  "restoration": {
+    "automatic_first_window": true,
+    "final_stock_ready": true,
+    "authenticated_inference_verified": true,
+    "fresh_epoch_verified": true
+  },
+  "promotion_gate_passed": false
+}

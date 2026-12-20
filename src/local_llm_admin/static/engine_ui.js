@@ -15,7 +15,7 @@ const EngineUI = {
     // Capacity is a separate fact. Raw identifiers stay in technical details.
     if (!target) return b.label + " · target unverified";
     let label = target.label || b.label;
-    if (target.cohort) label = b.label + " · " + target.cohort;
+    if (!target.label && target.cohort) label = b.label + " · " + target.cohort;
     return label.replace(/(?:\s*[·—–-]\s*)?\b\d+(?:\.\d+)?[kKmM](?:\s+(?:total\s+)?context)?\b/g, "").trim();
   },
   label(st) {

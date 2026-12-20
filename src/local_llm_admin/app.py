@@ -1180,8 +1180,16 @@ def create_app(
             "stop_first": b.stop_first.name if b.stop_first else None,
         }
 
-    async def _service_availability(running: bool, ready: bool, intent: str | None) -> dict[str, Any]:
+    async def _service_availability(running: bool, ready: bool, intent: str | None, *, resident: SidecarSpec | None = None, plan: SidecarPlan | None = None) -> dict[str, Any]:
         owner = await asyncio.to_thread(control.exclusive_running)
+        if resident and owner == "splash":
+            if not running and plan is None:
+                try:
+                    plan = await control.service_budget(resident.name, app.state.sampler_pressure())
+                except ControlError:
+                    pass
+            if running or (plan and plan.splash_gb):
+                owner = None
         label = control.backends.get(owner).spec.label if owner else None
         state = "ready" if ready else "starting" if running else "paused" if owner and intent == "running" else "down" if intent == "running" else "stopped"
         reason = (
@@ -1526,13 +1534,15 @@ def create_app(
         st = await asyncio.to_thread(proc.status)
         ready = st.running and st.owned and await asyncio.to_thread(proc.ready_sync)
         cli = await asyncio.to_thread(proc.cli_status)
+        plan = None
         try:
-            budget = _budget_view(await control.service_budget(spec.name, app.state.sampler_pressure()))
+            plan = await control.service_budget(spec.name, app.state.sampler_pressure())
+            budget = _budget_view(plan)
         except ControlError as exc:
             budget = {"ok": False, "reasons": [exc.message], "lines": [],
                       "total_gb": None, "limit_gb": None}
         intent = await asyncio.to_thread(read_service_intent, store, spec)
-        availability = await _service_availability(st.running, ready, intent)
+        availability = await _service_availability(st.running, ready, intent, resident=spec, plan=plan)
         if st.running and not st.owned:
             availability.update(available=False, state="failed", reason="Process ownership is unknown.")
         elif st.running and not ready and not runner.running():
@@ -1617,7 +1627,7 @@ def create_app(
         ready = reason is None and await asyncio.to_thread(proc.ready_sync)
         spec = sidecar_registry.get_service("qwen-embed")
         intent = await asyncio.to_thread(read_service_intent, store, spec)
-        availability = await _service_availability(reason is None, ready, intent)
+        availability = await _service_availability(reason is None, ready, intent, resident=spec)
         return {"availability": availability, "checked_at": time.time(),
             "enabled": True,
             "running": reason is None,

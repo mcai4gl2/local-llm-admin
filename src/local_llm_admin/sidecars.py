@@ -619,6 +619,7 @@ class SidecarPlan:
     total_gb: float | None
     limit_gb: float
     lines: list[str] = field(default_factory=list)
+    splash_gb: int = 0
 
 
 def budget_limit(ram_gb: float, headroom_gb: float, wired_limit_gb: float | None) -> tuple[float, str]:
@@ -737,6 +738,7 @@ def plan_sidecar_start(
 
 def plan_service_start(
     *,
+    splash_gb: int = 0,
     spec: SidecarSpec,
     sidecar: SidecarSpec | None,
     comfy_running: bool,
@@ -779,12 +781,13 @@ def plan_service_start(
     if mlx_running:
         reasons += [f"MLX model {mlx_name or '(unknown)'} is not allowed with {s.noun}"
                     for s in inventory if s.name != spec.name and not s.allows(mlx_name)]
-    total = None if invalid or (mlx_running and mlx_gb is None) else used + sum(s.footprint_gb for s in inventory)
+    total = None if invalid or (mlx_running and mlx_gb is None) else splash_gb + used + sum(s.footprint_gb for s in inventory)
     if total is not None and total > limit:
         reasons.append(f"estimated {total:.1f} GB exceeds the {limit:.1f} GB limit")
     mlx_line = f"{used:.1f} GB" if total is not None else "unknown"
     lines = [
         f"MLX {mlx_line} ({mlx_name})" if mlx_running else "MLX stopped",
+        *([f"Splash {splash_gb} GB"] if splash_gb else []),
         *([f"{sidecar.label} {side:.1f} GB (running)"] if sidecar else []),
         *(f"{s.label} {s.footprint_gb:.1f} GB (running)" for s in siblings),
         f"{spec.label} {spec.footprint_gb:.1f} GB",
@@ -800,6 +803,7 @@ def plan_service_start(
         total,
         limit,
         lines,
+        splash_gb=splash_gb,
     )
 
 

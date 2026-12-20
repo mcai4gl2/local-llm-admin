@@ -355,3 +355,35 @@ async def test_generation_checked_stop_verifies_cleanup_when_all_processes_are_d
     done = _wait(svc3, (await svc3.service_stop("qwen-embed"))["id"])
     assert done["status"] == "succeeded"
     assert "qwen-embed stop" in _calls(fake_mlx)
+
+
+async def test_splash_sharing_preview_counts_full_ceiling_and_sibling(svc3, tmp_path, monkeypatch):
+    from local_llm_admin.backend_types import EngineObservation
+
+    settings = svc3.settings
+    settings.splash_enabled = True
+    settings.splash_root = tmp_path / "sharing"
+    policy = settings.splash_root / "etc/residents.json"
+    policy.parent.mkdir(parents=True)
+    cli = settings.splash_root / "bin/splash"
+    cli.parent.mkdir()
+    cli.write_text("#!/bin/sh\necho 40\n")
+    cli.chmod(0o700)
+    observed = EngineObservation("splash", "example", state="ready", ownership="verified",
+                                 identity="verified")
+    monkeypatch.setattr(svc3.backends, "observe", lambda **kw: [observed])
+    assert not (await svc3.service_budget("qwen-embed", "normal")).ok
+    policy.write_text("{}")
+    plan = await svc3.service_budget("qwen-embed", "normal")
+    assert plan.ok and plan.total_gb == 49 and plan.splash_gb == 40
+    assert not (await svc3.service_budget("qwen-embed", "warning")).ok
+    settings.ocr_port, settings.ocr_vlm_port = 8097, 8098
+    settings.ocr_enabled = True
+    settings.ocr_footprint_gb = 12
+    ocr = svc3.sidecars.get_service("paddleocr-vl")
+    monkeypatch.setattr(svc3.sidecars, "services_running", lambda: [ocr])
+    plan = await svc3.service_budget("qwen-embed", "normal")
+    assert not plan.ok and plan.total_gb == 61
+    cli.write_text("#!/bin/sh\necho 34\n")
+    plan = await svc3.service_budget("qwen-embed", "normal")
+    assert plan.ok and plan.total_gb == 55 and plan.splash_gb == 34

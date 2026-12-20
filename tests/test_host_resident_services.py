@@ -194,3 +194,30 @@ def test_direct_slot_start_counts_all_residents_and_refuses_slot_conflicts(catal
     monkeypatch.setattr(module, "_running", lambda owner, _: (owner["id"] == "qwen-tts", False))
     with pytest.raises(module.GuardError, match="slot"):
         module.guard(manifest, "slot", "openjev")
+
+
+def test_splash_resident_requires_ready_pinned_profile_and_budget(catalog, monkeypatch):
+    guard = guard_module()
+    manifest = guard.load_manifest(catalog)
+    engine = next(e for e in manifest["engines"] if e["id"] == "splash")
+    monkeypatch.setattr(guard, "processes", lambda: [])
+    monkeypatch.setattr(guard, "_engine_inventory", lambda *_: [engine])
+    active = set()
+    monkeypatch.setattr(guard, "_running", lambda owner, _: (owner["id"] in active, False))
+    monkeypatch.setattr(guard, "_sysctl", lambda key: {
+        "hw.memsize": 64 * 1024**3, "iogpu.wired_limit_mb": 0,
+        "kern.memorystatus_vm_pressure_level": 1,
+    }[key])
+    monkeypatch.setattr(guard, "_splash_reservation", lambda names: 40)
+    guard.guard(manifest, "resident", "qwen-embed")
+    guard.guard(manifest, "resident", "paddleocr-vl")
+    active.add("qwen-embed")
+    with pytest.raises(guard.GuardError, match="exceeds"):
+        guard.guard(manifest, "resident", "paddleocr-vl")
+    with pytest.raises(guard.GuardError):
+        guard.guard(manifest, "exclusive")
+    monkeypatch.setattr(guard, "_splash_reservation", lambda names: 34)
+    guard.guard(manifest, "shared", "paddleocr-vl")
+    monkeypatch.setattr(guard, "_engine_inventory", lambda *_: [])
+    with pytest.raises(guard.GuardError, match="sole Splash"):
+        guard.guard(manifest, "shared", "paddleocr-vl")
