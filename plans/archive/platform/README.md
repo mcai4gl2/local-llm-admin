@@ -27,3 +27,5 @@ in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 - [Qwen4 community qualification](20261218_qwen4-community-rollout.md): profile support and candidate installed; service checks passed, quality/long-history failures retained, stock remains default.
 
 - [Splash resident admission](20261220_splash-residents.md) covers profile-specific admission for embeddings, reranking and OCR with 256K chat.
+
+- [OCRia Nano comparison](20261220_ocria-nano-comparison.md) — Isolated Mac trial complete. Paddle retained after Nano missed quality and chat throughput gates.

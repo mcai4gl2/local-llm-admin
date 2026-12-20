@@ -1,5 +1,7 @@
 # Resident OCR
 
+The [OCRia Nano comparison](reports/ocr/20261220-ocria-comparison.md) retained PaddleOCR for the production route. The isolated Nano environment has no persistent endpoint.
+
 PaddleOCR-VL is an opt-in resident service beside embeddings. The approved native release
 passed the fixed public corpus, joint load, memory and lifecycle checks for one configured
 chat model. See the [native report](reports/ocr/20261031-native-rollout.md) for the measured

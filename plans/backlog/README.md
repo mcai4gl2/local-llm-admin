@@ -17,3 +17,5 @@ Backlog items are not current implementation commitments. Move a scoped plan int
 - [Qwen4 optional follow-up](platform/20261213_qwen4-followup.md): deployed at 256K/concurrency one; choose a concrete need before broader quality, context, concurrency, cache or challenger work.
 
 - [Qwen4 community default decision](platform/20261218_qwen4-community-followup.md): candidate installed and tested, stock retained after coding/long-history failures; decide whether to accept those limitations or evaluate an alternative.
+
+- [OCRia opt-in](platform/20261220_ocria-followup.md) — Deferred. Decide whether a paced single-column workload warrants further testing.

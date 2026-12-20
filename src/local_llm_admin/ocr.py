@@ -227,11 +227,10 @@ class OcrPage(_ResultModel):
         return self
 
 
-class OcrResult(_ResultModel):
+class DocumentResult(_ResultModel):
     schema_version: Literal[1]
     model: str
     revision: Annotated[str, Field(pattern=r"^[a-f0-9]{40}$")]
-    precision: Literal["bf16", "8bit"]
     coordinate_units: Literal["pixels"]
     pages: Annotated[list[OcrPage], Field(min_length=1)]
     complete: Literal[True]
@@ -248,6 +247,10 @@ class OcrResult(_ResultModel):
         if self.markdown != "\n\n".join(p.markdown for p in self.pages):
             raise ValueError("document Markdown does not match its pages")
         return self
+
+
+class OcrResult(DocumentResult):
+    precision: Literal["bf16", "8bit"]
 
 
 def validate_result(

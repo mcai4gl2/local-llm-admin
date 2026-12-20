@@ -36,3 +36,5 @@ All plans are public-safe; deployment details remain outside git (see `AGENTS.md
 The [Qwen4 implementation](archive/platform/20261212_qwen4-setup-and-engine-selection.md) is deployed at 256K through the existing gateway. [Optional follow-up](backlog/platform/20261213_qwen4-followup.md) remains deferred.
 
 The [community checkpoint qualification](archive/platform/20261218_qwen4-community-rollout.md) is closed with the candidate installed but not promoted. Stock remains default; the [next decision](backlog/platform/20261218_qwen4-community-followup.md) preserves observed quality failures.
+
+The [OCRia Nano trial](archive/platform/20261220_ocria-nano-comparison.md) retained PaddleOCR. See the [measurements](../docs/reports/ocr/20261220-ocria-comparison.md) and [optional follow-up](backlog/platform/20261220_ocria-followup.md).

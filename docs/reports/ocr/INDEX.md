@@ -1,5 +1,6 @@
 # OCR evidence
 
+- [2026-12-20 OCRia Nano comparison](20261220-ocria-comparison.md) — Nano improved speed and missed quality and chat throughput gates. Paddle retained. [First paired trial](20261220-ocria-paired.json) and [repeat with load](20261220-ocria-qualification.json).
 - [2026-10-31 native rollout and qualification](20261031-native-rollout.md): released; fixed
   corpus, joint load, full working-set measurement, boundaries and lifecycle passed for
   one configured chat model. [Frozen qualified evidence](20261031-qualified.json).
