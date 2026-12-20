@@ -11,6 +11,7 @@ maintenance remain in [ops](../ops/README.md).
 | [Embeddings](embed/reference.py) | Original embedding/rerank reference capture |
 | [Decision](decision/README.md) | Original decision-sidecar qualification tools |
 | [Muse Glimmer](muse/README.md) | Isolated coding and tool comparison against stock Qwen4 |
+| [Offline transcription](audio/README.md) | LFM3-Audio, Whisper and Qwen3-ASR on private voice clips |
 | [Gateway timeline](gateway_timeline/README.md) | Fixed off/on client latency and cancellation workload for an approved rollout |
 | [HyperFlow H3 Flash on Mac](hyperflow-h3-flash-mac/README.md) | ComfyUI-MPS replication of the HyperFlow H3 Flash video walkthrough; setup notes and gotchas |
 

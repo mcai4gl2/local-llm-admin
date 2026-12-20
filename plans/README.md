@@ -42,3 +42,5 @@ The [OCRia Nano trial](archive/platform/20261220_ocria-nano-comparison.md) retai
 The [Muse Glimmer trial](archive/platform/20261220_muse-glimmer-evaluation.md) closed without promotion. The [paired results](../docs/reports/muse/20261220-comparison.md) cover coding, tools, extraction and chat.
 
 The [LiquidAI d1 evaluation](archive/platform/20261220_d1-decision-evaluation.md) retained OpenJev. The [comparison](../docs/reports/decision/20261220-d1.md) covers probability quality, cold and warm latency and memory.
+
+The [offline voice-note trial](archive/platform/20261220_lfm3-audio-evaluation.md) selected Qwen3-ASR for a possible reviewed pilot. See the [language scores and limitations](../docs/reports/audio/20261220-comparison.md).

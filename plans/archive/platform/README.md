@@ -33,3 +33,5 @@ in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 - [Muse Glimmer 1.5 comparison](20261220_muse-glimmer-evaluation.md) — 22/24 primary cases for each engine. Muse missed the latency and reliability gates.
 
 - [LiquidAI d1 versus OpenJev](20261220_d1-decision-evaluation.md) — faster warm calls and lower peak memory, with two routing errors blocking joint qualification.
+
+- [Offline voice-note comparison](20261220_lfm3-audio-evaluation.md) — Qwen3-ASR cleared four provisional screens. LFM and Whisper missed Cantonese and mixed speech.
