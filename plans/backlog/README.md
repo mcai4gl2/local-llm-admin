@@ -19,3 +19,13 @@ Backlog items are not current implementation commitments. Move a scoped plan int
 - [Qwen4 community default decision](platform/20261218_qwen4-community-followup.md): candidate installed and tested, stock retained after coding/long-history failures; decide whether to accept those limitations or evaluate an alternative.
 
 - [OCRia opt-in](platform/20261220_ocria-followup.md) — Deferred. Decide whether a paced single-column workload warrants further testing.
+
+## Local model evaluations
+
+The [December research review](../../researches/2026-12-20-local-model-capabilities.md) recommends three independent trials. All are proposed.
+
+| Plan | Next decision |
+|---|---|
+| [Muse Glimmer 1.5 versus stock Qwen4](platform/20261220_muse-glimmer-evaluation.md) | Start with the isolated 32K coding and tools comparison? |
+| [d1-2B versus OpenJev](platform/20261220_d1-decision-evaluation.md) | Choose critical tasks and minimum memory savings. |
+| [LFM3-Audio-2B voice notes](platform/20261220_lfm3-audio-evaluation.md) | Select required languages and consented recordings. |
