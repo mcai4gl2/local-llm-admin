@@ -3,7 +3,7 @@
 The shared OpenAI entry point listens on `http://mac-mini.local:8080/v1`, the existing
 MLX/Strata client URL. It follows the selected verified, ready engine. LiteLLM keeps its
 existing API base, public route name and upstream model ID when switching between MLX,
-Strata and either Splash profile.
+Strata, Splash and [Muse Glimmer](../host/glimmer/README.md).
 
 ## Internal topology
 
@@ -14,6 +14,7 @@ The shared listener owns port 8080. Only native engine addresses change, behind 
 | MLX | `http://127.0.0.1:8086` |
 | Strata | `http://127.0.0.1:8087` |
 | Splash | `http://127.0.0.1:8085` |
+| Glimmer | `http://127.0.0.1:18091` (fixed loopback, one slot) |
 
 This separation prevents an inactive Splash or Strata model request from reaching MLX,
 which can unload its selected model before rejecting a foreign model. No inference

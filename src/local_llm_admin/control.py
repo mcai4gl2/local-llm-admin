@@ -161,6 +161,7 @@ class ControlService:
             "mlx": settings.inference_max_inflight_mlx,
             "strata": settings.inference_max_inflight_strata,
             "splash": settings.inference_max_inflight_splash,
+            "glimmer": 1,
         })
         self._drain_owner: str | None = None
         self.ops = SidecarOpsBinding(settings, self.sidecars)
@@ -887,11 +888,17 @@ class ControlService:
             except ValueError:
                 raise ControlError(
                     400,
-                    "target must be off, comfyui, strata, strata:<pack>, splash:<profile>, or mlx:<name>",
+                    "target must be off, comfyui, strata, strata:<pack>, glimmer:256k, splash:<profile>, or mlx:<name>",
                 ) from None
             observations = await asyncio.to_thread(self.backends.observe, include_disabled=True)
             mlx_running = any(o.backend == "mlx" and o.running for o in observations)
-            await asyncio.to_thread(self._preflight, target.kind == "mlx" or mlx_running)
+            glimmer_owns_lock = any(
+                o.backend == "glimmer" and o.running and o.ownership == "verified"
+                for o in observations
+            )
+            await asyncio.to_thread(
+                self._preflight, (target.kind == "mlx" or mlx_running) and not glimmer_owns_lock
+            )
             if target.kind != "off":
                 backend = self.backends.get(target.kind)
                 try:

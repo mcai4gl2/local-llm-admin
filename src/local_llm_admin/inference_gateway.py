@@ -153,6 +153,7 @@ def create_inference_app(
         "mlx": settings.inference_max_inflight_mlx,
         "strata": settings.inference_max_inflight_strata,
         "splash": settings.inference_max_inflight_splash,
+        "glimmer": 1,
     })
 
     def authorized(request: Request) -> Response | None:

@@ -35,3 +35,6 @@ in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 - [LiquidAI d1 versus OpenJev](20261220_d1-decision-evaluation.md) — faster warm calls and lower peak memory, with two routing errors blocking joint qualification.
 
 - [Offline voice-note comparison](20261220_lfm3-audio-evaluation.md) — Qwen3-ASR cleared four provisional screens. LFM and Whisper missed Cantonese and mixed speech.
+- [Muse Glimmer 1.5 30B deployment](20261224_glimmer.md) with a 256K text profile.
+- [Glimmer low effort versus Qwen3.8 coding](20261224_dense-coding.md) with ten paired Python tasks.
+- [Stock Qwen3.8 27B 8-bit coding comparison](20261224_qwen8-coding.md).

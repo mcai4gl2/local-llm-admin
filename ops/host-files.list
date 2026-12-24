@@ -56,3 +56,6 @@ code ocr/etc/runtime.example.json
 code ocr/etc/vlm-requirements.in
 code environment/ocr-app.txt
 code environment/ocr-vlm.txt
+code glimmer/glimmer
+code glimmer/serve.py
+code glimmer/lock.json

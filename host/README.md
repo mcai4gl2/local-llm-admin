@@ -4,6 +4,7 @@ The Mac mini (`mac-mini.local`) runs the MLX LLM server and ComfyUI from the ext
 
 | Repo path | Mac path | What it is |
 |---|---|---|
+| [glimmer](glimmer/README.md) | `/Volumes/Models/glimmer` | Muse Glimmer 1.5 30B, exclusive llama.cpp server with a 256K slot |
 | `bin/mlx-model` | `/Volumes/Models/bin/mlx-model` | Start, stop, switch, list, add, unlock (owns `run/mlx.lock`, `run/maintenance.lock`, `run/active.env`, `models/active`). Includes the D-C1 `:8188` guard; locks record their owner. |
 | `bin/mlx-env.sh` | `/Volumes/Models/bin/mlx-env.sh` | Shared paths for the MLX scripts |
 | `bin/chat-qwen.sh` | `/Volumes/Models/bin/chat-qwen.sh` | Gradio chat UI on :7860 (stops the API first) |

@@ -1,0 +1,42 @@
+[
+  [
+    "merge",
+    "merge(intervals) returns sorted merged closed intervals as lists. Touching endpoints overlap. Input is a list of [lo, hi] integer pairs. Never mutate it. Empty input is valid."
+  ],
+  [
+    "locate",
+    "locate(a, x) returns the first index of x or -1 in a sorted ascending integer list with duplicates. Handle empty input, use O(log n) time, constant auxiliary space, no slicing or imports."
+  ],
+  [
+    "lines",
+    "lines(chunks) is a lazy generator taking a single-use iterable of bytes chunks containing valid UTF-8. Yield decoded lines split on LF, removing one CR immediately before LF. Keep empty lines. Yield any nonempty unterminated tail unchanged. Chunks may split a code point or CRLF. Do not read the next chunk until needed."
+  ],
+  [
+    "latest",
+    "latest(tags) returns the original highest SemVer 2.0.0 tag from an iterable of valid versions without a v prefix or None if empty. Implement full prerelease precedence, ignore build metadata and retain first on a precedence tie."
+  ],
+  [
+    "map_two",
+    "async def map_two(fn, items) takes a finite iterable and async function. Return results in input order. At most two concurrent fn calls. On any failure or cancellation including a child raising CancelledError or caller cancellation, cancel and await every remaining child before propagating the original exception. Do not wait for slow siblings before cancelling them."
+  ],
+  [
+    "windows",
+    "windows(events, width) lazily yields (t, count) for each input pair (t, key) in nondecreasing integer timestamp order. Count DISTINCT hashable keys among events seen so far in (t-width,t], including this event. Handle duplicate timestamps. Positive integer width. O(n) expected total time, only store current window."
+  ],
+  [
+    "resolve",
+    "resolve(tree, pointer) evaluates an RFC 6901 JSON Pointer (plain string, no URI form) on a parsed JSON value. Invalid escapes, syntax, missing members and invalid indices must raise KeyError. Array indices use ASCII decimal with no leading zero except 0, and '-' is invalid. Object keys are literal after unescaping."
+  ],
+  [
+    "spread",
+    "spread(total, weights) returns a list allocating a nonnegative integer total proportionally across a nonempty list of nonnegative integer weights with positive sum. Floor each exact share then give remaining units to largest fractional remainders, ties to lower index. Support integers of arbitrary magnitude. Do not mutate weights."
+  ],
+  [
+    "order",
+    "order(nodes, edges) returns the lexicographically smallest topological order as a list or None if a cycle exists. Nodes are unique strings. Edges are pairs (before, after) between listed nodes and may repeat. Both inputs may be one-shot iterators. Target O((V+E) log V)."
+  ],
+  [
+    "nearest",
+    "nearest(a, x, k) returns the k closest integers to x from sorted list a, ascending, breaking distance ties toward smaller values. Keep duplicates. 0 <= k <= len(a). Use O(log(len(a)+1) + k) time without sorting or scanning all elements when k is small. Never mutate a."
+  ]
+]

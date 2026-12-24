@@ -1,0 +1,15 @@
+{
+  "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "files": {
+    "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": [
+      15686273440,
+      "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+    ],
+    "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf": [
+      1883980192,
+      "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+    ]
+  },
+  "runtime": "llama-b13530-bin-macos-arm64.tar.gz",
+  "sha256": "359302c9556ca68984f2baf42b2d96cb4b97f079032a93a9f68a4c2e2a5d97ca"
+}

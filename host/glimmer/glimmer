@@ -1,0 +1,7 @@
+#!/bin/zsh
+set -euo pipefail
+source /Volumes/Models/bin/engine-guard.sh
+serve_glimmer() {
+  /Volumes/Models/splash/runtime/python/bin/python3 -I /Volumes/Models/glimmer/serve.py "$@"
+}
+engine_run serve_glimmer "$@"

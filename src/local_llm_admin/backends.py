@@ -29,6 +29,7 @@ from .backend_types import (
 from .chat import ACTIVE_MODEL_ID, STRATA_CHAT, ChatTarget
 from .config import Settings
 from .engines import STRATA_PACKS, ComfyClient, StrataClient, TransitionRefused
+from .glimmer import GlimmerBackend
 from .jobs import Step
 from .mlx import MlxClient, build_command, is_serving, validate_name
 from .splash import SplashClient
@@ -969,6 +970,7 @@ def build_registry(
             ComfyBackend(settings, comfy),
             StrataBackend(settings, strata),
             SplashBackend(settings, splash or SplashClient(settings)),
+            *((GlimmerBackend(settings.mlx_root / "glimmer"),) if (settings.mlx_root / "glimmer/glimmer").is_file() else ()),
             MlxBackend(settings, mlx),
         )
     )
