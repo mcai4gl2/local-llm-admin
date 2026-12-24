@@ -23,4 +23,7 @@ regexes = [
   '''^ac82a3ef50a623a2cc41cb5094c6fee5bdc9068d88672885e745f66c0ad27760$''',
   # Exact public Qwen4 tokenizer fingerprint (SHA-256, not a credential).
   '''^acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e$''',
+  # LiquidAI d1-2B tokenizer.json SHA-256 and tokenizer_config.json Git blob ID.
+  '''^a39eed58008cbcbc09e5b629b81338a654269c64cd13348aaa6090f4db75c7e7$''',
+  '''^42a71ec485fb54bdaa97a7088ed4c548029fbd5a$''',
 ]
