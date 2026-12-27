@@ -850,3 +850,26 @@ async def test_current_quality_records_loaded_context_and_target_configuration(r
     assert identity["loaded_context"] == server.health["loaded_context_size"]
     assert identity["target_label"] == "MLX · qwen"
     assert not any(key in identity for key in ("base_url", "api_key", "model_path"))
+
+
+@pytest.mark.parametrize("kind", ["benchmark", "compatibility"])
+async def test_local_accounting_counts_generating_calls_only(
+    running: QualityRunner, kind: str
+) -> None:
+    from local_llm_admin.gateway_timeline import GatewayTimeline
+    from local_llm_admin.usage_store import UsageStore
+
+    qr = running
+    path = qr.settings.admin_data_dir / "admin.sqlite"
+    timeline = GatewayTimeline(path)
+    qr.timeline = timeline
+    try:
+        await _finish(qr, await qr.start(kind, "current"))
+        assert timeline.flush()
+        with UsageStore(path)._conn() as db:
+            rows = db.execute("SELECT * FROM usage_attempts").fetchall()
+        assert rows and all(r["origin"] == kind and r["backend"] == "mlx" for r in rows)
+        if kind == "benchmark":
+            assert len(rows) == 4 and sum(r["output_tokens"] for r in rows) == 32
+    finally:
+        timeline.close()

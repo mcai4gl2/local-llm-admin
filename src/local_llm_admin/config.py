@@ -247,6 +247,18 @@ class Settings(BaseSettings):
     litellm_local_models: str = DEFAULT_LOCAL_MODELS
     # ops timezone (Asia/Hong_Kong); JavaScript getTimezoneOffset convention: -480 = UTC+8
     litellm_timezone_offset_min: int = -480
+    ops_timezone_offset_min: Annotated[int, Field(ge=-840, le=840)] | None = None
+    usage_detail_days: Annotated[int, Field(ge=7, le=365)] = 90
+    usage_aggregate_days: Annotated[int, Field(ge=90, le=3650)] = 365
+
+    @property
+    def operations_offset(self) -> int:
+        return (
+            self.litellm_timezone_offset_min
+            if self.ops_timezone_offset_min is None
+            else self.ops_timezone_offset_min
+        )
+
     litellm_timeout_s: float = 10.0
     litellm_cache_ttl_s: float = 60.0
 

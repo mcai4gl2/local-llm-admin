@@ -4,6 +4,9 @@ Closed implementation and investigation records. Task percentages describe their
 scope; incomplete experiment evidence remains incomplete. Current operations are documented
 in [docs](../../../docs/DESIGN.md) and [host guides](../../../host/README.md).
 
+- [Local usage accounting](20261227_local-usage.md) covers local dispatch metering, retained history and a mobile dashboard with optional proxy reports.
+- [Mobile bottom navigation](20261227_mobile-tabs.md) records the deployed tab bar, More sheet and browser checks.
+- [Phone access and mobile usability](20261226_mobile-admin.md) records the UI changes, browser checks and static deployment.
 - [PaddleOCR-VL and generic resident services](20261030_paddleocr-resident-services.md): local implementation evidence; original failed/partial outcomes preserved.
 - [PaddleOCR live rollout and qualification](20261030_paddleocr-rollout-qualification.md): released with fixed task/load/memory and native lifecycle checks passed for one sharing model; broader scope deferred.
 

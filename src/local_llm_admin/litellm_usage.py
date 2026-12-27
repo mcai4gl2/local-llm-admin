@@ -15,7 +15,6 @@ carry fixed messages, never response bodies, headers, or the key.
 
 from __future__ import annotations
 
-import re
 import time
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
@@ -25,12 +24,10 @@ import httpx
 
 from .config import Settings
 from .jobs import ops_tz
+from .usage_calendar import validate_range as validate_range
 
-MAX_RANGE_DAYS = 90
-DEFAULT_RANGE_DAYS = 30
 MAX_PAGES = 20
 SPEND_LOGS_PAGE_SIZE = 1000
-_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _METRIC_FIELDS = (
     "prompt_tokens",
     "completion_tokens",
@@ -74,23 +71,6 @@ def is_local(model: Any, local_models: list[str]) -> bool:
             if not entry.endswith("/") and model == v:
                 return True
     return False
-
-
-def validate_range(start: str | None, end: str | None, today: date) -> tuple[date, date]:
-    """ISO dates only, start <= end, at most 90 days. Defaults to the last 30 days."""
-
-    def parse(s: str) -> date:
-        if not _DATE_RE.fullmatch(s):
-            raise ValueError("dates must be YYYY-MM-DD")
-        return date.fromisoformat(s)
-
-    to = parse(end) if end else today
-    frm = parse(start) if start else to - timedelta(days=DEFAULT_RANGE_DAYS - 1)
-    if frm > to:
-        raise ValueError("from must not be after to")
-    if (to - frm).days + 1 > MAX_RANGE_DAYS:
-        raise ValueError(f"range is limited to {MAX_RANGE_DAYS} days")
-    return frm, to
 
 
 def utc_bounds(start: date, end: date, tz_offset_min: int) -> tuple[str, str]:
@@ -223,7 +203,7 @@ class LiteLLMUsage:
         self._cache: dict[tuple[Any, ...], tuple[float, Any]] = {}
 
     def today(self) -> date:
-        return datetime.now(ops_tz(self.settings.litellm_timezone_offset_min)).date()
+        return datetime.now(ops_tz(self.settings.operations_offset)).date()
 
     def _client(self) -> httpx.AsyncClient:
         key = self.settings.litellm_admin_key.get_secret_value()
@@ -272,7 +252,7 @@ class LiteLLMUsage:
         if hit and hit[0] > self._clock():
             rows_cached: tuple[list[dict[str, Any]], bool] = hit[1]
             return rows_cached
-        lo, hi = utc_bounds(start, end, self.settings.litellm_timezone_offset_min)
+        lo, hi = utc_bounds(start, end, self.settings.operations_offset)
         local = self.settings.local_model_strings
         rows: list[dict[str, Any]] = []
         truncated = True
@@ -294,7 +274,7 @@ class LiteLLMUsage:
 
     async def daily(self, start: date, end: date) -> dict[str, Any]:
         rows, truncated = await self.local_rows(start, end)
-        tz = self.settings.litellm_timezone_offset_min
+        tz = self.settings.operations_offset
         days = daily_from_rows(rows, start, end, tz)
         totals = _zero()
         for d in days:
@@ -338,7 +318,7 @@ class LiteLLMUsage:
         except httpx.HTTPError:
             return {"reachable": False, "key_ok": None, "error": "LiteLLM gateway is unreachable"}
         today = self.today()
-        lo, hi = utc_bounds(today, today, self.settings.litellm_timezone_offset_min)
+        lo, hi = utc_bounds(today, today, self.settings.operations_offset)
         try:
             async with self._client() as http:
                 await self._spend_page(http, lo, hi, 1, 1)

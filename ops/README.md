@@ -25,6 +25,12 @@ revision/window, not instructions to rerun those windows or evidence for later c
 Append-only historical devlogs may cite the old `ops/*-phase0/` or root `plans/` paths.
 Use the experiment and plan indexes above to find the moved bundle; old JSON source
 labels intentionally retain the original capture locations.
+## Local usage and schema 19
+
+Follow the [usage migration and rollback guide](../docs/local-usage.md#release-and-recovery).
+Keep the prior application and a verified database snapshot together. A code-only rollback
+to schema 18 will fail. Keep all snapshots private.
+
 ## OCR release preparation
 
 The [resident OCR runbook](../host/ocr/README.md) describes isolated provisioning, paired

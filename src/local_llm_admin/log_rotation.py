@@ -110,7 +110,7 @@ class LogMaintenance:
             job = self.control.runner.get(st.get("job_id") or "")
             if job is not None and job["status"] == "running":
                 return None
-        local = datetime.fromtimestamp(now, ops_tz(self.settings.litellm_timezone_offset_min))
+        local = datetime.fromtimestamp(now, ops_tz(self.settings.operations_offset))
         if st.get("day") != local.date().isoformat():
             return "daily" if local.hour >= self.settings.log_rotate_hour else None
         deferred = (st.get("result") or {}).get("deferred")
@@ -142,7 +142,7 @@ class LogMaintenance:
                     {**latest, "day": latest.get("day"), "skipped": exc.message, "skipped_at": now},
                 )
             return
-        local = datetime.fromtimestamp(now, ops_tz(self.settings.litellm_timezone_offset_min))
+        local = datetime.fromtimestamp(now, ops_tz(self.settings.operations_offset))
         with self._state_lock:
             latest = self._get()
             # A fast worker can complete before submission returns. Keep its final

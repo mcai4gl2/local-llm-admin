@@ -2,6 +2,7 @@
 
 | Proposal | Status / next decision |
 |---|---|
+| [Stronger usage guarantees](platform/20261227_usage-guarantees.md) | Deferred. Decide whether billing-grade capture or individual app attribution justifies changing the client access model. |
 | [Glimmer long-context qualification](platform/20261224_glimmer.md) | Deferred pending a decision on a longer exclusive test window |
 | [Regression cases and candidate qualification](platform/20261101_regression-cases-and-candidate-qualification.md) | Proposed; choose reviewed chat-capture scope, task suite and thresholds |
 | [Resource-fit and qualified profiles](platform/20261101_resource-fit-and-qualified-profiles.md) | Proposed; confirm advisory scope and first bounded qualification workload |

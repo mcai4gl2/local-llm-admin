@@ -13,7 +13,7 @@ Build a web admin page for the Mac mini LLM server (`mac-mini.local`) so it can 
 3. Model switching (plus start and stop) from the browser.
 4. A small chat window for testing the running model.
 5. A log viewer for the server, download, and admin logs.
-6. Token usage of the local model **by date**, read from the LiteLLM gateway's own API on the LiteLLM host (`litellm.example.com:4000`). This covers the same data as `~/litellm/scripts/session-report.sh`, without running that script.
+6. Local usage by date, model and source, with optional LiteLLM app and session reports.
 
 Non-goals: replacing `mlx-model`; downloading models from the browser (v1); a public or internet-facing UI; multi-user roles.
 
@@ -27,7 +27,7 @@ Non-goals: replacing `mlx-model`; downloading models from the browser (v1); a pu
 - **Own venv, own folder, own deploy.** It lives on the Mac's internal disk, so it keeps running (and can report the problem) when the USB drive is unmounted.
 - **One MLX process at a time.** Every model-lifecycle action goes through `mlx-model`, which owns the lock (`run/mlx.lock`) and the port checks. The admin never starts `mlx_vlm.*` itself.
 - **Single decode slot** (`--max-num-seqs 1`). Test chats compete with LiteLLM clients, and the UI says so.
-- **Usage comes from the LiteLLM HTTP API only.** Nothing is installed on the LiteLLM host, and nothing touches Postgres or `~/litellm`. The master key never leaves that host; the admin uses its own read-only key (§5.6).
+- **Local accounting runs independently of LiteLLM.** The optional proxy report uses the HTTP API. Nothing is installed on the LiteLLM host, and nothing touches Postgres or `~/litellm`. The master key never leaves that host; the admin uses its own read-only key (§5.6).
 - Project conventions: type hints everywhere, pytest with >80% coverage, work in the devcontainer, devlog after each session.
 
 ## 3. Facts established (read-only survey, 2026-09-28)
@@ -132,7 +132,7 @@ logs page shows both (§5.5).
 │   ├─ models     → mlx-model list/switch/start/stop  (subprocess, job queue)   │
 │   ├─ chat       → proxy stream to 127.0.0.1:8080/v1/chat/completions          │
 │   ├─ logs       → tail/follow allow-listed files                              │
-│   └─ usage      → LiteLLM API (read-only virtual key, server side, cached)    │
+│   └─ usage      → local SQLite + optional cached proxy reports               │
 │  SQLite: switch history, job records                                          │
 └───────────────────────────────────────────────────────────────────────────────┘
                      │ HTTP :4000 (LAN, Bearer <admin-viewer key>)
@@ -218,7 +218,9 @@ API: `GET /api/metrics/current` and `GET /api/metrics/history?window=15m|1h`. Th
 
 ### 5.6 Usage by date (item 6)
 
-The data comes from the existing LiteLLM gateway API at `http://litellm.example.com:4000`. The admin calls it server-side; the browser never sees the key.
+The default page reads hourly buckets in the admin database through the authenticated `/api/usage/local/` routes. The shared gateway and instrumented local callers own their own dispatches. A transaction replaces the previous contribution on completion. Independent engine evidence and services remain separate. See [counting rules and coverage](local-usage.md).
+
+The optional proxy report alone reads the existing LiteLLM gateway API at `http://litellm.example.com:4000`. The admin calls it server-side; the browser never sees the key.
 
 | Admin endpoint | LiteLLM call | Purpose |
 |---|---|---|
@@ -248,12 +250,12 @@ Rules:
   - If `proxy_admin_viewer` is too narrow, stop and decide; do not fall back to the master key.
 - Add the identity to the table in `HOMELAB_SETUP.md` §6.
 
-**Admin usage page:**
+**Optional LiteLLM panel on the Usage page**
 - Date range picker: 7, 30, or 90 days, or custom.
 - A stacked bar chart of prompt and completion tokens per day.
 - A table by date and app, with error counts and a "model active that day" column taken from the switch history.
 - A "Sessions" tab with the `/spend/logs/v2`-derived table.
-- If LiteLLM is unreachable or the key is rejected, only this page shows an error; everything else keeps working.
+- If LiteLLM is unreachable or the key is rejected, the panel displays an error and local reporting continues.
 
 ### 5.7 Task-quality evals (M10)
 
