@@ -119,6 +119,11 @@ async def test_inference_stays_closed_until_startup_reconciliation(settings, fak
         "/api/models",
         "/api/logs/mlx-server",
         "/api/usage/daily",
+        "/api/usage/local/summary",
+        "/api/usage/local/native",
+        "/api/usage/local/health",
+        "/api/usage/local/breakdown",
+        "/api/usage/local/services",
         "/api/metrics/current",
         "/api/session",
     ],
@@ -692,3 +697,37 @@ async def test_log_follow_uses_the_same_text_and_minimum_level_filters_as_tail(c
     events = [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
     followed = [ev["line"] for ev in events if ev["type"] == "line"]
     assert followed == tail == ["WARNING KEEP", "CRITICAL keep"]
+
+
+async def test_local_usage_without_proxy(
+    client: httpx.AsyncClient, app: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from unittest.mock import AsyncMock
+
+    from local_llm_admin.backend_types import InferenceDescriptor
+    from local_llm_admin.chat import ChatTarget
+
+    # Use the fake transport directly so this aggregation test needs no host process.
+    descriptor = InferenceDescriptor(
+        ChatTarget("http://mlx.test", "example"), identity={"engine": "mlx", "model": "example"}
+    )
+    monkeypatch.setattr(
+        app.state.control.backends, "resolve_inference", AsyncMock(return_value=descriptor)
+    )
+    response = await client.post(
+        "/api/chat", json={"messages": [{"role": "user", "content": "example"}]}
+    )
+    assert response.status_code == 200
+    assert app.state.gateway_timeline.flush()
+    for path in ("summary", "breakdown", "services", "health", "native"):
+        r = await client.get("/api/usage/local/" + path)
+        assert r.status_code == 200
+        if path == "services":
+            assert r.json()["enabled"]["ocr"] is False
+        if path == "native":
+            assert "stale" in r.json()["splash"]
+            assert "last_ingest" in r.json()["mlx"]
+        if path == "summary":
+            assert r.json()["totals"]["input_tokens"] == 5
+            assert r.json()["totals"]["output_tokens"] == 2
+    assert (await client.get("/api/usage/local/summary?from=bad")).status_code == 400

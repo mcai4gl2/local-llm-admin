@@ -22,6 +22,7 @@ from typing import Any
 import httpx
 
 from .chat import ACTIVE_MODEL_ID
+from .usage_accounting import measured_stream
 
 CASE_VERSION = "1"
 MAX_TOKENS = 128
@@ -225,8 +226,10 @@ async def measure_stream(
     usage: dict[str, Any] | None = None
     timings: dict[str, Any] | None = None
     try:
-        async with asyncio.timeout(deadline_s):
-            async with http.stream("POST", "/v1/chat/completions", json=payload) as resp:
+        async with asyncio.timeout(deadline_s) as usage_budget:
+            async with measured_stream(
+                http, "/v1/chat/completions", payload, budget=usage_budget
+            ) as (resp, trace):
                 if resp.status_code != 200:
                     m.error, m.error_kind = f"http {resp.status_code}", "http"
                     return m
@@ -235,9 +238,11 @@ async def measure_stream(
                         continue
                     data = line[5:].strip()
                     if data == "[DONE]":
+                        trace.finished = True
                         break
                     try:
                         chunk = json.loads(data)
+                        trace.observe(chunk)
                     except ValueError:
                         continue
                     if isinstance(chunk.get("usage"), dict):

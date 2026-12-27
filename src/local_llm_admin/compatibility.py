@@ -21,6 +21,7 @@ from typing import Any
 import httpx
 
 from .chat import ACTIVE_MODEL_ID
+from .usage_accounting import measured_post, measured_stream
 
 MAX_DETAIL = 300
 # the model id every case sends: MLX's full active path, or the id another engine serves
@@ -144,8 +145,10 @@ async def _post(
     http: httpx.AsyncClient, key: str, payload: dict[str, Any], deadline_s: float
 ) -> dict[str, Any] | CompatResult:
     try:
-        async with asyncio.timeout(deadline_s):
-            resp = await http.post("/v1/chat/completions", json=payload)
+        async with asyncio.timeout(deadline_s) as usage_budget:
+            resp = await measured_post(
+                http, "/v1/chat/completions", budget=usage_budget, json=payload
+            )
     except TimeoutError:
         return CompatResult(key, "unknown", f"no response within {deadline_s:.0f}s", "timeout")
     except httpx.TimeoutException:
@@ -183,8 +186,10 @@ async def _stream(
     finished = done = False
     started = False
     try:
-        async with asyncio.timeout(d):
-            async with http.stream("POST", "/v1/chat/completions", json=payload) as resp:
+        async with asyncio.timeout(d) as usage_budget:
+            async with measured_stream(
+                http, "/v1/chat/completions", payload, budget=usage_budget
+            ) as (resp, trace):
                 if resp.status_code != 200:
                     await resp.aread()
                     return classify_error(resp.status_code, resp.text, key)
@@ -194,10 +199,12 @@ async def _stream(
                         continue
                     data = line[5:].strip()
                     if data == "[DONE]":
+                        trace.finished = True
                         done = True
                         break
                     try:
                         chunk = json.loads(data)
+                        trace.observe(chunk)
                     except ValueError:
                         return _fail(key, "a stream chunk is not valid JSON")
                     for choice in chunk.get("choices") or []:

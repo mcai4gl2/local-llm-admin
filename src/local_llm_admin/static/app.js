@@ -107,8 +107,8 @@ async function refreshStatus() {
     badge.dataset.tone = ["error", "drive-missing"].includes(st.state) ? "error" : EngineUI.tone(st);
     badge.textContent = ["error", "drive-missing"].includes(st.state) ? STATE_LABEL[st.state] : st.engine ? EngineUI.badge(st) : STATE_LABEL[st.state] || st.state;
   }
-  const nav = document.getElementById("nav-alerts");
-  if (nav && st.alerts) {
+  for (const nav of document.querySelectorAll("#nav-alerts, #more-button .count, #more-sheet .count")) {
+    if (!st.alerts) { nav.hidden = true; continue; }
     nav.hidden = !st.alerts.unacked;
     nav.textContent = String(st.alerts.unacked);
     nav.dataset.severity = st.alerts.worst_severity || "";
@@ -318,7 +318,7 @@ function stackedBars(container, days, { classes = ["bar-p", "bar-c", "bar-x"] } 
       base += v;
     });
     if (i % every === 0) {
-      const t = svgEl("text", { x: x0 + bw / 2, y: H - 6, "text-anchor": "middle" }); t.textContent = d.label.slice(5); svg.append(t);
+      const t = svgEl("text", { x: x0 + bw / 2, y: H - 6, "text-anchor": "middle" }); t.textContent = d.label.length === 10 ? d.label.slice(5) : d.label; svg.append(t);
     }
     const hit = svgEl("rect", { tabindex: "0", role: "img", "aria-label": d.lines.join(" · "), class: "hit bar-hit", x: m.l + i * slot, y: m.t, width: slot, height: H - m.t - m.b });
     hit.addEventListener("pointermove", (ev) => {
@@ -326,6 +326,7 @@ function stackedBars(container, days, { classes = ["bar-p", "bar-c", "bar-x"] } 
       tip.show(ev.clientX - b.left, ev.clientY - b.top, d.lines);
     });
     hit.addEventListener("pointerleave", () => tip.hide());
+    hit.addEventListener("click", () => tip.show(x0, m.t + 36, d.lines));
     hit.addEventListener("focus", () => tip.show(x0, m.t + 36, d.lines));
     hit.addEventListener("blur", () => tip.hide());
     if (d.a == null || d.b == null) {
@@ -437,12 +438,36 @@ function checkRow(c, done) {
     act ? el("div", { class: "actions" }, status, act) : null);
 }
 
-const siteNav = document.getElementById("site-nav");
-if (siteNav) {
-  const desktopNavigation = window.matchMedia("(min-width: 761px)");
-  siteNav.open = desktopNavigation.matches;
-  desktopNavigation.addEventListener("change", ev => { siteNav.open = ev.matches; });
+const moreSheet = document.getElementById("more-sheet");
+if (moreSheet) {
+  const moreButton = document.getElementById("more-button");
+  const controls = document.getElementById("account-controls");
+  const desktop = controls.parentElement;
+  const mobile = matchMedia("(max-width: 760px), (pointer: coarse) and (max-width: 960px)");
+  function syncNavigation() {
+    if (moreSheet.open) moreSheet.close();
+    (mobile.matches ? moreSheet : desktop).append(controls);
+  }
+  mobile.addEventListener("change", syncNavigation);
+  syncNavigation();
+  moreButton.addEventListener("click", () => {
+    moreSheet.showModal();
+    moreSheet.scrollTop = 0;
+  });
+  moreSheet.addEventListener("close", () => {
+    if (mobile.matches) moreButton.focus({preventScroll: true});
+  });
+  moreSheet.addEventListener("click", event => {
+    if (event.target !== moreSheet) return;
+    const bounds = moreSheet.getBoundingClientRect();
+    if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) {
+      moreSheet.close();
+    }
+  });
 }
 
-refreshStatus();
-setInterval(refreshStatus, 5000);
+// Register page-specific status listeners before the first response can arrive.
+document.addEventListener("DOMContentLoaded", () => {
+  refreshStatus();
+  setInterval(refreshStatus, 5000);
+}, { once: true });

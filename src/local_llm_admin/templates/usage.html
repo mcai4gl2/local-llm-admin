@@ -1,25 +1,71 @@
 {% extends "base.html" %}
 {% block title %}Usage{% endblock %}
 {% block content %}
-<section class="card">
-  <p id="usage-scope" class="muted"></p>
-  <div class="toolbar">
-    <div class="seg" role="group" aria-label="Range">
-      <button data-days="7" aria-pressed="false">7 days</button>
-      <button data-days="30" aria-pressed="true">30 days</button>
-      <button data-days="90" aria-pressed="false">90 days</button>
-    </div>
-    <form id="custom-range" class="inline">
-      <label>From <input type="date" id="from"></label>
-      <label>To <input type="date" id="to"></label>
-      <button type="submit">Apply</button>
-    </form>
-    <span id="gw-health" class="muted"></span>
+<section class="card usage-overview">
+  <div class="card-head"><h2>Local inference</h2><button id="local-refresh">Refresh</button></div>
+  <div class="seg" role="group" aria-label="Range">
+    {% for days in [1, 7, 30, 90] %}
+    <button data-days="{{ days }}" aria-pressed="{{ 'true' if days == 30 else 'false' }}">{{ 'Today' if days == 1 else days|string + ' days' }}</button>
+    {% endfor %}
   </div>
+  <details id="local-filters">
+    <summary>Dates and filters</summary>
+    <form id="custom-range" class="toolbar">
+      <label>From <input type="date" id="from" required></label>
+      <label>To <input type="date" id="to" required></label>
+      <label>Engine <select id="usage-backend"><option value="">All engines</option>
+        {% for key,label in [('mlx','MLX'),('strata','Strata'),('splash','Splash'),('glimmer','Glimmer'),('unknown','Unknown')] %}
+        <option value="{{ key }}">{{ label }}</option>{% endfor %}
+      </select></label>
+      <label>Source <select id="usage-origin"><option value="">All sources</option>
+        {% for key,label in [('gateway','Shared gateway'),('chat','Admin Chat'),('benchmark','Benchmark'),('compatibility','Compatibility'),('eval','Evaluation'),('judge','Local judge')] %}
+        <option value="{{ key }}">{{ label }}</option>{% endfor %}
+      </select></label>
+      <label>Exact model <input id="usage-model" maxlength="200" placeholder="All models"></label>
+      <button type="submit">Apply</button><button id="clear-usage" type="button">Reset</button>
+    </form>
+  </details>
+  <label class="check"><input type="checkbox" id="include-quality" checked> Include quality tests and evaluations</label>
+  <p id="usage-scope" class="muted"></p>
+  <p id="local-state" role="status"></p>
+  <div id="local-totals" class="tiles"></div>
+  <p id="local-coverage" role="status"></p>
+  <div id="usage-health" class="muted"></div>
+</section>
+<section class="card" id="local-trend">
+  <div class="card-head"><h2 id="trend-title">Reported tokens</h2>
+    <div class="legend"><span class="key s1"></span>Input <span class="key s2"></span>Output</div>
+  </div>
+  <div class="chart tall" id="local-chart"></div>
+  <p class="muted">Cached tokens are part of input. Select a bar or open Chart data for counts and missing measurements.</p>
+  <div id="usage-outcomes" class="muted"></div>
+</section>
+<div id="usage-groups" class="charts"></div>
+<section class="card" id="activity-card">
+  <h2>Requests by weekday and hour</h2>
+  <p class="muted">Darker cells indicate more tracked requests across the selected dates. Times use the operations calendar.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable hourly request counts">
+    <table id="usage-heatmap"></table>
+  </div>
+</section>
+<section class="card">
+  <h2>Other local services</h2>
+  <p class="muted">Selected dates, all sources. These units are separate from language model tokens.</p>
+  <div id="usage-services" class="charts"></div>
+  <p id="service-window" class="muted"></p>
+</section>
+<details class="card">
+  <summary>Compare with engine counters</summary>
+  <p>All sources for the selected dates. Engine counters can include direct native calls and overlap tracked requests. Differences are unexplained and never added to totals.</p>
+  <div id="native-usage"></div>
+  <p class="muted">Splash execution counters are cumulative within a runtime epoch. Glimmer has no equivalent request history here. See <a href="/performance">Performance</a> for detailed diagnostics and coverage.</p>
+</details>
+<details class="card" id="proxy-report">
+  <summary>Optional LiteLLM reports</summary>
+  <p class="muted">Only proxy traffic for the selected dates. These results can overlap local usage. App and session labels come from LiteLLM.</p>
+  <span id="gw-health" class="muted"></span>
   <div id="usage-error" class="error" hidden></div>
   <div class="hero" id="usage-totals"></div>
-</section>
-
 <div class="tabs" role="tablist">
   <button role="tab" id="tab-daily" aria-controls="panel-daily" tabindex="0" aria-selected="true" data-tab="daily">By date</button>
   <button role="tab" id="tab-sessions" aria-controls="panel-sessions" tabindex="-1" aria-selected="false" data-tab="sessions">Sessions</button>
@@ -45,6 +91,10 @@
   </table></div>
   <div class="pager"><button id="prev">‹ Prev</button><span id="page-info"></span><button id="next">Next ›</button></div>
 </section>
+</details>
+{% if decision_enabled or tts_enabled or embed_enabled %}
+<details class="card">
+<summary>Service history and clients · rolling 30 days</summary>
 {% if decision_enabled %}
 <section class="card" id="decision-usage">
   <div class="card-head"><h2>Decision model</h2><span class="muted">via the admin gateway, not LiteLLM</span></div>
@@ -77,6 +127,8 @@
     <thead><tr><th>Client</th><th class="num">Requests</th><th class="num">Errors</th><th class="num">Inputs</th><th class="num">Characters</th><th class="num">p50</th><th class="num">p95</th></tr></thead><tbody></tbody>
   </table></div>
 </section>
+{% endif %}
+</details>
 {% endif %}
 {% endblock %}
 {% block scripts %}<script src="/static/usage.js"></script>{% if decision_enabled %}<script src="/static/decision_usage.js"></script>{% endif %}{% if tts_enabled %}<script src="/static/tts_usage.js"></script>{% endif %}{% if embed_enabled %}<script src="/static/embed_usage.js"></script>{% endif %}{% endblock %}

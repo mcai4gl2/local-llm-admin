@@ -387,6 +387,43 @@ def _v18_gateway_timeline(conn: sqlite3.Connection) -> None:
     )
 
 
+def _v19_local_usage(conn: sqlite3.Connection) -> None:
+    # The diagnostic timeline and the local projection share one writer transaction.
+    _add_column(conn, "gateway_requests", "cached_tokens", "INTEGER")
+    _add_column(conn, "gateway_requests", "usage_invalid", "INTEGER")
+    conn.execute("""CREATE TABLE IF NOT EXISTS usage_attempts (
+        origin TEXT NOT NULL, request_id TEXT NOT NULL, started REAL NOT NULL,
+        admitted_at REAL, dispatched_at REAL, ended_at REAL, route TEXT,
+        backend TEXT NOT NULL, model TEXT NOT NULL, profile TEXT, outcome TEXT NOT NULL,
+        input_tokens INTEGER, output_tokens INTEGER, cached_tokens INTEGER,
+        invalid INTEGER NOT NULL, provenance TEXT, offset_min INTEGER NOT NULL,
+        PRIMARY KEY(origin,request_id))""")
+    conn.execute("CREATE INDEX IF NOT EXISTS usage_started ON usage_attempts(started)")
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS usage_open ON usage_attempts(outcome) WHERE outcome='running'"
+    )
+    conn.execute("""CREATE TABLE IF NOT EXISTS usage_hourly (
+        hour INTEGER NOT NULL, offset_min INTEGER NOT NULL, origin TEXT NOT NULL,
+        backend TEXT NOT NULL, model TEXT NOT NULL, outcome TEXT NOT NULL,
+        attempts INTEGER NOT NULL, input_tokens INTEGER NOT NULL, output_tokens INTEGER NOT NULL,
+        cached_tokens INTEGER NOT NULL, cache_input INTEGER NOT NULL, cache_measured INTEGER NOT NULL,
+        measured INTEGER NOT NULL, partial INTEGER NOT NULL, invalid INTEGER NOT NULL,
+        input_measured INTEGER NOT NULL, output_measured INTEGER NOT NULL,
+        PRIMARY KEY(hour,offset_min,origin,backend,model,outcome))""")
+    conn.execute("CREATE INDEX IF NOT EXISTS usage_model ON usage_hourly(model,hour)")
+    conn.execute("CREATE INDEX IF NOT EXISTS usage_origin ON usage_hourly(origin,hour)")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS usage_meta (key TEXT PRIMARY KEY, value REAL NOT NULL)"
+    )
+    conn.execute("""CREATE TABLE IF NOT EXISTS usage_gaps (
+        started REAL NOT NULL, ended REAL NOT NULL, reason TEXT NOT NULL,
+        PRIMARY KEY(started,reason))""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS usage_images (
+        job TEXT PRIMARY KEY, started REAL NOT NULL, state TEXT NOT NULL,
+        ended REAL, execution_started REAL, execution_ended REAL, polls INTEGER NOT NULL DEFAULT 0, next_poll REAL NOT NULL)""")
+    conn.execute("CREATE INDEX IF NOT EXISTS usage_images_pending ON usage_images(state,next_poll)")
+
+
 # Append only; never edit a released step. Each must be safe to re-run.
 MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _v1_base,
@@ -407,6 +444,7 @@ MIGRATIONS: list[Callable[[sqlite3.Connection], None]] = [
     _v16_engine_telemetry,
     _v17_resident_requests,
     _v18_gateway_timeline,
+    _v19_local_usage,
 ]
 SCHEMA_VERSION = len(MIGRATIONS)
 

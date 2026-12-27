@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="{{ csrf }}">
 <meta name="ops-timezone-offset" content="{{ ops_timezone_offset_min | default(-480) }}">
 <title>{% block title %}LLM Admin{% endblock %} · Mac mini</title>
@@ -11,17 +11,37 @@
 </head>
 <body data-page="{{ page }}">
 <a class="skip-link" href="#main-content">Skip to content</a>
+{% set primary = [
+  ("/", "dashboard", "Dashboard"),
+  ("/models", "models", "Models"),
+  ("/images", "images", "Images"),
+  ("/chat", "chat", "Chat"),
+  ("/performance", "performance", "Performance"),
+  ("/quality", "quality", "Quality")
+] %}
+{% set secondary = [
+  ("/outputs", "outputs", "ComfyUI Outputs"),
+  ("/decision", "decision", "Decision"),
+  ("/tts", "tts", "TTS"),
+  ("/embed", "embed", "Embeddings"),
+  ("/ocr", "ocr", "OCR"),
+  ("/logs", "logs", "Logs"),
+  ("/usage", "usage", "Usage"),
+  ("/alerts", "alerts", "Alerts")
+] %}
+{% set enabled = {"decision": decision_enabled, "tts": tts_enabled, "embed": embed_enabled, "ocr": ocr_enabled} %}
 <header class="top">
+  <span class="mobile-title" aria-hidden="true">{{ self.title() }}</span>
   <div class="brand">LLM Admin <span class="muted">Mac mini</span></div>
   <details id="site-nav" class="site-nav" open>
     <summary>Navigation</summary>
     <nav aria-label="Primary">
-      {% for href, name, label in [("/", "dashboard", "Dashboard"), ("/models", "models", "Models"), ("/images", "images", "Images"), ("/chat", "chat", "Chat"), ("/performance", "performance", "Performance"), ("/quality", "quality", "Quality")] %}
+      {% for href, name, label in primary %}
       <a href="{{ href }}" {% if page == name %}aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
       <details class="secondary-nav"><summary>Services and records</summary>
         <div class="secondary-links">
-          {% for href, name, label in [("/outputs", "outputs", "ComfyUI Outputs"), ("/decision", "decision", "Decision"), ("/tts", "tts", "TTS"), ("/embed", "embed", "Embeddings"), ("/ocr", "ocr", "OCR"), ("/logs", "logs", "Logs"), ("/usage", "usage", "LiteLLM Usage"), ("/alerts", "alerts", "Alerts")] if (name != "decision" or decision_enabled) and (name != "tts" or tts_enabled) and (name != "embed" or embed_enabled) and (name != "ocr" or ocr_enabled) %}
+          {% for href, name, label in secondary if enabled.get(name, true) %}
           <a href="{{ href }}" {% if page == name %}aria-current="page"{% endif %}>{{ label }}{% if name == "alerts" %} <span id="nav-alerts" class="count" hidden></span>{% endif %}</a>
           {% endfor %}
         </div>
@@ -30,14 +50,16 @@
   </details>
   <div class="top-right">
     <span id="state-badge" class="badge" data-state="unknown">…</span>
-    <label class="theme"><span class="sr-only">Theme</span>
-      <select id="theme-select" aria-label="Theme">
-        <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
-      </select>
-    </label>
-    {% if auth_enabled is not defined or auth_enabled %}
-    <form method="post" action="/logout" id="logout-form"><button type="submit" class="link">Log out</button></form>
-    {% endif %}
+    <div id="account-controls">
+      <label class="theme"><span class="sr-only">Theme</span>
+        <select id="theme-select" aria-label="Theme">
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+        </select>
+      </label>
+      {% if auth_enabled is not defined or auth_enabled %}
+      <form method="post" action="/logout" id="logout-form"><button type="submit" class="link">Log out</button></form>
+      {% endif %}
+    </div>
   </div>
 </header>
 <main id="main-content" tabindex="-1">
@@ -49,6 +71,36 @@
 </div>
 {% block content %}{% endblock %}
 </main>
+{% set tabs = {
+  "dashboard": ("Home", "M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"),
+  "models": ("Models", "m12 3 10 5-10 5L2 8Z M2 12l10 5 10-5 M2 16l10 5 10-5"),
+  "chat": ("Chat", "M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z M8 10h8 M8 14h5"),
+  "usage": ("Usage", "M4 20V9h3v11z M11 20V4h3v16z M18 20v-7h3v7z")
+} %}
+<nav id="mobile-tabs" aria-label="Primary">
+  {% for href, name, label in primary + secondary if name in tabs %}
+  <a href="{{ href }}"{% if page == name %} aria-current="page"{% endif %}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ tabs[name][1] }}"/></svg>
+    {{ tabs[name][0] }}
+  </a>
+  {% endfor %}
+  <button type="button" id="more-button" aria-haspopup="dialog" aria-controls="more-sheet"{% if page not in tabs %} aria-current="true"{% endif %}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1 M12 12h.1 M19 12h.1" stroke-width="4"/></svg>
+    More <span class="count" hidden></span>
+  </button>
+</nav>
+<dialog id="more-sheet" aria-labelledby="more-title">
+  <div class="card-head">
+    <h2 id="more-title">More</h2>
+    <form method="dialog"><button aria-label="Close" autofocus>Close</button></form>
+  </div>
+  <nav aria-label="More pages">
+    {% for href, name, label in primary + secondary if name not in tabs and enabled.get(name, true) %}
+    <a href="{{ href }}"{% if page == name %} aria-current="page"{% endif %}>{{ label }}{% if name == "alerts" %}<span class="count" hidden></span>{% endif %}</a>
+    {% endfor %}
+  </nav>
+  <h3>Settings</h3>
+</dialog>
 <footer class="muted">local-llm-admin {{ version }}</footer>
 <script src="/static/theme.js"></script>
 <script src="/static/engine_ui.js"></script>

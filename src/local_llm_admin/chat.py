@@ -13,6 +13,8 @@ import httpx
 from pydantic import BaseModel, Field
 
 from .config import Settings
+from .gateway_timeline import GatewayTimeline
+from .usage_accounting import MeteredClient, measured_stream
 
 CHAT_OUTPUT_CAP = 32768
 ACTIVE_MODEL_ID = "/Volumes/Models/models/active"
@@ -102,6 +104,7 @@ async def stream_chat(
     target: ChatTarget | None = None,
     estimate_usage: bool = True,
     identity: Mapping[str, Any] | None = None,
+    timeline: GatewayTimeline | None = None,
 ) -> AsyncIterator[str]:
     """Yield SSE events: reasoning/delta chunks, then one ``done`` (or one ``error``).
 
@@ -121,11 +124,13 @@ async def stream_chat(
     if reply_identity:
         yield _event({"type": "identity", "identity": reply_identity, "settings": effective_chat(req, defaults)})
     try:
+        http = MeteredClient(
+            base_url=base_url, timeout=timeout, transport=transport, headers=headers
+        )
+        http.meter(timeline, "chat", reply_identity)
         async with (
-            httpx.AsyncClient(
-                base_url=base_url, timeout=timeout, transport=transport, headers=headers
-            ) as http,
-            http.stream("POST", "/v1/chat/completions", json=payload) as resp,
+            http,
+            measured_stream(http, "/v1/chat/completions", payload) as (resp, trace),
         ):
             if resp.status_code != 200:
                 yield _event(
@@ -137,9 +142,11 @@ async def stream_chat(
                     continue
                 data = line[5:].strip()
                 if data == "[DONE]":
+                    trace.finished = True
                     break
                 try:
                     chunk = json.loads(data)
+                    trace.observe(chunk)
                 except ValueError:
                     continue
                 if isinstance(chunk.get("usage"), dict):

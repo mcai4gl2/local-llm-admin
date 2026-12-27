@@ -18,6 +18,7 @@ from .config import Settings
 from .eval_graders import json_object
 from .eval_suites import EvalCase, Judge
 from .mlx import validate_name
+from .usage_accounting import measured_post
 
 log = logging.getLogger("local_llm_admin")
 
@@ -122,10 +123,14 @@ async def _attempt(
 ) -> str | None:
     path = "chat/completions" if target.base_url.endswith("/v1") else "/v1/chat/completions"
     try:
-        async with asyncio.timeout(deadline_s):
-            resp = await http.post(
-                path, json=payload, timeout=httpx.Timeout(deadline_s, connect=5.0)
-            )
+        async with asyncio.timeout(deadline_s) as usage_budget:
+            timeout = httpx.Timeout(deadline_s, connect=5.0)
+            if target.kind == "mlx":
+                resp = await measured_post(
+                    http, path, budget=usage_budget, json=payload, timeout=timeout
+                )
+            else:
+                resp = await http.post(path, json=payload, timeout=timeout)
     except (TimeoutError, httpx.HTTPError) as exc:
         log.warning("judge %s: request failed (%s)", target.label, type(exc).__name__)
         return None

@@ -42,6 +42,7 @@ from .eval_judge import MAX_TOKENS as JUDGE_MAX_TOKENS
 from .eval_judge import JudgeTarget, build_judge_messages, judge_one, judge_target
 from .eval_store import EvalStore
 from .eval_suites import EvalCase, Judge, Suite, expand, messages_for
+from .gateway_timeline import GatewayTimeline
 from .jobs import JobConflict, JobStorageError
 from .mlx import build_command, validate_name
 from .quality import (
@@ -61,6 +62,7 @@ from .quality import (
     settings_hash,
 )
 from .quality_store import QualityStore
+from .usage_accounting import MeteredClient, measured_post
 
 log = logging.getLogger("local_llm_admin")
 T = TypeVar("T")
@@ -181,6 +183,7 @@ class QualityRunner:
         compat_cases: tuple[str, ...] = compatibility.CASES,
         evals: EvalStore | None = None,
         judge_transport: httpx.AsyncBaseTransport | None = None,
+        timeline: GatewayTimeline | None = None,
     ) -> None:
         self.settings = settings
         self.control = control
@@ -192,6 +195,7 @@ class QualityRunner:
         self.compat_cases = compat_cases
         self.evals = evals
         self.judge_transport = judge_transport
+        self.timeline = timeline
         self._task: asyncio.Task[None] | None = None
         self._plan: RunPlan | None = None
         self._cancel = asyncio.Event()
@@ -597,7 +601,7 @@ class QualityRunner:
 
     def _open(self, engine: str) -> httpx.AsyncClient:
         target = self._inference(engine).target
-        return httpx.AsyncClient(
+        return MeteredClient(
             base_url=target.base_url,
             timeout=REQUEST_TIMEOUT,
             transport=self.transport,
@@ -801,6 +805,8 @@ class QualityRunner:
             "loaded_context": descriptor.context(health) if backend.inference_ready(health) else None,
             "profile_fingerprint": self._profile_fingerprint(plan.original["engine"]),
         }
+        if isinstance(http, MeteredClient):
+            http.meter(self.timeline, plan.kind, identity)
         plan.original.setdefault("target_identities", {})[name] = identity
         self.store.update_run(plan.run_id, original=plan.original)
         info = await asyncio.to_thread(model_info, path)
@@ -1163,6 +1169,8 @@ class QualityRunner:
                                      state="judge_error")  # fmt: skip
                 plan.failures.append(f"judge: {exc}")
             else:
+                if isinstance(http, MeteredClient):
+                    http.meter(self.timeline, "judge", {"engine": "mlx", "model": target.mlx_name})
                 await self._judge_rows(http, plan, target, rows, generation)
         for name, case_id in plan.eval_cases.items():
             self._finalize_eval(plan, name, case_id, promote=False)
@@ -1255,9 +1263,11 @@ class QualityRunner:
             }
 
         try:
-            async with asyncio.timeout(deadline):
-                resp = await http.post(
+            async with asyncio.timeout(deadline) as usage_budget:
+                resp = await measured_post(
+                    http,
                     "/v1/chat/completions",
+                    budget=usage_budget,
                     json=payload,
                     timeout=httpx.Timeout(deadline, connect=5.0),  # not streamed: one long read
                 )

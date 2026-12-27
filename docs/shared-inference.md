@@ -125,14 +125,16 @@ clock. The UI shows time from dispatch to upstream headers, first parsed SSE dat
 and first nonempty text delta.
 The last is a first-content observation, not a tokenizer-level timing. Reasoning,
 tool-call and empty deltas leave it null; non-streaming responses cannot expose this
-timing. Usage contains only nonnegative integer prompt/completion counts supplied by the
+timing. Usage accepts nonnegative integer input, output and cached input counts supplied by the
 upstream response. `usage_source=upstream_response` and `usage_completeness` distinguish
 complete from partial counts. These figures are diagnostic and are never added to LiteLLM
 billing or the existing native token rollups. A failing response with usage remains an
 error. A request left running at admin startup is marked `interrupted`, without inventing
 an end time or success.
 
-The writer queues only a start and terminal snapshot per request, with a bounded default
+The [local Usage report](local-usage.md) projects the shared request ID into the same database. Forwarded proxy calls count once at the gateway. Native execution and LiteLLM totals stay independent. Clients that need stream counts can request `stream_options.include_usage` on supporting engines. The gateway preserves the client payload.
+
+The shared writer queues start, dispatch and terminal snapshots, with a bounded default
 capacity of 256. Full or failed writes increment health counters and do not block
 inference. Set `INFERENCE_TIMELINE_QUEUE_SIZE` (16–4096) and
 `INFERENCE_TIMELINE_RETENTION_DAYS` (7–365, default 90) in the private admin environment

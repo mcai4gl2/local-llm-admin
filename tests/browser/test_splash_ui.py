@@ -2,10 +2,12 @@
 
 All navigation and APIs are fulfilled locally; no runtime or live service is contacted.
 Install the isolated browser first with `uv run --with playwright playwright install chromium`.
+Set MOBILE_WEBKIT=1 and install webkit to run the phone checks with WebKit (-k phone).
 """
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
@@ -76,15 +78,16 @@ def status(state: str = "ready") -> dict[str, Any]:
 @pytest.fixture(scope="module")
 def browser() -> Iterator[Any]:
     with pw.sync_playwright() as p:
-        browser = p.chromium.launch()
-        print(f"Browser: Chromium {browser.version}")
+        engine = p.webkit if os.getenv("MOBILE_WEBKIT") == "1" else p.chromium
+        browser = engine.launch()
+        print(f"Browser: {engine.name} {browser.version}")
         yield browser
         browser.close()
 
 
 @pytest.fixture
-def ui(browser: Any) -> Iterator[Any]:
-    context = browser.new_context(timezone_id="America/Los_Angeles")
+def ui(browser: Any, request: pytest.FixtureRequest) -> Iterator[Any]:
+    context = browser.new_context(timezone_id="America/Los_Angeles", **getattr(request, "param", {}))
     page = context.new_page()
     page.set_default_timeout(5000)
     errors, mutations = [], []
@@ -95,6 +98,9 @@ def ui(browser: Any) -> Iterator[Any]:
     )
 
     def route(r: Any) -> None:
+        if r.request.url.startswith("blob:"):
+            r.continue_()
+            return
         path = urlsplit(r.request.url).path
         if path.startswith("/static/"):
             file = ROOT / path.lstrip("/")
@@ -102,9 +108,12 @@ def ui(browser: Any) -> Iterator[Any]:
             return
         if not path.startswith("/api/"):
             name = path.strip("/") or "dashboard"
+            if path == "/login" and r.request.method == "POST":
+                name = "dashboard"
             html = templates.get_template(name + ".html").render(
                 page=name,
                 csrf="test",
+                auth_enabled=current.get("auth_enabled", True),
                 version="test",
                 decision_enabled=current.get("features", False),
                 tts_enabled=current.get("features", False),
@@ -131,6 +140,30 @@ def ui(browser: Any) -> Iterator[Any]:
             "/api/services": {"services": current.get("resident_services", [{"name": "qwen-embed", "running": False, "ready": False, "intent": "stopped", "models": [], "allowed_mlx": [], "budget": {"ok": False, "lines": [], "reasons": ["Synthetic memory budget unavailable"]}}])},
             "/api/comfyui/queue": {"state": "ok", "checked_at": datetime.now(UTC).timestamp(), "running_count": 0, "pending_count": 0, "running": [], "pending": [], "capabilities": {}},
             "/api/comfyui/outputs": {"available": True, "items": [], "total": 0, "scanned_at": 100, "next_offset": None},
+            "/api/usage/local/summary": current.get(
+                "local_usage",
+                {
+                    "totals": {"requests": 0},
+                    "series": [],
+                    "groups": {},
+                    "heatmap": [],
+                    "as_of": 1790000000,
+                    "coverage_start": 1790000000,
+                },
+            ),
+            "/api/usage/local/health": {
+                "available": True,
+                "gateway_enabled": True,
+                "last_write": 1790000000,
+                "pending_writes": 0,
+                "losses": 0,
+            },
+            "/api/usage/local/native": {},
+            "/api/usage/local/services": {
+                "services": {},
+                "retention_days": 90,
+                "image_retention_days": 90,
+            },
             "/api/usage/health": {"reachable": True, "key_ok": True},
             "/api/usage/daily": {"from": parse_qs(urlsplit(r.request.url).query).get("from", ["2026-10-01"])[0], "to": parse_qs(urlsplit(r.request.url).query).get("to", ["2026-10-30"])[0], "totals": {"api_requests": 0, "prompt_tokens": 0, "completion_tokens": 0, "failed_requests": 0}, "days": []},
             "/api/usage/sessions": {"sessions": [], "page": 1, "total_pages": 1, "total_sessions": 0},
@@ -524,6 +557,7 @@ def test_chat_reservation_and_completion_recheck_current_status(ui: Any) -> None
 
 def test_status_renderer_failure_is_isolated_and_transport_failure_disables_actions(ui: Any) -> None:
     page, _, _, _ = ui
+    page.set_viewport_size({"width": 320, "height": 640})
     page.goto("http://admin.test/chat")
     pw.expect(page.locator("#btn-send")).to_be_enabled()
     page.evaluate("onStatus(() => { throw new Error('synthetic renderer'); }); onStatus(() => { document.body.dataset.laterListener = 'updated'; }); refreshStatus()")
@@ -534,6 +568,7 @@ def test_status_renderer_failure_is_isolated_and_transport_failure_disables_acti
     pw.expect(page.locator("#state-badge")).to_contain_text("stale")
     pw.expect(page.locator("#btn-send")).to_be_disabled()
     pw.expect(page.locator("#status-freshness")).to_contain_text("Last success")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
 @pytest.mark.parametrize("busy", ["job", "quality_active", "unknown", "conflict"])
@@ -556,7 +591,7 @@ def test_models_unified_lifecycle_gating(ui: Any, busy: str) -> None:
 
 
 @pytest.mark.parametrize("count", [200, 500])
-@pytest.mark.parametrize("width", [390, 1440])
+@pytest.mark.parametrize("width", [320, 390, 1440])
 def test_dense_native_history_stays_collapsed_and_paged(ui: Any, count: int, width: int) -> None:
     from tests.test_splash_ingestion import reading
     page, current, _, _ = ui
@@ -577,6 +612,7 @@ def test_dense_native_history_stays_collapsed_and_paged(ui: Any, count: int, wid
     page.locator("#native-older").click()
     pw.expect(page.locator("#native-readings tbody tr")).to_have_count(20)
     pw.expect(page.locator("#native-newer")).to_be_enabled()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#native-newer").click()
     pw.expect(page.locator("#native-newer")).to_be_disabled()
 
@@ -778,7 +814,14 @@ def test_usage_and_performance_use_server_calendar_days_in_a_different_browser_t
     current["engine"]["active"] = "none"
     page.clock.install(time=datetime(2026, 10, 30, 0, 30, tzinfo=UTC))
     requests = []
-    page.on("request", lambda r: requests.append(r.url) if "/api/usage/daily?" in r.url or "/api/performance/summary?" in r.url else None)
+    page.on(
+        "request",
+        lambda r: (
+            requests.append(r.url)
+            if "/api/usage/local/summary?" in r.url or "/api/performance/summary?" in r.url
+            else None
+        ),
+    )
     page.goto("http://admin.test/usage")
     pw.expect(page.locator("#to")).to_have_value(day)
     pw.expect(page.locator("#usage-scope")).to_contain_text(label)
@@ -795,17 +838,19 @@ def test_shell_semantics_contrast_mobile_navigation_and_zoom(ui: Any, theme: str
     current["features"] = True
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("http://admin.test/chat")
+    if width == 390:
+        page.locator("#more-button").click()
     page.locator("#theme-select").select_option(theme)
+    if width == 390:
+        page.keyboard.press("Escape")
     pw.expect(page.locator("main h1")).to_have_text("Chat")
     assert page.locator("#prompt").evaluate("e => e.labels.length") == 1
     page.locator(".skip-link").focus()
     page.keyboard.press("Enter")
     pw.expect(page.locator("main")).to_be_focused()
     if width == 390:
-        assert not page.locator("#site-nav").evaluate("e => e.open")
-        page.locator("#site-nav > summary").click()
-        pw.expect(page.get_by_role("navigation", name="Primary")).to_be_visible()
-        page.locator("#site-nav > summary").click()
+        pw.expect(page.locator("#site-nav")).to_be_hidden()
+        pw.expect(page.locator("#mobile-tabs")).to_be_visible()
         assert page.locator("#btn-send").bounding_box()["height"] >= 44
     ratios = page.evaluate(r"""() => {
       const rgb = color => color.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => {v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
@@ -823,6 +868,7 @@ def test_shell_semantics_contrast_mobile_navigation_and_zoom(ui: Any, theme: str
 def test_usage_tabs_have_keyboard_navigation_and_linked_panels(ui: Any) -> None:
     page, _, _, _ = ui
     page.goto("http://admin.test/usage")
+    page.locator("#proxy-report > summary").click()
     daily = page.get_by_role("tab", name="By date")
     sessions = page.get_by_role("tab", name="Sessions")
     daily.focus()
@@ -1147,3 +1193,301 @@ def test_profile_labels_distinguish_checkpoints_in_the_same_cohort(ui: Any) -> N
     pw.expect(page.locator("#confirm-title")).to_contain_text("Community B · BF16 KV")
     assert mutations == []
     assert page.evaluate("EngineUI.targetLabel({label: 'Splash'}, {cohort: 'fallback'})") == "Splash · fallback"
+
+
+@pytest.mark.parametrize("width", [320, 360, 390, 430, 1440])
+def test_phone_layout(ui: Any, width: int) -> None:
+    page, current, _, _ = ui
+    current["features"] = True
+    current["selected"] = "model" * 20
+    page.set_viewport_size({"width": width, "height": 740})
+    page.route("**/api/images/catalog", lambda r: r.fulfill(json={
+        "checkpoint": "checkpoint" * 10, "templates": [{"id": "edit", "kind": "edit",
+        "label": "Edit", "note": "Test"}], "models": [], "sizes": [],
+    }))
+    page.route("**/api/ocr", lambda r: r.fulfill(json={
+        "admission": {}, "limits": {"max_bytes": 1024, "max_pages": 1},
+    }))
+    failures = {}
+    for surface in ("login", "dashboard", "chat", "models", "performance", "quality",
+                    "outputs", "images", "logs", "usage", "alerts", "tts", "decision",
+                    "embed", "ocr"):
+        page.goto("http://admin.test/" + surface)
+        if surface != "login":
+            pw.expect(page.locator("#state-badge")).not_to_have_text("…")
+        if surface == "tts":
+            page.locator("#tts-audio").evaluate("e => e.hidden = false")
+        if surface == "images":
+            pw.expect(page.locator("#img-files")).to_be_visible()
+        problems = page.evaluate("""() => {
+          const issues = [];
+          if (document.documentElement.scrollWidth > innerWidth)
+            issues.push('page width ' + document.documentElement.scrollWidth);
+          for (const e of document.querySelectorAll('button, .button, nav a, summary, select')) {
+            const rect = e.getBoundingClientRect();
+            if (!rect.width || !e.checkVisibility()) continue;
+            if (innerWidth <= 760 && (rect.width < 44 || rect.height < 44))
+              issues.push([e.id || e.innerText, rect.width, rect.height]);
+          }
+          return issues;
+        }""")
+        if problems:
+            failures[surface] = problems
+    assert not failures, str(failures)
+
+
+@pytest.mark.parametrize("ui", [{"has_touch": True, "is_mobile": True}], indirect=True)
+def test_phone_navigation_chat_and_rotation(ui: Any) -> None:
+    page, current, _, _ = ui
+    current["features"] = True
+    page.set_viewport_size({"width": 320, "height": 640})
+    page.goto("http://admin.test/login")
+    page.get_by_label("Password").fill("fixture")
+    page.get_by_role("button", name="Log in").tap()
+    pw.expect(page.locator("#state-badge")).to_contain_text("Ready")
+    tabs = page.locator("#mobile-tabs")
+    more = page.locator("#more-button")
+    more.tap()
+    page.locator('#more-sheet a[href="/logs"]').tap()
+    tabs.locator('a[href="/chat"]').tap()
+    pw.expect(page.locator("#btn-send")).to_be_enabled()
+    page.evaluate(r"""() => {
+      const original = window.fetch;
+      window.fetch = (url, opts) => url !== '/api/chat' ? original(url, opts) :
+        Promise.resolve(new Response(new ReadableStream({start(c) {
+          c.enqueue(new TextEncoder().encode('data: {"type":"delta","content":"hello"}\n\n'));
+          opts.signal.addEventListener('abort', () => c.error(opts.signal.reason));
+        }})));
+    }""")
+    prompt = page.locator("#prompt")
+    prompt.tap()
+    prompt.fill("Test")
+    page.set_viewport_size({"width": 320, "height": 300})
+    pw.expect(tabs).to_be_hidden()
+    pw.expect(prompt).to_be_in_viewport(ratio=1)
+    pw.expect(page.locator("#btn-send")).to_be_in_viewport(ratio=1)
+    page.locator("#btn-send").tap()
+    pw.expect(page.locator("#messages")).to_contain_text("hello")
+    page.locator("#btn-stop").tap()
+    pw.expect(page.locator("#messages")).to_contain_text("Stopped.")
+    for width in (760, 761, 844, 320):
+        page.set_viewport_size({"width": width, "height": 375})
+        pw.expect(tabs).to_be_visible()
+        more.tap()
+        page.locator('#more-sheet a[href="/alerts"]').tap()
+        pw.expect(page.locator("main h1")).to_have_text("Alerts")
+        tabs.locator('a[href="/models"]').tap()
+        page.locator("#engine-target").select_option("splash:modified-4bit-32k")
+        page.locator("#engine-apply").tap()
+        dialog = page.locator("#confirm")
+        pw.expect(dialog).to_be_visible()
+        assert dialog.evaluate("e => e.scrollWidth <= e.clientWidth")
+        dialog.locator('button[value="cancel"]').tap()
+        pw.expect(dialog).to_be_hidden()
+        pw.expect(page.locator("#engine-apply")).to_be_focused()
+        assert page.locator("#engine-apply").bounding_box()["height"] >= 44
+
+
+def test_phone_output_preview_and_paging(ui: Any) -> None:
+    page, _, _, _ = ui
+    page.set_viewport_size({"width": 320, "height": 640})
+
+    def outputs(route: Any) -> None:
+        offset = int(parse_qs(urlsplit(route.request.url).query)["offset"][0])
+        route.fulfill(json={
+            "available": True, "scanned_at": 100, "total": 10000,
+            "next_offset": offset + 48,
+            "items": [{"id": str(offset), "kind": "image", "name": "example" * 15,
+                       "mtime": 100, "size": 1000}],
+        })
+
+    page.route("**/api/comfyui/outputs?*", outputs)
+    page.route("**/content", lambda r: r.fulfill(
+        content_type="image/svg+xml",
+        body='<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="512"/>',
+    ))
+    page.goto("http://admin.test/outputs")
+    page.locator("#out-next").click()
+    pw.expect(page.locator("#out-page")).to_contain_text("49–49")
+    image = page.locator(".shot img")
+    image.scroll_into_view_if_needed()
+    image.evaluate("e => e.decode()")
+    assert image.bounding_box()["width"] <= page.locator(".shot").bounding_box()["width"]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.locator(".shot .links a").first.bounding_box()["height"] >= 44
+    page.locator("#out-prev").click()
+    pw.expect(page.locator("#out-page")).to_contain_text("1–1")
+
+
+@pytest.mark.parametrize("features", [True, False])
+def test_phone_bottom_tabs_and_more(ui: Any, features: bool) -> None:
+    page, current, _, _ = ui
+    current.update(features=features, alerts={"open": 4, "unacked": 2, "worst_severity": "critical"})
+    page.set_viewport_size({"width": 320, "height": 568})
+    page.goto("http://admin.test/")
+    tabs = page.locator("#mobile-tabs")
+    sheet = page.locator("#more-sheet")
+    more = page.locator("#more-button")
+    pw.expect(tabs.locator("a")).to_have_text(["Home", "Models", "Chat", "Usage"])
+    pw.expect(tabs.locator('[aria-current="page"]')).to_have_text("Home")
+    pw.expect(more.locator(".count")).to_have_text("2")
+    assert tabs.evaluate("e => e.getBoundingClientRect().bottom === innerHeight")
+    page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+    assert page.locator("footer").evaluate(
+        "e => e.getBoundingClientRect().bottom <= document.querySelector('#mobile-tabs').getBoundingClientRect().top + 1"
+    )
+    tabs.get_by_text("Usage").click()
+    pw.expect(tabs.locator('[aria-current="page"]')).to_have_text("Usage")
+    more.click()
+    pw.expect(sheet).to_be_visible()
+    pw.expect(sheet.locator("#logout-form")).to_be_visible()
+    pw.expect(sheet.locator('a[href="/ocr"]')).to_have_count(int(features))
+    sheet.locator("#theme-select").select_option("dark")
+    page.keyboard.press("Escape")
+    pw.expect(more).to_be_focused()
+    more.click()
+    sheet.locator('a[href="/performance"]').click()
+    pw.expect(more).to_have_attribute("aria-current", "true")
+    pw.expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    current["alerts"]["unacked"] = 0
+    page.evaluate("refreshStatus()")
+    pw.expect(more.locator(".count")).to_be_hidden()
+    more.click()
+    sheet.get_by_role("button", name="Close").click()
+    pw.expect(sheet).to_be_hidden()
+    more.click()
+    page.set_viewport_size({"width": 761, "height": 640})
+    pw.expect(sheet).to_be_hidden()
+    pw.expect(tabs).to_be_hidden()
+    pw.expect(page.locator("#site-nav nav")).to_be_visible()
+    pw.expect(page.locator(".top #theme-select")).to_have_value("dark")
+    page.set_viewport_size({"width": 760, "height": 640})
+    pw.expect(tabs).to_be_visible()
+
+
+@pytest.mark.parametrize("ui", [{"has_touch": True, "is_mobile": True}], indirect=True)
+def test_phone_landscape_sheet_dismissal_without_login(ui: Any) -> None:
+    page, current, _, _ = ui
+    current["auth_enabled"] = False
+    page.set_viewport_size({"width": 844, "height": 390})
+    page.goto("http://admin.test/chat")
+    page.locator("#more-button").tap()
+    sheet = page.locator("#more-sheet")
+    pw.expect(sheet).to_be_visible()
+    pw.expect(page.locator("#logout-form")).to_have_count(0)
+    page.touchscreen.tap(20, 200)
+    pw.expect(sheet).to_be_hidden()
+    pw.expect(page.locator("#more-button")).to_be_focused()
+
+
+def test_phone_slow_models_script_receives_first_status(ui: Any) -> None:
+    page, current, _, _ = ui
+    current["engine"]["active"] = "comfyui"
+    current["engine"]["comfyui"]["running"] = True
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto("http://admin.test/")
+    pending = []
+    page.route("**/static/models.js", lambda route: pending.append(route))
+    with page.expect_request("**/static/models.js"):
+        page.locator('#mobile-tabs a[href="/models"]').click(no_wait_after=True)
+    # Leave the page script in flight while the shared script initializes.
+    page.wait_for_function("typeof refreshStatus === 'function'")
+    page.wait_for_timeout(200)
+    pending[0].fulfill(path=ROOT / "static/models.js")
+    pw.expect(page.locator("#comfy-card")).to_have_js_property("open", True, timeout=2000)
+
+
+@pytest.mark.parametrize("width", [320, 390, 844, 1440])
+def test_phone_local_usage_independent_of_proxy(ui: Any, width: int) -> None:
+    page, current, _, _ = ui
+    page.set_viewport_size({"width": width, "height": 740})
+    calls = []
+    page.on("request", lambda r: calls.append(r.url) if "/api/usage/" in r.url else None)
+    counts = {
+        "requests": 3,
+        "measured": 2,
+        "missing": 1,
+        "input_tokens": 130,
+        "output_tokens": 30,
+        "cache_measured": 1,
+        "cached_tokens": 40,
+        "cache_input": 100,
+        "cancelled": 1,
+    }
+    current["local_usage"] = {
+        "as_of": 1790000000,
+        "coverage_start": 1789000000,
+        "totals": counts,
+        "series": [{"label": "2026-10-01", "start": 1791000000, **counts}],
+        "groups": {"model": [{"name": "example" * 20, **counts}]},
+        "heatmap": [[3] * 24 for _ in range(7)],
+    }
+    page.goto("http://admin.test/usage")
+    pw.expect(page.locator("#local-totals")).to_contain_text("130")
+    pw.expect(page.locator("#local-coverage")).to_contain_text("2 of 3")
+    pw.expect(page.locator("#local-chart .bar-p")).to_have_count(1)
+    pw.expect(page.locator("#usage-heatmap td")).to_have_count(168)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#include-quality").uncheck()
+    page.get_by_role("button", name="Today", exact=True).click()
+    pw.expect(page.locator("#from")).to_have_value(page.locator("#to").input_value())
+    assert any("include_quality=false" in url for url in calls)
+    assert all("/api/usage/local/" in url for url in calls)
+    page.locator("#proxy-report > summary").click()
+    pw.expect(page.locator("#gw-health")).to_have_text("Gateway OK")
+    assert any("/api/usage/daily?" in url for url in calls)
+
+
+def test_local_usage_proxy_outage_and_stale_panels(ui: Any) -> None:
+    page, _, _, _ = ui
+    page.goto("http://admin.test/usage")
+    pw.expect(page.locator("#local-coverage")).to_contain_text("No tracked")
+    page.route(
+        "**/api/usage/local/summary?*", lambda r: r.fulfill(status=503, json={"detail": "offline"})
+    )
+    page.get_by_role("button", name="7 days", exact=True).click()
+    pw.expect(page.locator("#local-state")).to_contain_text("Unavailable")
+    page.route(
+        "**/api/usage/daily?*", lambda r: r.fulfill(status=503, json={"detail": "proxy offline"})
+    )
+    page.locator("#proxy-report > summary").click()
+    pw.expect(page.locator("#usage-error")).to_contain_text("proxy offline")
+    pw.expect(page.locator("#local-state")).to_contain_text("Unavailable")
+
+
+def test_phone_usage_partial_and_late_response(ui: Any) -> None:
+    page, current, _, _ = ui
+    counts = dict(
+        requests=1,
+        partial=1,
+        measured=0,
+        input_measured=1,
+        output_measured=0,
+        input_tokens=17,
+        output_tokens=0,
+    )
+    current["local_usage"] = dict(
+        as_of=1790000000,
+        coverage_start=1789000000,
+        gaps=[dict(started=1789500000, ended=1789500030, reason="restart")],
+        totals=counts,
+        series=[dict(label="2026-10-01", start=1791000000, **counts)],
+        groups={},
+        heatmap=[[0] * 24 for _ in range(7)],
+    )
+    page.goto("http://admin.test/usage")
+    pw.expect(page.locator("#local-coverage")).to_contain_text("Capture uncertain", timeout=2000)
+    pw.expect(page.locator("#local-totals .value").nth(2)).to_have_text("—")
+    delayed = []
+    page.route("**/api/usage/local/summary?*", lambda r: delayed.append(r), times=1)
+    with page.expect_request("**/api/usage/local/summary?*"):
+        page.locator("#local-refresh").click()
+    counts["input_tokens"] = 29
+    page.get_by_role("button", name="Today", exact=True).click()
+    pw.expect(page.locator("#local-totals")).to_contain_text("29")
+    with page.expect_response("**/api/usage/local/summary?*"):
+        delayed[0].fulfill(
+            json={**current["local_usage"], "totals": {**counts, "input_tokens": 123}}
+        )
+    page.wait_for_load_state("networkidle")
+    pw.expect(page.locator("#local-totals")).to_contain_text("29")

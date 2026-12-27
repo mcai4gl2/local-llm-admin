@@ -9,6 +9,7 @@ import logging
 import logging.handlers
 import os
 import re
+import sqlite3
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -84,7 +85,7 @@ from .inference_gateway import create_inference_app
 from .ingestion import HostLogs, IngestStore
 from .inventory import InventoryStore, build_inventory
 from .jobs import JobRunner, JobStore, ops_tz
-from .litellm_usage import LiteLLMUsage, UsageError, validate_range
+from .litellm_usage import LiteLLMUsage, UsageError
 from .log_rotation import LogMaintenance
 from .logs import (
     Follower,
@@ -125,6 +126,9 @@ from .splash_monitor import SplashMonitor
 from .strata_usage import StrataUsage
 from .tts import TtsClient, TtsError, text_weight, validate_speech
 from .tts_store import TtsStore
+from .usage_api import job_state, job_times, maintain, usage_router
+from .usage_calendar import validate_range
+from .usage_store import UsageStore
 from .watchdog import Supervisor
 
 log = logging.getLogger("local_llm_admin")
@@ -267,7 +271,7 @@ def _backfill(settings: Settings, store: JobStore) -> int:
             markers = parse_start_markers(line for line in fh if line.startswith("====="))
     except OSError:
         return 0
-    return store.backfill(markers, settings.litellm_timezone_offset_min)
+    return store.backfill(markers, settings.operations_offset)
 
 
 def _sse(data: dict[str, Any]) -> str:
@@ -341,8 +345,11 @@ def create_app(
     usage = LiteLLMUsage(settings)
     db_path = settings.admin_data_dir / "admin.sqlite"
     gateway_timeline = GatewayTimeline(
-        db_path, queue_size=settings.inference_timeline_queue_size,
+        db_path,
+        queue_size=settings.inference_timeline_queue_size,
+        offset=settings.operations_offset,
     )
+    local_usage = UsageStore(db_path)
     events = IngestStore(db_path)
     alerts = AlertStore(db_path)
     probes = ProbeRunner()
@@ -458,7 +465,7 @@ def create_app(
 
     def prune_requests(before: float) -> None:
         # token totals of pruned rows are folded per ops day, so they need its offset
-        perf.prune_bounded(before, tz_offset_min=settings.litellm_timezone_offset_min)
+        perf.prune_bounded(before, tz_offset_min=settings.operations_offset)
 
     supervisor.add_listener(
         AvailabilityRecorder(availability, settings, prune_extra=prune_requests).on_tick
@@ -502,6 +509,7 @@ def create_app(
         alerts,
         sampler,
         transport=quality_transport,
+        timeline=gateway_timeline,
         evals=evals,
         judge_transport=judge_transport,
     )
@@ -559,15 +567,9 @@ def create_app(
         # observation touches the drive, so it never blocks startup either
         startup_task = asyncio.create_task(asyncio.to_thread(control.adopt_initial))
         app.state.startup_task = startup_task
-        async def prune_gateway_timeline() -> None:
-            while True:
-                await asyncio.to_thread(
-                    gateway_timeline.prune, now=time.time(),
-                    retention_days=settings.inference_timeline_retention_days,
-                )
-                await asyncio.sleep(60)
-
-        timeline_prune_task = asyncio.create_task(prune_gateway_timeline())
+        timeline_prune_task = asyncio.create_task(
+            maintain(local_usage, gateway_timeline, settings, comfy)
+        )
         if start_background:
             sampler.start()
             splash_monitor.start()
@@ -578,6 +580,7 @@ def create_app(
         await supervisor.stop()
         await sampler.stop()
         timeline_prune_task.cancel()
+        await asyncio.gather(timeline_prune_task, return_exceptions=True)
         await asyncio.to_thread(gateway_timeline.close)
         probes.shutdown()  # never waits for a hung probe thread
         for task in (backfill_task, startup_task):
@@ -625,6 +628,9 @@ def create_app(
     app.state.outputs = outputs
     app.state.admission = control.admission
     app.state.gateway_timeline = gateway_timeline
+    app.include_router(
+        usage_router(settings, local_usage, gateway_timeline, perf, native_telemetry)
+    )
     app.state.timeline_retention_days = settings.inference_timeline_retention_days
     app.state.follow_interval_s = 1.0
     app.state.follow_max_s = 1800.0
@@ -735,7 +741,7 @@ def create_app(
                     "csrf": request.state.session["csrf"],
                     "auth_enabled": settings.admin_auth_enabled,
                     "version": __version__,
-                    "ops_timezone_offset_min": settings.litellm_timezone_offset_min,
+                    "ops_timezone_offset_min": settings.operations_offset,
                     "decision_enabled": settings.decision_enabled,
                     "tts_enabled": settings.tts_enabled,
                     "embed_enabled": settings.embed_enabled,
@@ -876,6 +882,11 @@ def create_app(
             raise HTTPException(502, f"ComfyUI rejected the workflow: {detail}") from exc
         except (httpx.HTTPError, ValueError) as exc:
             raise HTTPException(502, "ComfyUI did not accept the workflow") from exc
+        if re.fullmatch(r"[A-Za-z0-9_-]{8,80}", prompt_id):
+            try:
+                await asyncio.to_thread(local_usage.image_start, prompt_id, time.time())
+            except sqlite3.Error:
+                log.warning("Could not record accepted image job")
         return {"prompt_id": prompt_id}
 
     @app.get("/api/images/jobs/{prompt_id}")
@@ -885,14 +896,17 @@ def create_app(
         entry = await comfy.prompt_history(prompt_id)
         if entry is None:
             return {"state": "pending", "images": []}
-        raw_status = entry.get("status")
-        status: dict[str, Any] = raw_status if isinstance(raw_status, dict) else {}
-        if status.get("status_str") == "error":
+        state = job_state(entry)
+        if state != "pending":
+            try:
+                await asyncio.to_thread(
+                    local_usage.image_finish, prompt_id, state, time.time(), *job_times(entry)
+                )
+            except sqlite3.Error:
+                log.warning("Could not record image job outcome")
+        if state == "error":
             return {"state": "error", "images": [], "message": "generation failed"}
-        images = history_images(entry)
-        if status.get("completed") or status.get("status_str") == "success" or images:
-            return {"state": "done", "images": images}
-        return {"state": "pending", "images": []}
+        return {"state": state, "images": history_images(entry) if state == "done" else []}
 
     @app.get("/api/images/view")
     async def image_view(filename: str, subfolder: str = "", kind: str = "output") -> Response:
@@ -1327,7 +1341,7 @@ def create_app(
         return {
             "recent": await asyncio.to_thread(decision_history.recent, 100),
             "daily": await asyncio.to_thread(
-                decision_history.daily, frm, now, settings.litellm_timezone_offset_min
+                decision_history.daily, frm, now, settings.operations_offset
             ),
             "availability": await asyncio.to_thread(decision_history.availability, frm, now),
             "days": days,
@@ -1383,7 +1397,7 @@ def create_app(
             decision_history.usage,
             now - days * 86400,
             now,
-            settings.litellm_timezone_offset_min,
+            settings.operations_offset,
             group,
             names,
         )
@@ -1494,7 +1508,7 @@ def create_app(
         _tts_enabled()
         now = time.time()
         frm = now - days * 86400
-        tz = settings.litellm_timezone_offset_min
+        tz = settings.operations_offset
         return {
             "recent": await asyncio.to_thread(tts_history.recent, 100),
             "daily": await asyncio.to_thread(tts_history.daily, frm, now, tz),
@@ -1514,7 +1528,7 @@ def create_app(
             tts_history.usage,
             now - days * 86400,
             now,
-            settings.litellm_timezone_offset_min,
+            settings.operations_offset,
             group,
             names,
         )
@@ -1598,9 +1612,15 @@ def create_app(
         return {
             "recent": await asyncio.to_thread(service_history.recent, name),
             "daily": await asyncio.to_thread(
-                service_history.daily, name, start, now, settings.litellm_timezone_offset_min,
+                service_history.daily,
+                name,
+                start,
+                now,
+                settings.operations_offset,
             ),
-            "availability": await asyncio.to_thread(decision_history.availability, start, now, name),
+            "availability": await asyncio.to_thread(
+                decision_history.availability, start, now, name
+            ),
         }
 
     @app.get("/api/ocr")
@@ -1723,7 +1743,7 @@ def create_app(
         _embed_enabled()
         now = time.time()
         frm = now - days * 86400
-        tz = settings.litellm_timezone_offset_min
+        tz = settings.operations_offset
         return {
             "recent": await asyncio.to_thread(embed_history.recent, 100),
             "daily": await asyncio.to_thread(embed_history.daily, frm, now, tz),
@@ -1743,7 +1763,7 @@ def create_app(
             embed_history.usage,
             now - days * 86400,
             now,
-            settings.litellm_timezone_offset_min,
+            settings.operations_offset,
             group,
             names,
         )
@@ -2108,6 +2128,7 @@ def create_app(
                 defaults=dict(descriptor.defaults),
                 target=descriptor.target,
                 estimate_usage=descriptor.estimate_usage,
+                timeline=gateway_timeline,
                 identity=descriptor.identity,
             ),
             media_type="text/event-stream",
@@ -2243,9 +2264,7 @@ def create_app(
             out = await usage.daily(start, end)
         except UsageError as exc:
             return _usage_error(exc)
-        active = store.active_by_day(
-            [d["date"] for d in out["days"]], settings.litellm_timezone_offset_min
-        )
+        active = store.active_by_day([d["date"] for d in out["days"]], settings.operations_offset)
         out["days"] = [
             {
                 **d,
@@ -2258,7 +2277,7 @@ def create_app(
             }
             for d in out["days"]
         ]
-        return {**out, "tz_offset_min": settings.litellm_timezone_offset_min}
+        return {**out, "tz_offset_min": settings.operations_offset}
 
     @app.get("/api/usage/sessions", response_model=None)
     async def usage_sessions(
@@ -2269,7 +2288,7 @@ def create_app(
         start, end = _range(frm, to)
         try:
             out = await usage.sessions(start, end, page=page)
-            return {**out, "tz_offset_min": settings.litellm_timezone_offset_min}
+            return {**out, "tz_offset_min": settings.operations_offset}
         except UsageError as exc:
             return _usage_error(exc)
 
@@ -2280,7 +2299,7 @@ def create_app(
     # --- performance & availability (M4) -------------------------------------------
     def _epoch_range(frm: str | None, to: str | None) -> tuple[date, date, float, float]:
         start, end = _range(frm, to)
-        tz = ops_tz(settings.litellm_timezone_offset_min)
+        tz = ops_tz(settings.operations_offset)
         lo = datetime.combine(start, datetime.min.time(), tz).timestamp()
         hi = datetime.combine(end + timedelta(days=1), datetime.min.time(), tz).timestamp()
         return start, end, lo, hi
@@ -2295,11 +2314,17 @@ def create_app(
     async def gateway_timeline_list(
         frm: str | None = Query(None, alias="from"),
         to: str | None = None,
-        backend: Literal["mlx", "strata", "splash"] | None = None,
+        backend: Literal["mlx", "strata", "splash", "glimmer"] | None = None,
         outcome: Literal[
-            "running", "rejected", "completed", "upstream_error", "timeout",
-            "disconnected", "interrupted",
-        ] | None = None,
+            "running",
+            "rejected",
+            "completed",
+            "upstream_error",
+            "timeout",
+            "disconnected",
+            "interrupted",
+        ]
+        | None = None,
         request_id: str | None = Query(None, max_length=64),
         limit: int = Query(50, ge=1, le=200),
         before: int | None = Query(None, ge=1),
@@ -2331,7 +2356,7 @@ def create_app(
             perf.summary,
             lo,
             hi,
-            tz_offset_min=settings.litellm_timezone_offset_min,
+            tz_offset_min=settings.operations_offset,
             slow_ttft_s=settings.perf_slow_ttft_s,
             model=model,
             source=source,
@@ -2339,13 +2364,17 @@ def create_app(
         return {
             "from": start.isoformat(),
             "to": end.isoformat(),
-            "tz_offset_min": settings.litellm_timezone_offset_min,
+            "tz_offset_min": settings.operations_offset,
             "models": await asyncio.to_thread(perf.models, lo, hi, source=source),
             "source": {
                 "source": source or PERF_SOURCE,
                 "includes": [source] if source else [PERF_SOURCE, "strata"],
                 "scope": "Recorded engine requests only; excludes Splash native snapshots and LiteLLM gateway totals.",
-                "parser": PARSER if source in (None, PERF_SOURCE) else "Strata request metrics" if source == "strata" else "MLX logs + Strata request metrics",
+                "parser": PARSER
+                if source in (None, PERF_SOURCE)
+                else "Strata request metrics"
+                if source == "strata"
+                else "MLX logs + Strata request metrics",
                 "last_ingest": await asyncio.to_thread(perf.last_ingest, source or PERF_SOURCE),
             },
             "coverage": {
@@ -2368,7 +2397,7 @@ def create_app(
         origin: Literal["client", "quality"] | None = None,
     ) -> dict[str, Any]:
         start, end, lo, hi = _epoch_range(frm, to)
-        tz = settings.litellm_timezone_offset_min
+        tz = settings.operations_offset
 
         def both() -> tuple[dict[str, Any], dict[str, Any]]:
             kw: dict[str, Any] = {"tz_offset_min": tz, "model": model, "origin": origin, "source": source}
@@ -2413,7 +2442,7 @@ def create_app(
         return {
             "from": start.isoformat(),
             "to": end.isoformat(),
-            "tz_offset_min": settings.litellm_timezone_offset_min,
+            "tz_offset_min": settings.operations_offset,
             "source": "splash",
             **page,
             "coverage": await asyncio.to_thread(
@@ -2483,25 +2512,37 @@ def create_app(
                 lo,
                 hi,
                 interval_s=interval,
-                tz_offset_min=settings.litellm_timezone_offset_min,
+                tz_offset_min=settings.operations_offset,
                 now=time.time(),
                 profile=profile,
             )
-            return {"from": start.isoformat(), "to": end.isoformat(), "source": source,
-                    "range_start": lo, "range_end": hi,
-                    "tz_offset_min": settings.litellm_timezone_offset_min, **out}
+            return {
+                "from": start.isoformat(),
+                "to": end.isoformat(),
+                "source": source,
+                "range_start": lo,
+                "range_end": hi,
+                "tz_offset_min": settings.operations_offset,
+                **out,
+            }
         samples = await asyncio.to_thread(availability.samples, lo, hi, 2 * interval)
         out = summarize(
             samples,
             lo,
             hi,
             interval_s=interval,
-            tz_offset_min=settings.litellm_timezone_offset_min,
+            tz_offset_min=settings.operations_offset,
             now=time.time(),
         )
-        return {"from": start.isoformat(), "to": end.isoformat(), "source": source,
-                    "range_start": lo, "range_end": hi,
-                    "tz_offset_min": settings.litellm_timezone_offset_min, **out}
+        return {
+            "from": start.isoformat(),
+            "to": end.isoformat(),
+            "source": source,
+            "range_start": lo,
+            "range_end": hi,
+            "tz_offset_min": settings.operations_offset,
+            **out,
+        }
 
     @app.get("/api/maintenance/log-rotation")
     async def log_rotation_state() -> dict[str, Any]:

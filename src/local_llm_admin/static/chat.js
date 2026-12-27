@@ -157,3 +157,31 @@ $("btn-clear").addEventListener("click", () => {
   $("messages").replaceChildren(); $("chat-stats").textContent = ""; $("btn-stop").hidden = true;
   syncChat(); syncConversation();
 });
+
+// The software keyboard can shrink the visual viewport without resizing the page.
+function revealComposer() {
+  if (document.activeElement !== $("prompt") || !matchMedia("(max-width: 900px)").matches) return;
+  const viewport = window.visualViewport;
+  const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+  const form = $("chat-form").getBoundingClientRect();
+  const shift = Math.min(form.bottom + 8 - bottom, form.top - (viewport?.offsetTop || 0));
+  if (shift > 0) window.scrollBy(0, shift);
+}
+$("prompt").addEventListener("focus", () => requestAnimationFrame(revealComposer));
+(window.visualViewport || window).addEventListener("resize", revealComposer);
+
+// iOS resizes the visual viewport, while some browsers resize the layout too.
+const chatTabs = $("mobile-tabs");
+if (chatTabs) {
+  const viewport = window.visualViewport || window;
+  const height = () => window.visualViewport?.height || window.innerHeight;
+  let fullHeight = height();
+  function syncChatTabs() {
+    const editing = document.activeElement.matches("#chat-form textarea, .chat-side textarea, .chat-side input");
+    if (!editing) fullHeight = height();
+    chatTabs.hidden = editing && height() < fullHeight - 80;
+  }
+  document.addEventListener("focusin", syncChatTabs);
+  document.addEventListener("focusout", () => requestAnimationFrame(syncChatTabs));
+  viewport.addEventListener("resize", syncChatTabs);
+}

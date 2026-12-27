@@ -290,14 +290,18 @@ async function applyEngine() {
   const target = document.getElementById("engine-target").value;
   if (!target || target === EngineUI.currentTarget(lastStatus)) return;
   const prompt = EngineUI.prompt(lastStatus, target);
+  let cancelled = false;
   lifecyclePending = true; syncLifecycle();
   try {
-    if (!(await confirmAction(prompt.title, prompt.body))) return;
+    if (!(await confirmAction(prompt.title, prompt.body))) { cancelled = true; return; }
     if (!EngineUI.lifecycle(lastStatus).ok) return;
     const job = await setEngineWithForce(target, confirmAction);
     if (job) { showJob(job, true); pollJob(job.id); }
   } catch (e) { alert(e.message); }
-  finally { lifecyclePending = false; syncLifecycle(); }
+  finally {
+    lifecyclePending = false; syncLifecycle();
+    if (cancelled) document.getElementById("engine-apply").focus();
+  }
 }
 
 function renderBackendCards(st) {

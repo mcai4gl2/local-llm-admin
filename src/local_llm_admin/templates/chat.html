@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Chat{% endblock %}
 {% block content %}
-<p class="warn-note">Test chats go directly to the active engine and share its capacity with other clients. They bypass LiteLLM Usage; supported engines can still record them in Performance.</p>
+<p class="warn-note">Test chats go directly to the active engine and share its capacity with other clients. Local Usage records reported tokens under Admin Chat. These calls bypass LiteLLM.</p>
 <div class="chat-layout">
   <section class="card chat-main">
 <p class="muted" id="chat-engine-note" hidden></p>
