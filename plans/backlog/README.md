@@ -16,7 +16,7 @@
 Backlog items are not current implementation commitments. Move a scoped plan into
 [active](../active/README.md) when work begins.
 
-- [Qwen4 optional follow-up](platform/20261213_qwen4-followup.md): deployed at 256K/concurrency one; choose a concrete need before broader quality, context, concurrency, cache or challenger work.
+- [Qwen4 optional follow-up](platform/20261213_qwen4-followup.md): deployed at 256K/concurrency one; choose a concrete need before broader quality, context, concurrency, cache or challenger work. The [oMLX comparison](../archive/platform/20261227_omlx-qualification.md) closed without promotion.
 
 - [Qwen4 community default decision](platform/20261218_qwen4-community-followup.md): candidate installed and tested, stock retained after coding/long-history failures; decide whether to accept those limitations or evaluate an alternative.
 

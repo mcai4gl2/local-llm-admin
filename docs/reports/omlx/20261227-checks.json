@@ -1,0 +1,449 @@
+{
+  "trial1": {
+    "samples": 99,
+    "min_available_gib": 28.009506225585938,
+    "max_sample_gap_s": 8.655547208152711,
+    "pressure_levels": [
+      1
+    ],
+    "swap_range_bytes": 0
+  },
+  "trial2": {
+    "samples": 171,
+    "min_available_gib": 24.630706787109375,
+    "max_sample_gap_s": 1.0647567501291633,
+    "pressure_levels": [
+      1
+    ],
+    "swap_range_bytes": 0
+  },
+  "trial3": {
+    "samples": 1,
+    "min_available_gib": 32.32586669921875,
+    "max_sample_gap_s": 0.009510958567261696,
+    "pressure_levels": [
+      1
+    ],
+    "swap_range_bytes": 0
+  },
+  "trial4": {
+    "samples": 755,
+    "min_available_gib": 21.590057373046875,
+    "max_sample_gap_s": 1.0650475835427642,
+    "pressure_levels": [
+      1
+    ],
+    "swap_range_bytes": 0
+  },
+  "splash": [
+    {
+      "id": "control",
+      "status": 200,
+      "elapsed": 0.11640649940818548,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 2,
+      "cached": 0
+    },
+    {
+      "id": "overflow",
+      "status": 400,
+      "elapsed": 0.002904667519032955,
+      "finish": null,
+      "refused": true,
+      "match": false
+    },
+    {
+      "id": "exact",
+      "status": 200,
+      "elapsed": 0.058697666972875595,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 2,
+      "cached": 0
+    },
+    {
+      "id": "disconnect",
+      "visible": true
+    },
+    {
+      "id": "after-disconnect",
+      "status": 200,
+      "elapsed": 0.10128545761108398,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 2,
+      "cached": 0
+    },
+    {
+      "id": "code-1",
+      "outcome": "completed",
+      "elapsed_s": 5.106449916027486
+    },
+    {
+      "id": "code-2",
+      "outcome": "completed",
+      "elapsed_s": 6.000122749246657
+    },
+    {
+      "id": "code-3",
+      "outcome": "completed",
+      "elapsed_s": 8.581088290549815
+    },
+    {
+      "id": "code-4",
+      "outcome": "completed",
+      "elapsed_s": 5.697473416104913
+    },
+    {
+      "id": "code-5",
+      "outcome": "completed",
+      "elapsed_s": 5.204612333327532
+    },
+    {
+      "id": "code-6",
+      "outcome": "completed",
+      "elapsed_s": 8.546249208040535
+    },
+    {
+      "id": "tools-1",
+      "outcome": "completed",
+      "elapsed_s": 0.3427553325891495
+    },
+    {
+      "id": "tools-2",
+      "outcome": "completed",
+      "elapsed_s": 0.5758306654170156
+    },
+    {
+      "id": "tools-3",
+      "outcome": "completed",
+      "elapsed_s": 0.46317954175174236
+    },
+    {
+      "id": "tools-4",
+      "outcome": "completed",
+      "elapsed_s": 1.1654706252738833
+    },
+    {
+      "id": "tools-5",
+      "outcome": "completed",
+      "elapsed_s": 2.3311367090791464
+    },
+    {
+      "id": "tools-6",
+      "outcome": "completed",
+      "elapsed_s": 0.2499456675723195
+    },
+    {
+      "id": "extraction-1",
+      "outcome": "completed",
+      "elapsed_s": 0.30405520740896463
+    },
+    {
+      "id": "extraction-2",
+      "outcome": "completed",
+      "elapsed_s": 1.1583327502012253
+    },
+    {
+      "id": "extraction-3",
+      "outcome": "completed",
+      "elapsed_s": 1.865234375
+    },
+    {
+      "id": "extraction-4",
+      "outcome": "completed",
+      "elapsed_s": 0.3959214575588703
+    },
+    {
+      "id": "extraction-5",
+      "outcome": "completed",
+      "elapsed_s": 1.6452618753537536
+    },
+    {
+      "id": "extraction-6",
+      "outcome": "completed",
+      "elapsed_s": 0.9107068749144673
+    },
+    {
+      "id": "chat-1",
+      "outcome": "completed",
+      "elapsed_s": 1.0944580407813191
+    },
+    {
+      "id": "chat-2",
+      "outcome": "completed",
+      "elapsed_s": 4.231086458079517
+    },
+    {
+      "id": "chat-3",
+      "outcome": "completed",
+      "elapsed_s": 0.34980820771306753
+    },
+    {
+      "id": "chat-4",
+      "outcome": "completed",
+      "elapsed_s": 3.0404889173805714
+    },
+    {
+      "id": "chat-5",
+      "outcome": "completed",
+      "elapsed_s": 1.9879526663571596
+    },
+    {
+      "id": "chat-6",
+      "outcome": "completed",
+      "elapsed_s": 1.379044583067298
+    },
+    {
+      "id": "131072",
+      "status": 200,
+      "elapsed": 58.16867583245039,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 131036,
+      "completion": 7,
+      "cached": 0
+    },
+    {
+      "id": "262016",
+      "status": 200,
+      "elapsed": 119.96874483395368,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 261980,
+      "completion": 7,
+      "cached": 0
+    },
+    {
+      "id": "tool-history",
+      "status": 200,
+      "elapsed": 134.54604499973357,
+      "finish": "tool_calls",
+      "refused": false,
+      "match": false,
+      "prompt": 253950,
+      "completion": 174,
+      "cached": 0
+    }
+  ],
+  "omlx": [
+    {
+      "id": "control",
+      "status": 200,
+      "elapsed": 11.404966708272696,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 1,
+      "cached": 0
+    },
+    {
+      "id": "overflow",
+      "status": 200,
+      "elapsed": 0.12957254145294428,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 1,
+      "cached": 25
+    },
+    {
+      "id": "exact",
+      "status": 200,
+      "elapsed": 0.0684393746778369,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 1,
+      "cached": 25
+    },
+    {
+      "id": "disconnect",
+      "visible": true
+    },
+    {
+      "id": "after-disconnect",
+      "status": 200,
+      "elapsed": 0.07611937448382378,
+      "finish": "stop",
+      "refused": false,
+      "match": true,
+      "prompt": 30,
+      "completion": 1,
+      "cached": 25
+    },
+    {
+      "id": "code-1",
+      "outcome": "completed",
+      "elapsed_s": 8.060032083652914
+    },
+    {
+      "id": "code-2",
+      "outcome": "completed",
+      "elapsed_s": 12.003331542015076
+    },
+    {
+      "id": "code-3",
+      "outcome": "completed",
+      "elapsed_s": 13.055645500309765
+    },
+    {
+      "id": "code-4",
+      "outcome": "completed",
+      "elapsed_s": 9.64229141548276
+    },
+    {
+      "id": "code-5",
+      "outcome": "completed",
+      "elapsed_s": 8.9110784586519
+    },
+    {
+      "id": "code-6",
+      "outcome": "completed",
+      "elapsed_s": 14.155521958135068
+    },
+    {
+      "id": "tools-1",
+      "outcome": "completed",
+      "elapsed_s": 0.5959123326465487
+    },
+    {
+      "id": "tools-2",
+      "outcome": "completed",
+      "elapsed_s": 1.0505605414509773
+    },
+    {
+      "id": "tools-3",
+      "outcome": "completed",
+      "elapsed_s": 1.1946614161133766
+    },
+    {
+      "id": "tools-4",
+      "outcome": "completed",
+      "elapsed_s": 2.418093416839838
+    },
+    {
+      "id": "tools-5",
+      "outcome": "missing_tool_calls",
+      "elapsed_s": 0.7668684152886271
+    },
+    {
+      "id": "tools-6",
+      "outcome": "completed",
+      "elapsed_s": 0.4413089593872428
+    },
+    {
+      "id": "extraction-1",
+      "outcome": "completed",
+      "elapsed_s": 0.7440074160695076
+    },
+    {
+      "id": "extraction-2",
+      "outcome": "completed",
+      "elapsed_s": 3.4580930415540934
+    },
+    {
+      "id": "extraction-3",
+      "outcome": "completed",
+      "elapsed_s": 1.9759954996407032
+    },
+    {
+      "id": "extraction-4",
+      "outcome": "completed",
+      "elapsed_s": 0.6830723751336336
+    },
+    {
+      "id": "extraction-5",
+      "outcome": "completed",
+      "elapsed_s": 2.7359911669045687
+    },
+    {
+      "id": "extraction-6",
+      "outcome": "completed",
+      "elapsed_s": 1.2934901658445597
+    },
+    {
+      "id": "chat-1",
+      "outcome": "completed",
+      "elapsed_s": 1.4419710831716657
+    },
+    {
+      "id": "chat-2",
+      "outcome": "completed",
+      "elapsed_s": 4.15764291677624
+    },
+    {
+      "id": "chat-3",
+      "outcome": "completed",
+      "elapsed_s": 0.6558986669406295
+    },
+    {
+      "id": "chat-4",
+      "outcome": "completed",
+      "elapsed_s": 4.800704374909401
+    },
+    {
+      "id": "chat-5",
+      "outcome": "completed",
+      "elapsed_s": 3.138577874749899
+    },
+    {
+      "id": "chat-6",
+      "outcome": "completed",
+      "elapsed_s": 2.3616670835763216
+    },
+    {
+      "id": "restart",
+      "status": 200,
+      "elapsed": 59.81448733340949,
+      "finish": "stop",
+      "refused": false,
+      "match": false,
+      "prompt": 32731,
+      "completion": 62,
+      "cached": 0
+    },
+    {
+      "id": "uncached",
+      "status": 200,
+      "elapsed": 54.15404291637242,
+      "finish": "stop",
+      "refused": false,
+      "match": false,
+      "prompt": 32731,
+      "completion": 6,
+      "cached": 0
+    },
+    {
+      "id": "changed",
+      "status": 200,
+      "elapsed": 54.485310084186494,
+      "finish": "stop",
+      "refused": false,
+      "match": false,
+      "prompt": 32731,
+      "completion": 6,
+      "cached": 0
+    },
+    {
+      "id": "131072",
+      "status": 400,
+      "elapsed": 4.237514540553093,
+      "finish": null,
+      "refused": true,
+      "match": false
+    }
+  ]
+}
